@@ -20,6 +20,20 @@ public partial class ClickThroughManager : Node
     // Mantém a janela clicável mesmo com o mouse fora dos objetos, como durante um arrasto
     public bool KeepClickable { get; set; }
 
+    // Diz se o mouse está em cima de algo do jogo
+    public bool IsMouseOver { get; private set; }
+
+    // Posição do mouse no mundo do jogo, certa até quando o clique está atravessando a janela
+    public Vector2 MousePosition
+    {
+        get
+        {
+            Window window = GetWindow();
+            Vector2 mouse = DisplayServer.MouseGetPosition() - window.Position;
+            return (window.GetFinalTransform() * window.CanvasTransform).AffineInverse() * mouse;
+        }
+    }
+
     private IntPtr _window;
     private readonly PhysicsPointQueryParameters2D _query = new()
     {
@@ -48,20 +62,20 @@ public partial class ClickThroughManager : Node
     // Confere a cada passo da física se o mouse está sobre algo do jogo
     public override void _PhysicsProcess(double delta)
     {
-        SetClickThrough(!KeepClickable && !IsMouseOverGame());
+        IsMouseOver = IsMouseOverGame();
+        SetClickThrough(!KeepClickable && !IsMouseOver);
     }
 
     // Diz se há um objeto do jogo embaixo do mouse
     private bool IsMouseOverGame()
     {
-        Window window = GetWindow();
-        Vector2 mouse = DisplayServer.MouseGetPosition() - window.Position;
-        Vector2 position = (window.GetFinalTransform() * window.CanvasTransform).AffineInverse() * mouse;
+        Vector2 position = MousePosition;
         if (IsOverUi(position)) return true;
 
         _query.Position = position;
 
-        return window.World2D.DirectSpaceState.IntersectPoint(_query, 1).Count > 0;
+        var hits = GetWindow().World2D.DirectSpaceState.IntersectPoint(_query, 1);
+        return hits.Count > 0;
     }
 
     // Diz se há um controle de interface do grupo, visível, nesta posição

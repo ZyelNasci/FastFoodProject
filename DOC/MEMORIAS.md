@@ -3,6 +3,16 @@
 Registro de decisões e combinados. Mais recente no topo.
 
 ## 2026-12-24
+- Combinado: o dropdown da loja ganhou Statistics, com o total que a loja já faturou, a média por segundo, as comidas vendidas e os clientes atendidos. O visor das lojas continua mostrando só o dinheiro total.
+- Decidido pelo Claude: a média por segundo usa as vendas do último minuto, tem 2 casas decimais e recomeça ao abrir o jogo. Os outros números ficam salvos.
+- Decidido pelo Claude: o que as lojas venderam antes desta versão não entra nas estatísticas, porque não era guardado.
+- Combinado: o balanço ao abrir é discreto, e nada pode sair da janela. As linhas das listas usam o `IsCalm` do `Juice`.
+- Combinado: o menu principal só tem os tamanhos 2x e 3x, porque o 1x não tinha necessidade. As lojas continuam com os 3.
+- Combinado: o jogo precisa ser agradável de mexer. Tudo que o jogador faz tem resposta visual e som (juice).
+- Decidido pelo Claude: os efeitos deformam só o desenho (`Juice.cs`). Posição, área de clique, preços e tempos do jogo não mudam.
+- Decidido pelo Claude: os sons foram gerados por código e são provisórios. O volume começa em 50% e muda em Settings, de 25 em 25%.
+- Decidido pelo Claude: loja com Atendente faz sons mais baixos, porque funciona sem parar. A entrega feita pelo jogador continua no volume normal.
+- Decidido pelo Claude: as janelas inclinam ao serem arrastadas, menos quando há outra colada, para as duas não parecerem soltas.
 - Combinado: lojas 2x e 3x encaixam certinho com 2 e 3 lojas pequenas do lado ou embaixo, com os mesmos espaços.
 - Decidido pelo Claude: a diferença é completada por um contorno escuro mais grosso (2 pixels no 2x e 4 no 3x), porque esticar a imagem deixaria os pixels tortos. As janelas param sempre em pixels inteiros.
 - Combinado: as janelas de compras da loja usam as cores da moldura equipada nela, e o menu principal tem uma moldura única, igual em Skins e Settings. Substitui o combinado de todos os menus com moldura de madeira.

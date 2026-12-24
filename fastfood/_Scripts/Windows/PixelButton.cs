@@ -15,6 +15,7 @@ public partial class PixelButton : TextureButton
         MouseExited += UpdateColor;
         ButtonDown += UpdateColor;
         ButtonUp += UpdateColor;
+        ButtonJuice.Attach(this, false);
         UpdateColor();
     }
 

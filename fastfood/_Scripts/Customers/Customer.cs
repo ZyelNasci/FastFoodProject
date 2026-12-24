@@ -19,15 +19,46 @@ public partial class Customer : Area2D
     // Diz se ele já fez o pedido e está esperando
     public bool IsWaiting { get; private set; }
 
+    // Volume dos sons deste cliente, em decibéis. A barraca com Atendente deixa mais baixo
+    public float SoundVolume { get; set; }
+
+    // Tempo mínimo e máximo entre as mexidas de quem está esperando, em segundos
+    private const double MinFidgetDelay = 3.0;
+    private const double MaxFidgetDelay = 7.0;
+
     private readonly List<FoodData> _pending = new();
     private SpeechBubble _bubble;
+    private Juice _body;
+    private float _voice;
+    private double _fidgetDelay;
     private int _itemsFalling;
+    private int _itemsReceived;
 
-    // Começa com o balão escondido
+    // Começa com o balão escondido e sorteia o tom da voz
     public override void _Ready()
     {
         _bubble = GetNode<SpeechBubble>("SpeechBubble");
         _bubble.Hide();
+
+        // O pé fica parado, porque a imagem termina logo abaixo da borda do balcão
+        var appearance = GetNode<Node2D>("Appearance");
+        _body = Juice.Of(appearance);
+        _body.Pivot = new Vector2(0f, appearance.GetNode<Sprite2D>("Body").Texture.GetHeight() / 2f);
+        _voice = (float)GD.RandRange(0.75, 1.5);
+        _fidgetDelay = MaxFidgetDelay;
+    }
+
+    // De vez em quando se mexe e balança o balão, enquanto espera
+    public override void _Process(double delta)
+    {
+        if (!IsWaiting) return;
+
+        _fidgetDelay -= delta;
+        if (_fidgetDelay > 0) return;
+
+        _fidgetDelay = GD.RandRange(MinFidgetDelay, MaxFidgetDelay);
+        _body.Squash(0.06f);
+        _bubble.Wiggle();
     }
 
     // Recebe o pedido, sobe de trás do balcão e mostra o balão
@@ -37,6 +68,8 @@ public partial class Customer : Area2D
 
         Position = Vector2.Down * HiddenOffset;
         Modulate = Colors.Transparent;
+        SoundManager.Play(Sfx.Arrive, volumeDb: SoundVolume - 4f);
+        _body.Squash(-0.18f);
         MoveTo(Vector2.Zero, Colors.White, Tween.EaseType.Out).TweenCallback(Callable.From(StartWaiting));
     }
 
@@ -49,15 +82,50 @@ public partial class Customer : Area2D
         return IsWaiting && _pending.Contains(item);
     }
 
-    // Tenta entregar um produto. Devolve falso se ele não faz parte do que falta no pedido
-    public bool TryReceive(FoodData item)
+    // Tenta entregar um produto. Devolve falso se ele não faz parte do que falta no pedido. O volume é o dos sons desta entrega
+    public bool TryReceive(FoodData item, float volume)
     {
-        if (!IsWaiting || !_pending.Remove(item)) return false;
+        if (!IsWaiting) return false;
+
+        if (!_pending.Remove(item))
+        {
+            Refuse();
+            return false;
+        }
 
         _itemsFalling++;
-        _bubble.ShowItems(_pending);
+        SoundVolume = volume;
+
+        // Cada produto do mesmo pedido soa mais agudo que o anterior
+        SoundManager.Play(Sfx.Deliver, 1f + 0.12f * _itemsReceived, volume);
+        _itemsReceived++;
+        _body.Squash(0.2f);
+        PixelBurst.Play(GetParent(), BurstType.Crumbs, HeadPosition, 1.5f, PixelBurst.GetColors(item.Texture));
+        _bubble.TakeItem(item, _pending);
 
         return true;
+    }
+
+    // O jogador pegou um produto: se ele está no pedido, o cliente se anima e o ícone dele cresce
+    public void Anticipate(FoodData item)
+    {
+        if (!Wants(item)) return;
+
+        _body.Squash(-0.08f);
+        _bubble.Highlight(item);
+    }
+
+    // Um produto na mão do jogador está perto ou longe da cabeça. Se for do pedido, o cliente se estica para pegar
+    public void ReactToNear(FoodData item, bool isNear)
+    {
+        _body.HoldScale(isNear && Wants(item) ? new Vector2(0.95f, 1.08f) : Vector2.One);
+    }
+
+    // O jogador soltou o produto: volta ao normal
+    public void CalmDown()
+    {
+        _body.HoldScale(Vector2.One);
+        _bubble.Highlight(null);
     }
 
     // Um produto entregue sumiu atrás do balcão. Quando some o último, o cliente vai embora
@@ -72,13 +140,39 @@ public partial class Customer : Area2D
     private void StartWaiting()
     {
         IsWaiting = true;
+        _body.Squash(0.12f);
         _bubble.ShowItems(_pending);
+        _bubble.PopIn();
+        Speak();
+    }
+
+    // Faz um som de fala por produto do pedido
+    private void Speak()
+    {
+        Tween tween = CreateTween();
+        foreach (FoodData _ in _pending)
+        {
+            tween.TweenCallback(Callable.From(() =>
+                SoundManager.Play(Sfx.Talk, _voice * (float)GD.RandRange(0.85, 1.2), SoundVolume - 4f)));
+            tween.TweenInterval(0.09);
+        }
+    }
+
+    // Balança a cabeça para um produto que não pediu
+    private void Refuse()
+    {
+        SoundManager.Play(Sfx.Refuse, _voice);
+        _body.Shake(new Vector2(7f, 0f));
+        _bubble.Wiggle();
     }
 
     // Encerra o pedido, desce para trás do balcão e some
     private void Leave()
     {
         IsWaiting = false;
+        SoundManager.Play(Sfx.OrderDone, volumeDb: SoundVolume);
+        _body.Squash(-0.2f);
+        PixelBurst.Play(GetParent(), BurstType.Hearts, HeadPosition);
         EmitSignal(SignalName.OrderCompleted);
         MoveTo(Vector2.Down * HiddenOffset, Colors.Transparent, Tween.EaseType.In).TweenCallback(Callable.From(Disappear));
     }

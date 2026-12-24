@@ -17,6 +17,9 @@ public partial class CustomerSpawner : Node2D
     // Multiplica o tempo de espera pelo próximo cliente: 0,5 é a metade
     public float DelayMultiplier { get; set; } = 1f;
 
+    // Volume dos sons dos clientes, em decibéis
+    public float SoundVolume { get; set; }
+
     // Diz se há um pedido em andamento
     public bool HasOpenOrder => CurrentCustomer != null;
 
@@ -45,6 +48,7 @@ public partial class CustomerSpawner : Node2D
     private void SpawnCustomer()
     {
         var customer = CustomerScene.Instantiate<Customer>();
+        customer.SoundVolume = SoundVolume;
         customer.OrderCompleted += OnOrderCompleted;
         customer.Left += WaitForNextCustomer;
         AddChild(customer);

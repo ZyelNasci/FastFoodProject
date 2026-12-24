@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://_Prefabs/MoneyPopup.tscn" id="14_popup"]
 [ext_resource type="Script" path="res://_Scripts/Stores/Attendant.cs" id="15_attendant"]
 [ext_resource type="Texture2D" path="res://_Sprites/Skins/Backgrounds/Diner.png" id="16_background"]
+[ext_resource type="Script" path="res://_Scripts/Effects/MoneyCounter.cs" id="17_counter"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_68vxo"]
 size = Vector2(144, 21)
@@ -88,6 +89,7 @@ offset_bottom = 103.0
 text = "$ 0"
 label_settings = SubResource("LabelSettings_suqe6")
 vertical_alignment = 1
+script = ExtResource("17_counter")
 
 [node name="FoodSlots" type="Node2D" parent="."]
 

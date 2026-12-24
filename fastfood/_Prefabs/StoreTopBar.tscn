@@ -89,3 +89,10 @@ focus_mode = 0
 text = "Skins"
 script = ExtResource("8_text")
 alignment = 0
+
+[node name="StatsButton" type="Button" parent="Menu/Items"]
+layout_mode = 2
+focus_mode = 0
+text = "Statistics"
+script = ExtResource("8_text")
+alignment = 0

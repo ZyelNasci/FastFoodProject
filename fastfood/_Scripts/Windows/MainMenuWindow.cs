@@ -7,7 +7,6 @@ public partial class MainMenuWindow : PopupWindow
 
     private MoneyManager _money;
     private StoreManager _stores;
-    private Label _moneyLabel;
     private Button _newStoreButton;
 
     // Procura o menu principal na cena
@@ -23,7 +22,6 @@ public partial class MainMenuWindow : PopupWindow
         AddToGroup(GroupName);
         _money = GetNode<MoneyManager>("/root/MoneyManager");
         _stores = GetNode<StoreManager>("../StoreManager");
-        _moneyLabel = GetNode<Label>("Items/Money/Label");
         _newStoreButton = GetNode<Button>("Items/NewStoreButton");
 
         _newStoreButton.Pressed += _stores.TryBuyStore;
@@ -46,16 +44,15 @@ public partial class MainMenuWindow : PopupWindow
     // Abre se estiver fechada, e fecha se estiver aberta
     public void Toggle()
     {
-        if (Visible)
+        if (IsOpen)
             Close();
         else
             Open();
     }
 
-    // Mostra o dinheiro do jogador e atualiza o que ele pode comprar
+    // Atualiza o que o jogador pode comprar. O valor aparece sozinho no visor
     private void UpdateMoney(double total)
     {
-        _moneyLabel.Text = MoneyManager.Format(total);
         UpdateNewStoreButton();
     }
 
@@ -63,6 +60,11 @@ public partial class MainMenuWindow : PopupWindow
     private void UpdateNewStoreButton()
     {
         _newStoreButton.Text = _stores.CanAddStore ? "New store " + MoneyManager.Format(_stores.NextPrice) : "Max stores";
+        bool wasDisabled = _newStoreButton.Disabled;
         _newStoreButton.Disabled = !_stores.CanAddStore || _money.Total < _stores.NextPrice;
+
+        // Chama a atenção quando o dinheiro passa a dar
+        if (wasDisabled && !_newStoreButton.Disabled)
+            Juice.Of(_newStoreButton).Punch(0.12f);
     }
 }

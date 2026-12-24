@@ -4,6 +4,7 @@ using Godot;
 public partial class DragManager : Node2D
 {
     private Draggable _selected;
+    private Draggable _hovered;
     private Vector2 _grabOffset;
     private ClickThroughManager _clickThrough;
 
@@ -11,6 +12,14 @@ public partial class DragManager : Node2D
     public override void _Ready()
     {
         _clickThrough = GetNode<ClickThroughManager>("/root/ClickThroughManager");
+    }
+
+    // Descobre o que está embaixo do mouse, para destacar
+    public override void _PhysicsProcess(double delta)
+    {
+        if (_selected != null) return;
+
+        SetHovered(_clickThrough.IsMouseOver ? PointerPicker.FindTop(this, _clickThrough.MousePosition) as Draggable : null);
     }
 
     // Durante um arrasto, trata o movimento e o soltar antes da interface, para um botão no caminho não interromper
@@ -62,10 +71,24 @@ public partial class DragManager : Node2D
 
         if (PointerPicker.FindTop(this, position) is not Draggable target) return;
 
+        SetHovered(target);
         _selected = target;
         _grabOffset = position - target.GlobalPosition;
         _clickThrough.KeepClickable = true;
         target.StartDragging();
+    }
+
+    // Troca o objeto destacado e o desenho do mouse
+    private void SetHovered(Draggable target)
+    {
+        if (_hovered == target) return;
+
+        if (IsInstanceValid(_hovered))
+            _hovered.SetHovered(false);
+
+        _hovered = target;
+        _hovered?.SetHovered(true);
+        Input.SetDefaultCursorShape(target is Food ? Input.CursorShape.PointingHand : Input.CursorShape.Arrow);
     }
 
     // Solta o objeto que está sendo arrastado

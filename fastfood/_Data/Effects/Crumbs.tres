@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BurstData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Effects/BurstData.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+Shape = 0
+Count = 9
+Colors = PackedColorArray(1, 0.8, 0.5, 1)
+Speed = Vector2(35, 95)
+Direction = -90.0
+Spread = 200.0
+Gravity = 260.0
+Drag = 0.8
+Lifetime = Vector2(0.3, 0.6)

@@ -24,6 +24,9 @@ public partial class FloatingWindow : Draggable
     /// <summary>Tamanho em que a janela aparece na primeira vez: 0 é o menor.</summary>
     [Export(PropertyHint.Range, "0,2,1,or_greater")] public int DefaultSizeIndex { get; private set; }
 
+    /// <summary>Menor tamanho que a janela pode ter: 0 é o menor da lista.</summary>
+    [Export(PropertyHint.Range, "0,2,1,or_greater")] public int MinSizeIndex { get; private set; }
+
     // Posição do tamanho atual na lista de tamanhos
     public int SizeIndex { get; private set; }
 
@@ -47,6 +50,15 @@ public partial class FloatingWindow : Draggable
     // Diz se o jogador está arrastando esta janela, ou a que está colada nela
     protected bool IsBeingMoved => IsDragging || Attached is { IsDragging: true };
 
+    // Diz se a janela está aberta
+    public virtual bool IsOpen => true;
+
+    // A janela inteira balança, com tudo que tem dentro
+    protected override CanvasItem JuiceTarget => this;
+
+    // Duas janelas coladas não se inclinam, para não parecerem soltas uma da outra
+    protected override float MaxLean => Attached == null ? 0.03f : 0f;
+
     private Rect2 _visibleArea;
 
     // Volta para o lugar e o tamanho salvos
@@ -60,7 +72,7 @@ public partial class FloatingWindow : Draggable
             GD.PushError($"A janela '{Name}' está sem SaveId.");
 
         int savedSize = SaveManager.Data.GetValue(SaveSection, SizeKey, DefaultSizeIndex).AsInt32();
-        SetSizeIndex(Mathf.Clamp(savedSize, 0, WindowSettings.Scales.Length - 1));
+        SetSizeIndex(Mathf.Clamp(savedSize, MinSizeIndex, WindowSettings.Scales.Length - 1));
         DragTo(SaveManager.Data.GetValue(SaveSection, PositionKey, GlobalPosition).AsVector2());
     }
 
@@ -94,6 +106,9 @@ public partial class FloatingWindow : Draggable
     {
         base.StartDragging();
         Attached?.MoveToFront();
+        SoundManager.Play(Sfx.Grab, 0.75f, -6f);
+        Juice.Pivot = null;
+        Juice.Punch(0.02f);
     }
 
     // Salva o lugar novo ao terminar o arrasto
@@ -101,6 +116,8 @@ public partial class FloatingWindow : Draggable
     {
         base.StopDragging();
         SaveManager.RequestSave();
+        SoundManager.Play(Sfx.Drop, 0.75f, -6f);
+        Juice.Squash(0.02f);
     }
 
     // Move a janela e leva junto a que está colada
@@ -125,7 +142,7 @@ public partial class FloatingWindow : Draggable
     public bool CanStepSize(int direction)
     {
         int index = SizeIndex + direction;
-        if (index < 0 || index >= WindowSettings.Scales.Length) return false;
+        if (index < MinSizeIndex || index >= WindowSettings.Scales.Length) return false;
         if (direction < 0) return true;
 
         float scale = WindowSettings.Scales[index];
@@ -147,9 +164,16 @@ public partial class FloatingWindow : Draggable
         if (!CanStepSize(direction)) return;
 
         Vector2 localAnchor = ToLocal(anchor);
+        float oldScale = Scale.X;
         SetSizeIndex(SizeIndex + direction);
         Attached?.MatchSize(this);
         DragTo(GlobalPosition + anchor - ToGlobal(localAnchor));
+
+        // O desenho sai do tamanho antigo e cresce até o novo. O botão clicado continua parado
+        SoundManager.Play(Sfx.Resize, direction > 0 ? 1.2f : 0.85f);
+        Juice.Pivot = localAnchor;
+        Juice.PopIn(0f, oldScale / Scale.X);
+        Attached?.Juice.PopIn(0f, oldScale / Scale.X);
 
         OnResized();
         EmitSignal(SignalName.Resized);

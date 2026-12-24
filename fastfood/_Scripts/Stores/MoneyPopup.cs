@@ -16,6 +16,11 @@ public partial class MoneyPopup : Label
         Size = GetMinimumSize();
         Position = (position - Size / 2f).Round();
 
+        // Salta de pequeno para o tamanho normal, passando um pouco dele
+        PivotOffset = Size / 2f;
+        Scale = Vector2.One * 0.3f;
+        CreateTween().TweenProperty(this, "scale", Vector2.One, 0.25f).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
+
         Tween tween = CreateTween();
         tween.TweenProperty(this, "position:y", Position.Y - Rise, Duration).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
         tween.Parallel().TweenProperty(this, "modulate:a", 0f, Duration * 0.4f).SetDelay(Duration * 0.6f);
