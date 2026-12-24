@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" path="res://_Sprites/Placeholder/Attendant/HandClosed.png" id="20_closed"]
 [ext_resource type="Texture2D" path="res://_Sprites/Placeholder/Attendant/Sleeve.png" id="21_sleeve"]
 [ext_resource type="Script" path="res://_Scripts/Events/RushLights.cs" id="22_lights"]
+[ext_resource type="PackedScene" path="res://_Prefabs/StoreTag.tscn" id="23_tag"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_68vxo"]
 size = Vector2(144, 21)
@@ -144,3 +145,5 @@ offset_bottom = -102.5
 [node name="RushLights" type="Node2D" parent="."]
 visible = false
 script = ExtResource("22_lights")
+
+[node name="Tag" parent="." instance=ExtResource("23_tag")]

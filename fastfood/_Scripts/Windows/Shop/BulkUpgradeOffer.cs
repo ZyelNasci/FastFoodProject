@@ -15,10 +15,19 @@ public class BulkUpgradeOffer : BulkOffer
     // Só vira uma compra nova quando todas as lojas passam do nível atual, para a bolinha não acender a cada loja
     public override string PurchaseId => $"{_upgrade.Id} {Stores.Select(store => store.Upgrades.GetLevel(_upgrade)).DefaultIfEmpty().Min()}";
 
+    // Explica o upgrade no balão e mostra o nível em cada loja
+    public override InfoText Details => new(LanguageManager.Translate(Title), LanguageManager.Translate(_upgrade.Details), GetStoreNote: GetLevel);
+
     // Guarda o upgrade
     public BulkUpgradeOffer(Func<IEnumerable<FoodStore>> getStores, MoneyManager money, UpgradeData upgrade) : base(getStores, money)
     {
         _upgrade = upgrade;
+    }
+
+    // Nível de uma loja, como "3/30"
+    private StoreNote GetLevel(FoodStore store)
+    {
+        return new StoreNote(Icon, $"{store.Upgrades.GetLevel(_upgrade)}/{_upgrade.MaxLevel}");
     }
 
     // Só as lojas que não chegaram no nível máximo

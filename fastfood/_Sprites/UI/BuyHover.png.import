@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8k5qadvplcwo"
-path="res://.godot/imported/MenuWindow.png-df8f8c77c0caa949242b3118533b530f.ctex"
+uid="uid://byyp5ld3unvju"
+path="res://.godot/imported/BuyHover.png-59b2967605c940f45c9f70f3eaa7cc26.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://_Sprites/UI/MenuWindow.png"
-dest_files=["res://.godot/imported/MenuWindow.png-df8f8c77c0caa949242b3118533b530f.ctex"]
+source_file="res://_Sprites/UI/BuyHover.png"
+dest_files=["res://.godot/imported/BuyHover.png-59b2967605c940f45c9f70f3eaa7cc26.ctex"]
 
 [params]
 

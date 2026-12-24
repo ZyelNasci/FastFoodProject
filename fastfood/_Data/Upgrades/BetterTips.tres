@@ -7,6 +7,7 @@
 script = ExtResource("1_script")
 DisplayName = "Better tips"
 Description = "+2% tip chance"
+Details = "Raises the chance of a tip. A tip is worth the same as the order."
 Icon = ExtResource("2_icon")
 Type = 3
 BonusPerLevel = 0.02

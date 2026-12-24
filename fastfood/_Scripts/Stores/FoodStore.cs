@@ -35,6 +35,9 @@ public partial class FoodStore : FloatingWindow
     // Onde ficam as comidas que estão na barraca, atrás da barra de cima
     public Node2D FoodContainer { get; private set; }
 
+    // Etiqueta que mostra algo sobre esta barraca, como o nível de um upgrade
+    public StoreTag Tag { get; private set; }
+
     // Upgrades e skins desta barraca
     public StoreUpgrades Upgrades { get; private set; }
     public StoreSkins Skins { get; private set; }
@@ -87,6 +90,7 @@ public partial class FoodStore : FloatingWindow
         _moneyCounter = GetNode<MoneyCounter>("MoneyLabel");
         _spawner = GetNode<CustomerSpawner>("CustomerSpawner");
         FoodContainer = GetNode<Node2D>("Foods");
+        Tag = GetNode<StoreTag>("Tag");
 
         var catalog = GetNode<ContentCatalog>("/root/ContentCatalog");
         Stats.Load(SaveManager.Data, SaveSection);

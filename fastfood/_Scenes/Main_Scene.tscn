@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" path="res://_Prefabs/EventBanner.tscn" id="12_banner"]
 [ext_resource type="PackedScene" path="res://_Prefabs/EventsWindow.tscn" id="13_events_window"]
 [ext_resource type="PackedScene" path="res://_Prefabs/BulkShopWindow.tscn" id="14_bulk"]
+[ext_resource type="PackedScene" path="res://_Prefabs/InfoBalloon.tscn" id="15_info"]
+[ext_resource type="PackedScene" path="res://_Prefabs/GeneralStatsWindow.tscn" id="16_general"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_fgbs7")
@@ -52,3 +54,8 @@ position = Vector2(1000, 359)
 
 [node name="BulkShopWindow" parent="." instance=ExtResource("14_bulk")]
 position = Vector2(1000, 359)
+
+[node name="GeneralStatsWindow" parent="." instance=ExtResource("16_general")]
+position = Vector2(1000, 359)
+
+[node name="InfoBalloon" parent="." instance=ExtResource("15_info")]

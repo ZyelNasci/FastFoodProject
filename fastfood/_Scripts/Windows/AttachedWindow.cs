@@ -2,14 +2,19 @@ using Godot;
 using System.Linq;
 
 // Base das janelas que abrem coladas em outra, chamada aqui de host. As duas andam e mudam de tamanho juntas.
-// Fica à direita do host, ou à esquerda quando não cabe, e nunca sai da tela
+// Fica à direita do host, ou à esquerda quando não cabe, e nunca sai da tela. Com ReplacesHost, ocupa o lugar dele
 public abstract partial class AttachedWindow : PopupWindow
 {
+    /// <summary>Ligado, esta janela aparece no lugar do host, com um botão de voltar, em vez de ao lado dele.</summary>
+    [Export] public bool ReplacesHost { get; private set; }
+
     // Janela em que esta está colada, ou nulo quando está fechada
     protected FloatingWindow Host { get; private set; }
 
     // A inclinação separaria as duas janelas
-    protected override float MaxLean => 0f;
+    protected override float MaxLean => ReplacesHost ? base.MaxLean : 0f;
+
+    protected override bool IsSwapping => ReplacesHost && Host is { IsOpen: true };
 
     // O lugar e o tamanho são sempre os do host
     protected override bool RemembersPlace => false;
@@ -23,7 +28,15 @@ public abstract partial class AttachedWindow : PopupWindow
     // Menor X do host em que esta janela ainda cabe à esquerda dele
     private float LeftLimit => HalfSize.X - GetOffsetX(true);
 
-    // Fecha e descola do host
+    // Liga o botão de voltar
+    public override void _Ready()
+    {
+        base._Ready();
+        if (ReplacesHost)
+            GetNode<PixelButton>("TopBar/BackButton").Pressed += Close;
+    }
+
+    // Fecha e descola do host. No lugar dele, faz ele aparecer de novo
     public override void Close()
     {
         base.Close();
@@ -47,9 +60,31 @@ public abstract partial class AttachedWindow : PopupWindow
             base.DragTo(target);
     }
 
+    // Diz se dá para mudar de tamanho. No lugar do host, quem muda é ele, que leva esta junto
+    public override bool CanStepSize(int direction)
+    {
+        return ReplacesHost && Host != null ? Host.CanStepSize(direction) : base.CanStepSize(direction);
+    }
+
+    // Muda de tamanho. No lugar do host, quem muda é ele, que leva esta junto
+    public override void StepSize(int direction, Vector2 anchor)
+    {
+        if (ReplacesHost && Host != null)
+            Host.StepSize(direction, anchor);
+        else
+            base.StepSize(direction, anchor);
+    }
+
     // Ajusta o destino do host para esta janela caber em um dos lados
     public Vector2 MakeRoom(Vector2 hostTarget)
     {
+        // No lugar do host, os topos ficam juntos e só a altura pode não caber
+        if (ReplacesHost)
+        {
+            float bottom = GetPlace(false).Y + HalfSize.Y - Host.GlobalPosition.Y;
+            return new Vector2(hostTarget.X, Mathf.Min(hostTarget.Y, GetViewportRect().Size.Y - bottom));
+        }
+
         // Durante o arrasto por esta janela, ela não troca de lado, para não fugir do mouse
         if (IsDragging)
             return new Vector2(_isOnLeft ? Mathf.Max(hostTarget.X, LeftLimit) : Mathf.Min(hostTarget.X, RightLimit), hostTarget.Y);
@@ -63,7 +98,7 @@ public abstract partial class AttachedWindow : PopupWindow
     // Vai para o lado do host, com os topos alinhados. Troca de lado quando não cabe mais no atual
     public void FollowHost()
     {
-        if (!Fits(_isOnLeft))
+        if (!ReplacesHost && !Fits(_isOnLeft))
             _isOnLeft = !_isOnLeft;
 
         base.DragTo(GetPlace(_isOnLeft));
@@ -78,13 +113,24 @@ public abstract partial class AttachedWindow : PopupWindow
             host.Attached?.Close();
             Host = host;
             host.SetAttached(this);
+            if (ReplacesHost)
+                (host as PopupWindow)?.SetCovered(true);
         }
 
         host.MoveToFront();
         Open();
         MatchSize(host);
-        _isOnLeft = !IsBetterOnRight();
+        _isOnLeft = !ReplacesHost && !IsBetterOnRight();
         host.DragTo(host.GlobalPosition);
+    }
+
+    // No lugar do host, fecha os dois
+    protected override void OnClosePressed()
+    {
+        if (ReplacesHost && Host is PopupWindow host)
+            host.Close();
+        else
+            base.OnClosePressed();
     }
 
     // Solta do host, sem fechar
@@ -93,6 +139,8 @@ public abstract partial class AttachedWindow : PopupWindow
         FloatingWindow host = Host;
         Host = null;
         host?.SetAttached(null);
+        if (ReplacesHost)
+            (host as PopupWindow)?.SetCovered(false);
     }
 
     // Escolhe o lado ao abrir: o direito, a não ser que ele não caiba ou só ele esteja ocupado por outra janela
@@ -123,7 +171,7 @@ public abstract partial class AttachedWindow : PopupWindow
     private Vector2 GetPlace(bool left)
     {
         float top = Host.VisibleRect.Position.Y + GlobalPosition.Y - VisibleRect.Position.Y;
-        return new Vector2(Host.GlobalPosition.X + GetOffsetX(left), top);
+        return new Vector2(Host.GlobalPosition.X + (ReplacesHost ? 0f : GetOffsetX(left)), top);
     }
 
     // Distância na horizontal entre os centros das duas janelas. O espaço visível é o mesmo do encaixe entre lojas

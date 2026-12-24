@@ -13,11 +13,25 @@ public class FoodOffer : ShopOffer
     public override double Price => _food.UnlockPrice;
     public override string PurchaseId => _food.Id;
 
+    // Explica que ela troca de lugar com a que está à venda
+    public override InfoText Details => new(LanguageManager.Translate(Title), GetCategoryRule(_food.Category), LanguageManager.Translate("Earns {0} per sale", Info));
+
     // Guarda a barraca e a comida
     public FoodOffer(FoodStore store, FoodData food)
     {
         _store = store;
         _food = food;
+    }
+
+    // Explica que só uma comida de cada categoria fica à venda
+    public static string GetCategoryRule(FoodCategory category)
+    {
+        return LanguageManager.Translate(category switch
+        {
+            FoodCategory.MainDish => "Each store sells one main dish at a time.",
+            FoodCategory.Side => "Each store sells one side at a time.",
+            _ => "Each store sells one drink at a time."
+        });
     }
 
     // Só não pode com a que já está à venda, ou sem dinheiro para comprar

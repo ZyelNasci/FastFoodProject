@@ -13,7 +13,8 @@ Nada disto precisa de código. Os caminhos são a partir da pasta `fastfood`.
 1. Em `_Data/Upgrades`, crie um Resource do tipo `UpgradeData`. Ele aparece sozinho no Shop e na janela Upgrades do menu principal.
 2. `BonusPerLevel` é quanto cada nível soma: 0,1 é 10%. O preço começa em `BasePrice` e multiplica por `PriceMultiplier` a cada nível.
    - Se o primeiro nível for diferente dos outros, como no Atendente, use `SecondLevelPrice` para o preço a partir do segundo e `LevelDescription` para o texto.
-3. Um efeito que ainda não existe precisa de código: adicione em `_Scripts/Data/UpgradeType.cs` e use com `Upgrades.GetBonus`.
+3. Em `Details`, escreva a explicação completa, em inglês. Ela aparece no balão com o mouse em cima e também precisa de tradução.
+4. Um efeito que ainda não existe precisa de código: adicione em `_Scripts/Data/UpgradeType.cs` e use com `Upgrades.GetBonus`.
 - O tempo entre as entregas do Atendente fica no nó `Attendant` da `_Prefabs/StoreFood.tscn`.
 
 ## Skin nova
@@ -83,8 +84,10 @@ Ficam em `_Data/Settings/WindowSettings.tres`, do menor para o maior. No mesmo a
 ## Janela nova (precisa de código)
 - Herde de `PopupWindow` se ela abre e fecha, de `AttachedWindow` se abre colada em outra, ou de `FloatingWindow` se fica sempre aberta, e ponha a barra `WindowTopBar`. Use `_Prefabs/MainMenuWindow.tscn` como modelo.
 - Para uma janela com abas e lista, herde de `OfferWindow` e use `_Prefabs/SkinShopWindow.tscn` como modelo.
+- Para uma `AttachedWindow` aparecer no lugar da outra, como as telas do menu principal, ligue `ReplacesHost` e ponha a barra com `BackButton`. Use `_Prefabs/SettingsWindow.tscn` como modelo.
+- **Balão de informação:** chame `InfoBalloon.Attach(controle, () => new InfoText(nome, explicação, valores))`, com os textos já traduzidos. Para ele abrir só em algumas partes do controle, passe elas no fim. Numa oferta do Shop, preencha o `Details` dela.
 - Preencha o `SaveId` com um nome que nenhuma outra janela usa. As coladas não precisam.
-- Uma `AttachedWindow` abre com `AttachTo` e não usa a barra `WindowTopBar`. Use `_Prefabs/SettingsWindow.tscn` como modelo.
+- Uma `AttachedWindow` abre com `AttachTo`. Colada ao lado, ela não usa a barra `WindowTopBar`. Use `_Prefabs/StatsWindow.tscn` como modelo.
 - Para salvar algo a mais, sobrescreva o `WriteSave` e chame `SaveManager.RequestSave()` quando o valor mudar.
 
 ## Camadas de física

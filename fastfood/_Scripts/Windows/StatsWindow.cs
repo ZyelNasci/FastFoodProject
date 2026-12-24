@@ -7,10 +7,7 @@ public partial class StatsWindow : AttachedWindow
 
     private FoodStore _store;
     private Texture2D _defaultFrame;
-    private Label _total;
-    private Label _perSecond;
-    private Label _foods;
-    private Label _customers;
+    private StatsPanel _panel;
 
     // Procura a janela de estatísticas na cena
     public static StatsWindow Find(SceneTree tree)
@@ -18,16 +15,13 @@ public partial class StatsWindow : AttachedWindow
         return tree.GetFirstNodeInGroup(GroupName) as StatsWindow;
     }
 
-    // Guarda os visores
+    // Guarda o painel e a moldura padrão
     public override void _Ready()
     {
         base._Ready();
         AddToGroup(GroupName);
         _defaultFrame = Sprite.Texture;
-        _total = GetNode<Label>("Items/Total/Label");
-        _perSecond = GetNode<Label>("Items/PerSecond/Label");
-        _foods = GetNode<Label>("Items/Foods/Label");
-        _customers = GetNode<Label>("Items/Customers/Label");
+        _panel = GetNode<StatsPanel>("Items");
     }
 
     // Mantém os valores em dia. Fechada, a janela não processa
@@ -35,7 +29,7 @@ public partial class StatsWindow : AttachedWindow
     {
         base._Process(delta);
         if (_store != null)
-            UpdateValues(true);
+            _panel.Display(new[] { _store.Stats }, true);
     }
 
     // Abre colada na barraca. Fecha o Shop, porque só uma barraca fica com janela aberta por vez
@@ -44,32 +38,7 @@ public partial class StatsWindow : AttachedWindow
         ShopWindow.Find(GetTree())?.Close();
         _store = store;
         Sprite.Texture = store.MenuFrame ?? _defaultFrame;
-        UpdateValues(false);
+        _panel.Display(new[] { _store.Stats }, false);
         AttachTo(store);
-    }
-
-    // Escreve os valores. Com animate, os que só crescem dão um pulinho quando mudam
-    private void UpdateValues(bool animate)
-    {
-        StoreStats stats = _store.Stats;
-        SetValue(_total, MoneyManager.Format(stats.TotalEarned), animate);
-        SetValue(_foods, LanguageManager.FormatNumber(stats.FoodsSold), animate);
-        SetValue(_customers, LanguageManager.FormatNumber(stats.CustomersServed), animate);
-
-        // A média muda o tempo todo, então não pula. As casas decimais aparecem porque ela começa baixa
-        SetValue(_perSecond, "$ " + LanguageManager.FormatNumber(stats.GetPerSecond(), 2), false);
-    }
-
-    // Escreve num visor, se o texto for outro
-    private static void SetValue(Label label, string text, bool animate)
-    {
-        if (label.Text == text) return;
-
-        label.Text = text;
-        if (!animate) return;
-
-        Juice juice = Juice.Of(label);
-        juice.Pivot = new Vector2(0f, label.Size.Y / 2f);
-        juice.Punch(0.1f);
     }
 }

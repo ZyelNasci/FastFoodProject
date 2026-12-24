@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Windows/StatsPanel.cs" id="1_panel"]
+[ext_resource type="Theme" path="res://_Themes/WindowTheme.tres" id="10_theme"]
+[ext_resource type="FontFile" path="res://_Fonts/PixelDigital.fnt" id="11_font"]
+
+[sub_resource type="StyleBoxFlat" id="ValuePanel"]
+content_margin_left = 4.0
+content_margin_top = 1.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+bg_color = Color(0, 0, 0, 1)
+anti_aliasing = false
+
+[sub_resource type="LabelSettings" id="ValueLabel"]
+font = ExtResource("11_font")
+font_size = 15
+font_color = Color(0, 1, 0, 1)
+
+[node name="StatsPanel" type="VBoxContainer"]
+offset_right = 128.0
+offset_bottom = 176.0
+mouse_filter = 2
+theme = ExtResource("10_theme")
+theme_override_constants/separation = 4
+script = ExtResource("1_panel")
+
+[node name="TotalTitle" type="Label" parent="."]
+layout_mode = 2
+text = "Total earned"
+
+[node name="Total" type="PanelContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ValuePanel")
+
+[node name="Label" type="Label" parent="Total"]
+layout_mode = 2
+text = "$ 0"
+label_settings = SubResource("ValueLabel")
+
+[node name="Space" type="Control" parent="."]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PerSecondTitle" type="Label" parent="."]
+layout_mode = 2
+text = "Per second"
+
+[node name="PerSecond" type="PanelContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ValuePanel")
+
+[node name="Label" type="Label" parent="PerSecond"]
+layout_mode = 2
+text = "$ 0"
+label_settings = SubResource("ValueLabel")
+
+[node name="FoodsSpace" type="Control" parent="."]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="FoodsTitle" type="Label" parent="."]
+layout_mode = 2
+text = "Foods sold"
+
+[node name="Foods" type="PanelContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ValuePanel")
+
+[node name="Label" type="Label" parent="Foods"]
+layout_mode = 2
+text = "0"
+label_settings = SubResource("ValueLabel")
+
+[node name="CustomersSpace" type="Control" parent="."]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CustomersTitle" type="Label" parent="."]
+layout_mode = 2
+text = "Customers served"
+
+[node name="Customers" type="PanelContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ValuePanel")
+
+[node name="Label" type="Label" parent="Customers"]
+layout_mode = 2
+text = "0"
+label_settings = SubResource("ValueLabel")

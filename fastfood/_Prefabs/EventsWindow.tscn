@@ -2,29 +2,34 @@
 
 [ext_resource type="Script" path="res://_Scripts/Windows/EventsWindow.cs" id="1_window"]
 [ext_resource type="Resource" path="res://_Data/Settings/WindowSettings.tres" id="2_settings"]
-[ext_resource type="Texture2D" path="res://_Sprites/UI/MenuWindow.png" id="3_sprite"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/MainMenuWindow.png" id="3_sprite"]
 [ext_resource type="Script" path="res://_Scripts/Windows/PixelButton.cs" id="5_button"]
 [ext_resource type="Script" path="res://_Scripts/Windows/TextButton.cs" id="6_text"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonClose.png" id="9_close"]
 [ext_resource type="Theme" path="res://_Themes/WindowTheme.tres" id="10_theme"]
+[ext_resource type="Script" path="res://_Scripts/Windows/WindowTopBar.cs" id="bar"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonBack.png" id="back"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonDecrease.png" id="decrease"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonIncrease.png" id="increase"]
 
 [sub_resource type="RectangleShape2D" id="BarShape"]
 size = Vector2(144, 21)
 
 [sub_resource type="RectangleShape2D" id="BodyShape"]
-size = Vector2(145, 115)
+size = Vector2(145, 179)
 
 [node name="EventsWindow" type="Area2D"]
 texture_filter = 1
 collision_mask = 0
 script = ExtResource("1_window")
+ReplacesHost = true
 WindowSettings = ExtResource("2_settings")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("3_sprite")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -57)
+position = Vector2(0, -89)
 shape = SubResource("BarShape")
 
 [node name="MouseBlocker" type="Area2D" parent="."]
@@ -36,10 +41,10 @@ collision_mask = 0
 shape = SubResource("BodyShape")
 
 [node name="Title" type="Label" parent="."]
-offset_left = -68.0
-offset_top = -65.0
+offset_left = -55.0
+offset_top = -97.0
 offset_right = 20.0
-offset_bottom = -49.0
+offset_bottom = -81.0
 theme = ExtResource("10_theme")
 text = "Events"
 vertical_alignment = 1
@@ -48,10 +53,11 @@ vertical_alignment = 1
 layout_mode = 3
 anchors_preset = 0
 offset_left = 69.0
-offset_top = -65.0
+offset_top = -97.0
 offset_right = 69.0
-offset_bottom = -65.0
+offset_bottom = -97.0
 mouse_filter = 2
+script = ExtResource("bar")
 
 [node name="CloseButton" type="TextureButton" parent="TopBar"]
 layout_mode = 0
@@ -63,11 +69,41 @@ focus_mode = 0
 texture_normal = ExtResource("9_close")
 script = ExtResource("5_button")
 
+[node name="BackButton" type="TextureButton" parent="TopBar"]
+layout_mode = 0
+offset_left = -138.0
+offset_top = 2.0
+offset_right = -125.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("back")
+script = ExtResource("5_button")
+
+[node name="DecreaseButton" type="TextureButton" parent="TopBar"]
+layout_mode = 0
+offset_left = -45.0
+offset_top = 2.0
+offset_right = -32.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("decrease")
+script = ExtResource("5_button")
+
+[node name="IncreaseButton" type="TextureButton" parent="TopBar"]
+layout_mode = 0
+offset_left = -30.0
+offset_top = 2.0
+offset_right = -17.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("increase")
+script = ExtResource("5_button")
+
 [node name="Items" type="VBoxContainer" parent="."]
 offset_left = -64.0
-offset_top = -41.0
+offset_top = -73.0
 offset_right = 64.0
-offset_bottom = 59.0
+offset_bottom = 91.0
 mouse_filter = 2
 theme = ExtResource("10_theme")
 theme_override_constants/separation = 4

@@ -309,3 +309,63 @@ msgstr "ピザや"
 
 msgid "City"
 msgstr "まち"
+
+# Balões de informação
+
+msgid "New store"
+msgstr "あたらしいみせ"
+
+msgid "Always on top"
+msgstr "つねに まえ"
+
+msgid "Store groups"
+msgstr "みせの グループ"
+
+msgid "Now: {0}"
+msgstr "いま: {0}"
+
+msgid "Next level: {0}"
+msgstr "つぎの レベル: {0}"
+
+msgid "Earns {0} per sale"
+msgstr "ひとつ {0}"
+
+msgid "Customers arrive faster. The store still holds 3 at a time."
+msgstr "おきゃくが はやく くる. みせに はいれるのは 3にんまで."
+
+msgid "Customers pay more for all the foods of the store."
+msgstr "みせの たべものが ぜんぶ たかく うれる."
+
+msgid "Raises the chance of a tip. A tip is worth the same as the order."
+msgstr "チップを もらいやすくなる. チップは ちゅうもんと おなじ がく."
+
+msgid "A hand delivers the orders for you while the game is open. The next levels make it faster."
+msgstr "ゲームちゅう てが かわりに たべものを わたす. レベルが あがると はやくなる."
+
+msgid "Each store sells one main dish at a time."
+msgstr "メインは みせに ひとつだけ."
+
+msgid "Each store sells one side at a time."
+msgstr "サイドは みせに ひとつだけ."
+
+msgid "Each store sells one drink at a time."
+msgstr "ドリンクは みせに ひとつだけ."
+
+msgid "The stores that buy it start selling it right away."
+msgstr "かった みせは すぐに うりはじめる."
+
+msgid "Buy it once and use it in every store. To change it, open Skins in the list button of the store."
+msgstr "いちど かえば どの みせでも つかえる. みせの リストボタンの スキンで かえる."
+
+msgid "One more store to earn money. It has its own foods and upgrades."
+msgstr "みせが ひとつ ふえる. たべものと きょうかは みせごとに べつ."
+
+msgid "Keeps the game in front of the other windows of the computer."
+msgstr "ゲームを ほかの ウィンドウの まえに だす."
+
+msgid "Stores placed side by side form a group and move together."
+msgstr "となりどうしの みせが グループになって いっしょに うごく."
+
+# Ganho por segundo no menu principal
+msgid "{0} per second"
+msgstr "まいびょう {0}"

@@ -35,7 +35,7 @@ public partial class BulkShopWindow : OfferWindow
         Callable.From(WatchStores).CallDeferred();
     }
 
-    // Abre uma parte, colada no menu principal
+    // Abre uma parte, no lugar do menu principal
     public void OpenFor(MainMenuWindow menu, ShopSection section)
     {
         GetNode<Label>("Title").Text = section.ToString();

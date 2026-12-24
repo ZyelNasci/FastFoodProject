@@ -98,13 +98,21 @@ A loja tem quatro botões de menu. Os três primeiros abrem uma janela colada ne
   - Skins só escolhe quais a loja usa, entre as já compradas.
   - Statistics mostra o total que a loja já faturou, a média por segundo do último minuto, quantas comidas vendeu e quantos clientes atendeu.
   - Só uma loja fica com essa janela aberta por vez.
-- **Casinha:** abre o menu principal, com a compra de lojas, Upgrades, Foods, Skins, Settings, Events e fechar o jogo. Tudo entre Upgrades e Events abre uma janela colada nele. Upgrades e Foods compram para todas as lojas de uma vez e têm a mesma bolinha dos botões da loja.
+- **Casinha:** abre o menu principal, com a compra de lojas, Upgrades, Foods, Skins, Statistics, Settings, Events e fechar o jogo. Embaixo do dinheiro, mostra quanto todas as lojas juntas fazem por segundo, na média do último minuto. Tudo entre Upgrades e Events aparece no lugar dele, na mesma janela, com um botão de voltar em cima. Upgrades e Foods compram para todas as lojas de uma vez e têm a mesma bolinha dos botões da loja.
 
-Janelas coladas:
+No menu principal, o X e o Esc fecham tudo, e a casinha volta para a lista do menu. As telas de Upgrades, Foods, Skins e Statistics são mais altas, para caber mais itens. Statistics mostra os mesmos números da loja, somando todas.
+
+Janelas coladas, só nas lojas:
 - Andam e mudam de tamanho junto com a janela principal, arrastando qualquer uma das duas.
 - Ficam à direita, ou à esquerda se não couber ou se só a direita tiver outra janela. Trocam de lado sozinhas na borda e nunca saem da tela.
-- Têm só o botão de fechar. Fechar o menu principal fecha a janela colada nele.
-- As da loja usam as cores da moldura que a loja está usando. O menu principal e as janelas dele têm uma moldura própria, de letreiro de lanchonete.
+- Têm só o botão de fechar.
+- As da loja usam as cores da moldura que a loja está usando. O menu principal e as telas dele têm uma moldura própria, de letreiro de lanchonete.
+
+Compras:
+- O botão de compra é verde. Sem dinheiro, fica apagado.
+- Com o mouse em cima do nome ou da foto, um balão ao lado da janela explica o item. Têm balão os upgrades, as comidas, as skins à venda, "New store" e, em Settings, "Always on top" e "Store groups".
+- Nos upgrades da loja, o balão mostra o efeito de agora e o do próximo nível. Nos do menu principal, tem só a explicação.
+- Com o mouse em qualquer parte de um upgrade do menu principal, cada loja mostra o nível dela numa etiqueta amarela no topo. Numa comida, a etiqueta tem um ✔ em quem já tem ela, e fica apagada com um ✖ em quem não tem.
 
 - **PENDENTE:** preços finais de upgrades e skins.
 - Barraca nova se compra no menu principal. Preço provisório: a segunda custa 500, e cada próxima custa o dobro. O limite é 10.

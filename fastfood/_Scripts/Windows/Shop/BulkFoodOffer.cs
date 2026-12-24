@@ -12,6 +12,13 @@ public class BulkFoodOffer : BulkOffer
     public override string StatusText => HasPending ? null : "Owned";
     public override string PurchaseId => _food.Id;
 
+    // Explica que a comida entra no lugar da que está à venda, e mostra em cada loja se ela já tem
+    public override InfoText Details => new(
+        LanguageManager.Translate(Title),
+        $"{FoodOffer.GetCategoryRule(_food.Category)}\n{LanguageManager.Translate("The stores that buy it start selling it right away.")}",
+        LanguageManager.Translate("Earns {0} per sale", MoneyManager.Format(_food.Price)),
+        store => new StoreNote(Icon, HasItem: store.IsOwned(_food), IconScale: 0.5f));
+
     // Guarda a comida
     public BulkFoodOffer(Func<IEnumerable<FoodStore>> getStores, MoneyManager money, FoodData food) : base(getStores, money)
     {

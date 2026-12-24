@@ -139,7 +139,7 @@ public partial class FloatingWindow : Draggable
     }
 
     // Diz se dá para ir para o tamanho vizinho (-1 = menor, 1 = maior) sem passar da tela, contando a janela colada
-    public bool CanStepSize(int direction)
+    public virtual bool CanStepSize(int direction)
     {
         int index = SizeIndex + direction;
         if (index < MinSizeIndex || index >= WindowSettings.Scales.Length) return false;
@@ -151,7 +151,8 @@ public partial class FloatingWindow : Draggable
         if (Attached != null)
         {
             Vector2 other = Attached.Sprite.Texture.GetSize() * scale + rims;
-            size = new Vector2(size.X + WindowSettings.SnapGap + other.X, Mathf.Max(size.Y, other.Y));
+            float width = Attached.ReplacesHost ? Mathf.Max(size.X, other.X) : size.X + WindowSettings.SnapGap + other.X;
+            size = new Vector2(width, Mathf.Max(size.Y, other.Y));
         }
 
         Vector2 screen = GetViewportRect().Size;
@@ -159,7 +160,7 @@ public partial class FloatingWindow : Draggable
     }
 
     // Vai para o tamanho vizinho, mantendo o ponto âncora no mesmo lugar da tela. A janela colada muda junto
-    public void StepSize(int direction, Vector2 anchor)
+    public virtual void StepSize(int direction, Vector2 anchor)
     {
         if (!CanStepSize(direction)) return;
 
