@@ -76,7 +76,15 @@ public partial class StoreGroup : Draggable
         DrawRect(new Rect2(bar.Position.X, bar.End.Y - 2f, bar.Size.X, 2f), BorderColor);
 
         DrawSetTransform(bar.Position, 0f, Vector2.One * _barScale);
-        DrawString(_font, new Vector2(TitleX, TitleBaseline), Title, fontSize: FontSize, modulate: TitleColor);
+        DrawString(_font, new Vector2(TitleX, TitleBaseline), LanguageManager.Translate(Title), fontSize: FontSize, modulate: TitleColor);
+    }
+
+    // Redesenha o título ao trocar o idioma
+    public override void _Notification(int what)
+    {
+        base._Notification(what);
+        if (what == NotificationTranslationChanged)
+            QueueRedraw();
     }
 
     // Troca as barracas do grupo

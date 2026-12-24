@@ -34,6 +34,13 @@ public partial class MoneyCounter : Label
         _money.TotalChanged -= OnTotalChanged;
     }
 
+    // Reescreve o valor ao trocar o idioma, porque os separadores mudam
+    public override void _Notification(int what)
+    {
+        if (what == NotificationTranslationChanged && IsNodeReady())
+            Write(_shown);
+    }
+
     // Dá um pulinho, como quando chega uma moeda
     public void Bump()
     {

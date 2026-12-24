@@ -1,0 +1,311 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Janelas e botões
+
+msgid "Main menu"
+msgstr "Menú"
+
+msgid "New store {0}"
+msgstr "Nueva tienda {0}"
+
+msgid "Max stores"
+msgstr "Máximo de tiendas"
+
+msgid "Upgrades"
+msgstr "Mejoras"
+
+msgid "Foods"
+msgstr "Comidas"
+
+msgid "Skins"
+msgstr "Skins"
+
+msgid "Settings"
+msgstr "Opciones"
+
+msgid "Events"
+msgstr "Eventos"
+
+msgid "Quit"
+msgstr "Salir"
+
+msgid "Shop"
+msgstr "Tienda"
+
+msgid "Statistics"
+msgstr "Estadísticas"
+
+msgid "Group"
+msgstr "Grupo"
+
+# Abas
+
+msgid "Main dishes"
+msgstr "Platos principales"
+
+msgid "Sides"
+msgstr "Acompañamientos"
+
+msgid "Drinks"
+msgstr "Bebidas"
+
+msgid "Frames"
+msgstr "Marcos"
+
+msgid "Backgrounds"
+msgstr "Fondos"
+
+msgid "All stores"
+msgstr "Todas las tiendas"
+
+# Compras
+
+msgid "In use"
+msgstr "En uso"
+
+msgid "Use"
+msgstr "Usar"
+
+msgid "Owned"
+msgstr "Comprado"
+
+msgid "Max"
+msgstr "Máx"
+
+msgid "Earns {0}"
+msgstr "Rinde {0}"
+
+msgid "For {0} store"
+msgstr "Para {0} tienda"
+
+msgid "For {0} stores"
+msgstr "Para {0} tiendas"
+
+# Settings
+
+msgid "Language: {0}"
+msgstr "Idioma: {0}"
+
+msgid "Sound: {0}"
+msgstr "Sonido: {0}"
+
+msgid "Sound: Off"
+msgstr "Sonido: apagado"
+
+msgid "Always on top: {0}"
+msgstr "Siempre visible: {0}"
+
+msgid "Store groups: {0}"
+msgstr "Grupos de tiendas: {0}"
+
+msgid "On"
+msgstr "Sí"
+
+msgid "Off"
+msgstr "No"
+
+msgid "Reset progress"
+msgstr "Borrar progreso"
+
+msgid "Erase all progress?"
+msgstr "¿Borrar el progreso?"
+
+msgid "Yes, erase"
+msgstr "Sí, borrar"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+# Estatísticas
+
+msgid "Total earned"
+msgstr "Total ganado"
+
+msgid "Per second"
+msgstr "Por segundo"
+
+msgid "Foods sold"
+msgstr "Comidas vendidas"
+
+msgid "Customers served"
+msgstr "Clientes atendidos"
+
+# Eventos
+
+msgid "Next event {0}"
+msgstr "Próximo evento {0}"
+
+msgid "Ends in {0}"
+msgstr "Termina en {0}"
+
+msgid "Rush hour"
+msgstr "Hora pico"
+
+msgid "Earthquake"
+msgstr "Terremoto"
+
+msgid "Rush hour!"
+msgstr "¡Hora pico!"
+
+msgid "Earthquake!"
+msgstr "¡Terremoto!"
+
+msgid "Tip +{0}"
+msgstr "Propina +{0}"
+
+# Upgrades
+
+msgid "More customers"
+msgstr "Más clientes"
+
+msgid "+20% customers"
+msgstr "+20% clientes"
+
+msgid "Better prices"
+msgstr "Mejor precio"
+
+msgid "+20% income"
+msgstr "+20% por venta"
+
+msgid "Better tips"
+msgstr "Más propinas"
+
+msgid "+2% tip chance"
+msgstr "+2% de propina"
+
+msgid "Attendant"
+msgstr "Empleado"
+
+msgid "Serves for you"
+msgstr "Atiende por ti"
+
+msgid "+5% speed"
+msgstr "+5% velocidad"
+
+# Comidas
+
+msgid "Hamburger"
+msgstr "Hamburguesa"
+
+msgid "Hot dog"
+msgstr "Hot dog"
+
+msgid "Esfiha"
+msgstr "Esfiha"
+
+msgid "Tacos"
+msgstr "Tacos"
+
+msgid "Burrito"
+msgstr "Burrito"
+
+msgid "Pizza"
+msgstr "Pizza"
+
+msgid "Chicken bucket"
+msgstr "Cubo de pollo"
+
+msgid "Sushi"
+msgstr "Sushi"
+
+msgid "Feijoada"
+msgstr "Feijoada"
+
+msgid "BBQ ribs"
+msgstr "Costillas BBQ"
+
+msgid "Fries"
+msgstr "Papas fritas"
+
+msgid "Rice"
+msgstr "Arroz"
+
+msgid "Breadsticks"
+msgstr "Palitos de pan"
+
+msgid "Salad"
+msgstr "Ensalada"
+
+msgid "Mashed potatoes"
+msgstr "Puré de papas"
+
+msgid "Nachos"
+msgstr "Nachos"
+
+msgid "Onion rings"
+msgstr "Aros de cebolla"
+
+msgid "Cola"
+msgstr "Cola"
+
+msgid "Water"
+msgstr "Agua"
+
+msgid "Orange soda"
+msgstr "Soda de naranja"
+
+msgid "Lemon soda"
+msgstr "Soda de limón"
+
+msgid "Grape soda"
+msgstr "Soda de uva"
+
+msgid "Milk"
+msgstr "Leche"
+
+msgid "Coffee"
+msgstr "Café"
+
+msgid "Orange juice"
+msgstr "Jugo de naranja"
+
+msgid "Pineapple juice"
+msgstr "Jugo de piña"
+
+msgid "Strawberry juice"
+msgstr "Jugo de fresa"
+
+msgid "Hot chocolate"
+msgstr "Choco caliente"
+
+msgid "Milkshake"
+msgstr "Batido"
+
+# Skins
+
+msgid "Wood"
+msgstr "Madera"
+
+msgid "Forest"
+msgstr "Bosque"
+
+msgid "Ocean"
+msgstr "Océano"
+
+msgid "Sakura"
+msgstr "Sakura"
+
+msgid "Midnight"
+msgstr "Medianoche"
+
+msgid "Royal"
+msgstr "Real"
+
+msgid "Diner"
+msgstr "Cafetería"
+
+msgid "Cafe"
+msgstr "Café"
+
+msgid "Retro"
+msgstr "Retro"
+
+msgid "Pizzeria"
+msgstr "Pizzería"
+
+msgid "City"
+msgstr "Ciudad"

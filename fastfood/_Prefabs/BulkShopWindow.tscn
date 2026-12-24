@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://_Prefabs/OfferWindow.tscn" id="1_base"]
+[ext_resource type="Script" path="res://_Scripts/Windows/Shop/BulkShopWindow.cs" id="2_window"]
+[ext_resource type="Resource" path="res://_Data/Settings/WindowSettings.tres" id="3_settings"]
+[ext_resource type="PackedScene" path="res://_Prefabs/ShopItem.tscn" id="4_item"]
+[ext_resource type="Script" path="res://_Scripts/Windows/Shop/BulkUpgradeTab.cs" id="5_tab"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/MenuWindowTall.png" id="6_frame"]
+[ext_resource type="Script" path="res://_Scripts/Windows/Shop/BulkFoodTab.cs" id="7_food"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/TabMainDish.png" id="icon_MainDish"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/TabSide.png" id="icon_Side"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/TabDrink.png" id="icon_Drink"]
+
+[sub_resource type="ButtonGroup" id="TabGroup"]
+
+[node name="BulkShopWindow" instance=ExtResource("1_base")]
+script = ExtResource("2_window")
+ItemScene = ExtResource("4_item")
+WindowSettings = ExtResource("3_settings")
+
+[node name="Sprite2D" parent="."]
+texture = ExtResource("6_frame")
+
+[node name="Title" parent="."]
+text = "Upgrades"
+
+[node name="Tabs" parent="."]
+offset_left = -64.0
+offset_top = -77.0
+offset_bottom = -60.0
+
+[node name="Upgrades" type="Button" parent="Tabs"]
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("TabGroup")
+script = ExtResource("5_tab")
+Title = "All stores"
+
+[node name="MainDish" type="Button" parent="Tabs"]
+custom_minimum_size = Vector2(24, 17)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TabButton"
+toggle_mode = true
+button_group = SubResource("TabGroup")
+icon = ExtResource("icon_MainDish")
+icon_alignment = 1
+script = ExtResource("7_food")
+Category = 0
+Title = "Main dishes"
+
+[node name="Side" type="Button" parent="Tabs"]
+custom_minimum_size = Vector2(24, 17)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TabButton"
+toggle_mode = true
+button_group = SubResource("TabGroup")
+icon = ExtResource("icon_Side")
+icon_alignment = 1
+script = ExtResource("7_food")
+Category = 1
+Title = "Sides"
+
+[node name="Drink" type="Button" parent="Tabs"]
+custom_minimum_size = Vector2(24, 17)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TabButton"
+toggle_mode = true
+button_group = SubResource("TabGroup")
+icon = ExtResource("icon_Drink")
+icon_alignment = 1
+script = ExtResource("7_food")
+Category = 2
+Title = "Drinks"
+
+[node name="CategoryTitle" parent="."]
+offset_left = -64.0
+offset_top = -57.0
+offset_bottom = -46.0
+
+[node name="Scroll" parent="."]
+offset_left = -64.0
+offset_top = -44.0
+offset_right = 65.0
+offset_bottom = 95.0

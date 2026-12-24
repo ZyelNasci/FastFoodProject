@@ -24,7 +24,7 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 - Um produto que ele não pediu não é aceito e cai.
 
 ## Produtos
-- São 3 categorias: prato principal (hambúrguer, hot dog), acompanhamento (batata) e bebida (refrigerante, drinks).
+- São 3 categorias: prato principal, acompanhamento e bebida. Cada sabor de refrigerante e de suco é uma bebida própria.
 - A barraca vende no máximo 3 produtos, um de cada categoria. Uma comida só substitui outra da mesma categoria.
 - Ficam em cima do balcão.
 - Cada produto tem um preço próprio.
@@ -36,11 +36,36 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 |---|---|---|---|
 | Hambúrguer | Prato principal | 10 | 0 |
 | Hot dog | Prato principal | 15 | 300 |
+| Esfiha | Prato principal | 20 | 700 |
+| Tacos | Prato principal | 26 | 1.500 |
+| Burrito | Prato principal | 34 | 3.200 |
+| Pizza | Prato principal | 44 | 6.500 |
+| Balde de frango | Prato principal | 57 | 13.000 |
+| Sushi | Prato principal | 74 | 26.000 |
+| Feijoada | Prato principal | 95 | 52.000 |
+| Costela com barbecue | Prato principal | 125 | 100.000 |
 | Batata | Acompanhamento | 6 | 150 |
-| Refrigerante | Bebida | 4 | 50 |
+| Arroz | Acompanhamento | 8 | 400 |
+| Breadsticks | Acompanhamento | 11 | 900 |
+| Salada | Acompanhamento | 14 | 1.800 |
+| Purê de batata | Acompanhamento | 18 | 3.600 |
+| Nachos | Acompanhamento | 24 | 7.500 |
+| Onion rings | Acompanhamento | 31 | 15.000 |
+| Refrigerante de cola | Bebida | 4 | 50 |
+| Garrafa d'água | Bebida | 5 | 120 |
+| Refrigerante de laranja | Bebida | 6 | 250 |
+| Refrigerante de limão | Bebida | 7 | 450 |
+| Refrigerante de uva | Bebida | 8 | 700 |
+| Leite | Bebida | 9 | 1.000 |
+| Café | Bebida | 11 | 1.600 |
+| Suco de laranja | Bebida | 13 | 2.500 |
+| Suco de abacaxi | Bebida | 15 | 3.800 |
+| Suco de morango | Bebida | 17 | 5.500 |
+| Chocolate quente | Bebida | 20 | 8.500 |
+| Milkshake | Bebida | 25 | 14.000 |
 
-- **PENDENTE:** preços finais e lista completa de comidas.
-- A arte do refrigerante e do hot dog é provisória.
+- **PENDENTE:** preços finais das comidas.
+- A arte das comidas é provisória.
 
 ## Dinheiro
 - É um só, somado de todas as janelas.
@@ -73,21 +98,32 @@ A loja tem quatro botões de menu. Os três primeiros abrem uma janela colada ne
   - Skins só escolhe quais a loja usa, entre as já compradas.
   - Statistics mostra o total que a loja já faturou, a média por segundo do último minuto, quantas comidas vendeu e quantos clientes atendeu.
   - Só uma loja fica com essa janela aberta por vez.
-- **Casinha:** abre o menu principal, com a compra de lojas, Skins, Settings, Events e fechar o jogo. Skins, Settings e Events abrem janelas coladas nele.
+- **Casinha:** abre o menu principal, com a compra de lojas, Upgrades, Foods, Skins, Settings, Events e fechar o jogo. Tudo entre Upgrades e Events abre uma janela colada nele. Upgrades e Foods compram para todas as lojas de uma vez e têm a mesma bolinha dos botões da loja.
 
 Janelas coladas:
 - Andam e mudam de tamanho junto com a janela principal, arrastando qualquer uma das duas.
 - Ficam à direita, ou à esquerda se não couber ou se só a direita tiver outra janela. Trocam de lado sozinhas na borda e nunca saem da tela.
 - Têm só o botão de fechar. Fechar o menu principal fecha a janela colada nele.
-- As da loja usam as cores da moldura que a loja está usando. O menu principal, Skins, Settings e Events têm uma moldura própria, de letreiro de lanchonete.
+- As da loja usam as cores da moldura que a loja está usando. O menu principal e as janelas dele têm uma moldura própria, de letreiro de lanchonete.
 
 - **PENDENTE:** preços finais de upgrades e skins.
 - Barraca nova se compra no menu principal. Preço provisório: a segunda custa 500, e cada próxima custa o dobro. O limite é 10.
-- Settings tem volume, "sempre no topo", ligar ou desligar os grupos de lojas (ligados por padrão) e apagar o progresso, com confirmação.
+- Settings tem idioma (português do Brasil, espanhol, inglês e japonês), volume, "sempre no topo", ligar ou desligar os grupos de lojas (ligados por padrão) e apagar o progresso, com confirmação.
 - O Esc abre e fecha o menu principal.
 
 ## Upgrades
 Comprados no Shop, valem só para a barraca que comprou. Preços provisórios.
+
+A janela Upgrades do menu principal tem os mesmos upgrades, mas compra para várias lojas de uma vez:
+- Cada clique compra um nível em cada loja, pelo preço que cada uma pagaria sozinha. O botão mostra a soma.
+- Se o dinheiro não der para todas, compra para quantas der e mostra a quantidade, como "For 3 stores" e "3/7".
+- As lojas de nível menor vêm primeiro. No Atendente, quem ainda não tem ganha um antes de as outras subirem de nível.
+- Lojas no nível máximo ficam de fora da conta. Sem dinheiro para nenhuma, o botão fica apagado, com o preço da mais barata.
+
+A janela Foods do menu principal segue as mesmas regras:
+- Compra a comida para as lojas que ainda não têm, e elas já começam a vender ela.
+- Só compra. Quando todas têm, aparece "Owned", e a troca de comida continua sendo feita em cada loja.
+- "Earns" é quanto a comida rende sem os upgrades, que mudam de loja para loja.
 
 | Item | O que faz | Preço |
 |---|---|---|

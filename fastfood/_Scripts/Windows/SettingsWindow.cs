@@ -1,6 +1,6 @@
 using Godot;
 
-// Janela de settings, colada no menu principal: volume, sempre no topo, grupos de lojas e apagar o progresso
+// Janela de settings, colada no menu principal: idioma, volume, sempre no topo, grupos de lojas e apagar o progresso
 public partial class SettingsWindow : AttachedWindow
 {
     private const string GroupName = "SettingsWindow";
@@ -11,6 +11,8 @@ public partial class SettingsWindow : AttachedWindow
     private WindowManager _windowManager;
     private SoundManager _soundManager;
     private StoreGroupManager _groupManager;
+    private LanguageManager _languageManager;
+    private Button _languageButton;
     private Button _volumeButton;
     private Button _alwaysOnTopButton;
     private Button _groupsButton;
@@ -31,21 +33,22 @@ public partial class SettingsWindow : AttachedWindow
         _windowManager = GetNode<WindowManager>("/root/WindowManager");
         _soundManager = GetNode<SoundManager>("/root/SoundManager");
         _groupManager = StoreGroupManager.Find(GetTree());
+        _languageManager = GetNode<LanguageManager>("/root/LanguageManager");
+        _languageButton = GetNode<Button>("Pages/Settings/LanguageButton");
         _volumeButton = GetNode<Button>("Pages/Settings/VolumeButton");
         _options = GetNode<Control>("Pages/Settings");
         _confirmReset = GetNode<Control>("Pages/ConfirmReset");
         _alwaysOnTopButton = GetNode<Button>("Pages/Settings/AlwaysOnTopButton");
         _groupsButton = GetNode<Button>("Pages/Settings/GroupsButton");
 
+        _languageButton.Pressed += StepLanguage;
         _volumeButton.Pressed += StepVolume;
         _alwaysOnTopButton.Pressed += ToggleAlwaysOnTop;
         _groupsButton.Pressed += ToggleGroups;
         GetNode<Button>("Pages/Settings/ResetButton").Pressed += () => AskReset(true);
         GetNode<Button>("Pages/ConfirmReset/EraseButton").Pressed += SaveManager.ResetProgress;
         GetNode<Button>("Pages/ConfirmReset/CancelButton").Pressed += () => AskReset(false);
-        UpdateAlwaysOnTopText();
-        UpdateGroupsText();
-        UpdateVolumeText();
+        UpdateTexts();
     }
 
     // Abre colada no menu principal, sempre nas opções
@@ -62,6 +65,29 @@ public partial class SettingsWindow : AttachedWindow
         _confirmReset.Visible = ask;
     }
 
+    // Passa para o próximo idioma. Os textos se atualizam pela notificação
+    private void StepLanguage()
+    {
+        _languageManager.UseNext();
+    }
+
+    // Refaz os textos montados no código ao trocar o idioma
+    public override void _Notification(int what)
+    {
+        base._Notification(what);
+        if (what == NotificationTranslationChanged && IsNodeReady())
+            UpdateTexts();
+    }
+
+    // Mostra o estado de todas as opções
+    private void UpdateTexts()
+    {
+        _languageButton.Text = LanguageManager.Translate("Language: {0}", _languageManager.CurrentName);
+        UpdateAlwaysOnTopText();
+        UpdateGroupsText();
+        UpdateVolumeText();
+    }
+
     // Vai para o próximo volume. Depois do máximo, volta para desligado
     private void StepVolume()
     {
@@ -73,7 +99,9 @@ public partial class SettingsWindow : AttachedWindow
     // Mostra o volume atual
     private void UpdateVolumeText()
     {
-        _volumeButton.Text = "Sound: " + (_soundManager.Volume <= 0f ? "Off" : Mathf.RoundToInt(_soundManager.Volume * 100f) + "%");
+        _volumeButton.Text = _soundManager.Volume <= 0f
+            ? LanguageManager.Translate("Sound: Off")
+            : LanguageManager.Translate("Sound: {0}", Mathf.RoundToInt(_soundManager.Volume * 100f) + "%");
     }
 
     // Troca a opção de a janela ficar sempre no topo
@@ -86,7 +114,7 @@ public partial class SettingsWindow : AttachedWindow
     // Mostra se a opção está ligada
     private void UpdateAlwaysOnTopText()
     {
-        _alwaysOnTopButton.Text = "Always on top: " + (_windowManager.IsAlwaysOnTop ? "On" : "Off");
+        _alwaysOnTopButton.Text = LanguageManager.Translate("Always on top: {0}", LanguageManager.Translate(_windowManager.IsAlwaysOnTop ? "On" : "Off"));
     }
 
     // Troca a opção de as lojas encaixadas formarem grupos
@@ -99,6 +127,6 @@ public partial class SettingsWindow : AttachedWindow
     // Mostra se os grupos estão ligados
     private void UpdateGroupsText()
     {
-        _groupsButton.Text = "Store groups: " + (_groupManager.IsEnabled ? "On" : "Off");
+        _groupsButton.Text = LanguageManager.Translate("Store groups: {0}", LanguageManager.Translate(_groupManager.IsEnabled ? "On" : "Off"));
     }
 }

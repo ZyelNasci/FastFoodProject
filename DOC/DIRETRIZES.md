@@ -16,6 +16,9 @@
 - Todo método tem um comentário em português (BR) dizendo o que faz.
 - Toda variável que aparece no Inspector (`[Export]`) tem um comentário `/// <summary>` em português (BR).
 
+## Arte
+- **Nunca usar contorno preto**, a não ser que combine com o item. O contorno pode destacar, mas numa cor que combine, como um tom mais escuro da cor do próprio item.
+
 ## Ferramentas
 - Godot 4.8 com C# (a versão ".NET"; a padrão não roda o projeto) e .NET SDK 10.
 

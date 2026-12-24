@@ -107,6 +107,7 @@ script = ExtResource("2_button")
 layout_mode = 0
 offset_left = -76.0
 offset_top = 19.0
+grow_horizontal = 0
 theme = ExtResource("7_theme")
 script = ExtResource("3_menu")
 
