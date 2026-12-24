@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://b4151udvp1smu"
+path="res://.godot/imported/PixelDigital.fnt-52398fe64f9a699e6c98a8b5e6e19223.fontdata"
+
+[deps]
+
+source_file="res://_Fonts/PixelDigital.fnt"
+dest_files=["res://.godot/imported/PixelDigital.fnt-52398fe64f9a699e6c98a8b5e6e19223.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

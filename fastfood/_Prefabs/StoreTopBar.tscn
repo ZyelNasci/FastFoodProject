@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Windows/StoreTopBar.cs" id="1_bar"]
+[ext_resource type="Script" path="res://_Scripts/Windows/PixelButton.cs" id="2_button"]
+[ext_resource type="Script" path="res://_Scripts/Windows/WindowMenu.cs" id="3_menu"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonDecrease.png" id="4_decrease"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonIncrease.png" id="5_increase"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonSettings.png" id="6_settings"]
+[ext_resource type="Theme" path="res://_Themes/WindowTheme.tres" id="7_theme"]
+[ext_resource type="Script" path="res://_Scripts/Windows/TextButton.cs" id="8_text"]
+
+[node name="TopBar" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_bar")
+
+[node name="DecreaseButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = -45.0
+offset_top = 2.0
+offset_right = -32.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("4_decrease")
+script = ExtResource("2_button")
+
+[node name="IncreaseButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = -30.0
+offset_top = 2.0
+offset_right = -17.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("5_increase")
+script = ExtResource("2_button")
+
+[node name="SettingsButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = -15.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("6_settings")
+script = ExtResource("2_button")
+
+[node name="Menu" type="PanelContainer" parent="." groups=["MouseBlockerUI"]]
+layout_mode = 0
+offset_left = -76.0
+offset_top = 19.0
+theme = ExtResource("7_theme")
+script = ExtResource("3_menu")
+
+[node name="Items" type="VBoxContainer" parent="Menu"]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="ShopButton" type="Button" parent="Menu/Items"]
+layout_mode = 2
+focus_mode = 0
+text = "Shop"
+script = ExtResource("8_text")
+alignment = 0
+
+[node name="MainMenuButton" type="Button" parent="Menu/Items"]
+layout_mode = 2
+focus_mode = 0
+text = "Main menu"
+script = ExtResource("8_text")
+alignment = 0

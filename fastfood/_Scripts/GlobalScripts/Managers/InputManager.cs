@@ -1,21 +1,12 @@
 using Godot;
 
+// Autoload. Teclas que valem no jogo inteiro
 public partial class InputManager : Node
 {
-	// Autoloaded
-	
-	[Signal]
-	public delegate void DoSomethingEventHandler();
-
-	public override void _Input(InputEvent @event)
-	{
-		if (@event.IsActionPressed("game_action"))
-		{
-			EmitSignal("DoSomething");
-		}
-  		if (@event.IsActionPressed("ui_cancel"))
-		{
-			GetTree().Quit();
-		}
-	}
+    // Abre ou fecha o menu principal no Esc
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (@event.IsActionPressed("ui_cancel"))
+            MainMenuWindow.Find(GetTree())?.Toggle();
+    }
 }

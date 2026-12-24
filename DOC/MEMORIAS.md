@@ -1,0 +1,52 @@
+# Memórias do Projeto — FastFood
+
+Registro de decisões e combinados. Mais recente no topo.
+
+## 2026-12-23
+- Combinado: etapa 5 feita: upgrades (mais clientes, preço melhor e Atendente) e skins, em abas próprias no Shop.
+- Decidido pelo Claude: o Atendente não aparece na tela. A comida vai sozinha do balcão até o cliente.
+- Decidido pelo Claude: o Atendente não tira a comida da mão do jogador, mas busca a que caiu fora do balcão.
+- Decidido pelo Claude: o preço de venda com bônus é arredondado para um número inteiro.
+- Os scripts de barraca ficam em `_Scripts/Stores`, e os do Shop em `_Scripts/Windows/Shop`.
+- Combinado: cada item paga no momento em que some atrás do balcão, com o valor subindo. Substitui o combinado de o dinheiro entrar só no fim do pedido.
+- Combinado: o cliente só sai depois que o último produto some atrás do balcão.
+- Combinado: o Shop é separado em abas por categoria, porque o jogo terá muitas comidas. Ele abre do tamanho da loja, e o menu principal tem tamanho próprio, maior.
+- Decidido pelo Claude: as fontes agora são em pixel e feitas por mim (`_Fonts/Pixel*.fnt`), porque a antiga embaçava. Só têm letras sem acento.
+- Combinado: etapa 4 feita: Shop de comidas e compra de barracas no menu principal.
+- Combinado: 3 categorias de comida (prato principal, acompanhamento e bebida). A barraca vende uma de cada, e só troca por outra da mesma categoria.
+- Combinado: a comida certa cai por trás do balcão e some. O balcão é reposto só no fim do pedido.
+- Decidido pelo Claude: comprar uma comida já põe ela à venda. As compradas ficam guardadas, e trocar entre elas é de graça.
+- Decidido pelo Claude: trocar de comida com um pedido aberto só muda o balcão quando o pedido acaba, para o pedido não ficar impossível.
+- Decidido pelo Claude: o cliente só aceita comida da própria barraca.
+- Decidido pelo Claude: hot dog criado para a troca funcionar, com arte e preços provisórios (rende 15, custa 300).
+- Combinado: etapa 3 feita: menu principal (dinheiro total, Settings e Quit), save automático e settings com "sempre no topo" e apagar progresso. O Esc abre o menu, em vez de fechar o jogo.
+- Decidido pelo Claude: apagar o progresso também devolve as janelas ao lugar e ao tamanho iniciais, mas mantém as preferências.
+- Decidido pelo Claude: um save com defeito é guardado à parte (`save_broken.cfg`), e o jogo começa do zero em vez de travar.
+- Decidido pelo Claude: com janelas sobrepostas, só a da frente recebe o clique.
+- O save fica em `%APPDATA%/Godot/app_userdata/FastFood/save.cfg`, e é o mesmo para o editor e o `.exe`. Não passa de um computador para outro pelo Git.
+- Combinado: etapa 2 (janela) feita: barra de cima com diminuir, aumentar e configuração, 3 tamanhos e dropdown com Shop e Main menu.
+- Decidido pelo Claude: Shop e Main menu aparecem apagados até as etapas 4 e 3, para não ter botão que não faz nada.
+- Decidido pelo Claude: tamanhos 1x, 2x e 3x, em números inteiros, para os pixels ficarem iguais. O botão clicado fica parado embaixo do mouse, e aumentar desliga quando o próximo tamanho não cabe na tela.
+- Decidido pelo Claude: a comida solta muda de tamanho junto com a barraca dela.
+- Decidido pelo Claude: `FloatingWindow` e `WindowTopBar` servem para qualquer janela, já pensando no menu principal e no Shop.
+- Combinado: etapa 1 (atendimento) feita, com as regras de cliente, pedido, entrega e dinheiro registradas no `GDD.md`. As próximas são: janela (2), menu principal e save (3), Shop (4), upgrades e skins (5).
+- Combinado: clientes com aparência sorteada. As peças ficam em `fastfood/_Sprites/Customers` e a lista em `CustomerAppearance.tres`. O corpo, o rosto e a camisa saíram do sprite do Careca.
+- Decidido pelo Claude: o `CustomerData` saiu, porque o cliente agora é sorteado, e o Careca virou um dos resultados possíveis (sem cabelo).
+- Decidido pelo Claude: o cliente sobe e desce por trás do balcão, e aparece em escala 1 (antes, 1,25), para sobrar espaço para o balão e os pixels ficarem inteiros.
+- Decidido pelo Claude: só entram no pedido as comidas que têm lugar no balcão, para nunca sair um pedido impossível.
+- Provisório: preços, tempos, refrigerante, balão e peças dos clientes.
+- Combinado: o Zyel explicou o jogo, e o design foi registrado em `DOC/GDD.md`. Os pontos em aberto estão marcados como PENDENTE.
+- Combinado: refatoração geral. Comidas e clientes são arquivos de dados (`FoodData` e `CustomerData`, em `fastfood/_Data`), e o `enum` de comidas saiu. Há uma cena só de comida, que a barraca (`FoodStore`) cria a partir da lista `Foods`.
+- Combinado: a comida para no fim da tela, e o clique que atravessa a janela segue a área de colisão, não mais o desenho.
+- Combinado: preço, dinheiro, pedidos e clientes chegando ficam de fora até o Zyel decidir.
+- Decidido pelo Claude: a comida anda junto com a barraca só enquanto está no balcão dela.
+- Decidido pelo Claude: comida solta encostada no balcão sobe para cima dele, para não atravessar.
+- Decidido pelo Claude: a área de clique da comida é o tamanho da imagem, para não precisar ajustar uma a uma.
+- Decidido pelo Claude: perder o foco da janela solta o que está sendo arrastado, para não ficar preso ao mouse.
+- Combinado: o jogo exportado fica em `Builds/`, na raiz do repositório.
+- Decidido pelo Claude: `Builds/` fica fora do Git, porque é gerado de novo a cada exportação e o `.exe` (99,8 MB) está no limite do GitHub, que é de 100 MB por arquivo.
+- Combinado: mesmas diretrizes do Project Explosion, e neste projeto o código é sempre em C#.
+- Combinado: editor de código é o VS Code, com a extensão de C# da Microsoft. O debug (F5) usa a variável de ambiente `GODOT4`, com o caminho do executável do Godot com C#, que precisa ser criada em cada computador.
+- Combinado: projeto no Godot 4.8 com C# e .NET 10 (antes, 4.4.1 e .NET 8). Cada computador precisa dos dois instalados.
+- Corrigido: no `WindowManager`, a atualização da borda se repetia sem parar. Agora só roda na abertura e quando a janela troca de monitor. Falta testar com dois monitores.
+- Decidido pelo Claude: no lugar do `Tooltip` da Unity, as variáveis `[Export]` levam um comentário `/// <summary>`, porque a documentação do Godot não mostra um equivalente em C#.

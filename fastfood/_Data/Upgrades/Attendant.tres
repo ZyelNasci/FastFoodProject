@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/UpgradeData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/UpgradeAttendant.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Attendant"
+Description = "Serves for you"
+Icon = ExtResource("2_icon")
+Type = 2
+BonusPerLevel = 1.0
+MaxLevel = 1
+BasePrice = 1000
+PriceMultiplier = 2.0

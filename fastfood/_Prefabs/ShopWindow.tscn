@@ -1,0 +1,197 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Windows/Shop/ShopWindow.cs" id="1_window"]
+[ext_resource type="Resource" path="res://_Data/Settings/WindowSettings.tres" id="2_settings"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ShopWindow.png" id="3_sprite"]
+[ext_resource type="Script" path="res://_Scripts/Windows/WindowTopBar.cs" id="4_bar"]
+[ext_resource type="Script" path="res://_Scripts/Windows/PixelButton.cs" id="5_button"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonDecrease.png" id="7_decrease"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonIncrease.png" id="8_increase"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonClose.png" id="9_close"]
+[ext_resource type="Theme" path="res://_Themes/WindowTheme.tres" id="10_theme"]
+[ext_resource type="PackedScene" path="res://_Prefabs/ShopItem.tscn" id="12_item"]
+[ext_resource type="Script" path="res://_Scripts/Windows/WindowScroll.cs" id="13_scroll"]
+[ext_resource type="Script" path="res://_Scripts/Windows/Shop/FoodTab.cs" id="14_tab"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/TabMainDish.png" id="15_main"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/TabSide.png" id="16_side"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/TabDrink.png" id="17_drink"]
+[ext_resource type="Script" path="res://_Scripts/Windows/Shop/UpgradeTab.cs" id="18_upgrade_tab"]
+[ext_resource type="Script" path="res://_Scripts/Windows/Shop/SkinTab.cs" id="19_skin_tab"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/TabUpgrades.png" id="20_upgrades"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/TabSkins.png" id="21_skins"]
+
+[sub_resource type="ButtonGroup" id="TabGroup"]
+
+[sub_resource type="RectangleShape2D" id="BarShape"]
+size = Vector2(144, 21)
+
+[sub_resource type="RectangleShape2D" id="BodyShape"]
+size = Vector2(145, 189)
+
+[node name="ShopWindow" type="Area2D"]
+texture_filter = 1
+collision_mask = 0
+script = ExtResource("1_window")
+WindowSettings = ExtResource("2_settings")
+SaveId = "shop"
+ItemScene = ExtResource("12_item")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("3_sprite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -94)
+shape = SubResource("BarShape")
+
+[node name="MouseBlocker" type="Area2D" parent="."]
+position = Vector2(0, 10.5)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouseBlocker"]
+shape = SubResource("BodyShape")
+
+[node name="Title" type="Label" parent="."]
+offset_left = -68.0
+offset_top = -102.0
+offset_right = 20.0
+offset_bottom = -86.0
+theme = ExtResource("10_theme")
+text = "Shop"
+vertical_alignment = 1
+
+[node name="TopBar" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 69.0
+offset_top = -102.0
+offset_right = 69.0
+offset_bottom = -102.0
+mouse_filter = 2
+script = ExtResource("4_bar")
+
+[node name="DecreaseButton" type="TextureButton" parent="TopBar"]
+layout_mode = 0
+offset_left = -45.0
+offset_top = 2.0
+offset_right = -32.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("7_decrease")
+script = ExtResource("5_button")
+
+[node name="IncreaseButton" type="TextureButton" parent="TopBar"]
+layout_mode = 0
+offset_left = -30.0
+offset_top = 2.0
+offset_right = -17.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("8_increase")
+script = ExtResource("5_button")
+
+[node name="CloseButton" type="TextureButton" parent="TopBar"]
+layout_mode = 0
+offset_left = -15.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("9_close")
+script = ExtResource("5_button")
+
+[node name="Tabs" type="HBoxContainer" parent="."]
+offset_left = -66.0
+offset_top = -81.0
+offset_right = 66.0
+offset_bottom = -64.0
+mouse_filter = 2
+theme = ExtResource("10_theme")
+theme_override_constants/separation = 2
+
+[node name="MainDish" type="Button" parent="Tabs"]
+custom_minimum_size = Vector2(24, 17)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TabButton"
+toggle_mode = true
+button_group = SubResource("TabGroup")
+icon = ExtResource("15_main")
+icon_alignment = 1
+script = ExtResource("14_tab")
+Category = 0
+Title = "Main dishes"
+
+[node name="Side" type="Button" parent="Tabs"]
+custom_minimum_size = Vector2(24, 17)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TabButton"
+toggle_mode = true
+button_group = SubResource("TabGroup")
+icon = ExtResource("16_side")
+icon_alignment = 1
+script = ExtResource("14_tab")
+Category = 1
+Title = "Sides"
+
+[node name="Drink" type="Button" parent="Tabs"]
+custom_minimum_size = Vector2(24, 17)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TabButton"
+toggle_mode = true
+button_group = SubResource("TabGroup")
+icon = ExtResource("17_drink")
+icon_alignment = 1
+script = ExtResource("14_tab")
+Category = 2
+Title = "Drinks"
+
+[node name="Upgrades" type="Button" parent="Tabs"]
+custom_minimum_size = Vector2(24, 17)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TabButton"
+toggle_mode = true
+button_group = SubResource("TabGroup")
+icon = ExtResource("20_upgrades")
+icon_alignment = 1
+script = ExtResource("18_upgrade_tab")
+Title = "Upgrades"
+
+[node name="Skins" type="Button" parent="Tabs"]
+custom_minimum_size = Vector2(24, 17)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TabButton"
+toggle_mode = true
+button_group = SubResource("TabGroup")
+icon = ExtResource("21_skins")
+icon_alignment = 1
+script = ExtResource("19_skin_tab")
+Title = "Skins"
+
+[node name="CategoryTitle" type="Label" parent="."]
+offset_left = -66.0
+offset_top = -61.0
+offset_right = 66.0
+offset_bottom = -50.0
+theme = ExtResource("10_theme")
+text = "Main dishes"
+vertical_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+offset_left = -66.0
+offset_top = -48.0
+offset_right = 67.0
+offset_bottom = 99.0
+theme = ExtResource("10_theme")
+horizontal_scroll_mode = 0
+script = ExtResource("13_scroll")
+
+[node name="List" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 5

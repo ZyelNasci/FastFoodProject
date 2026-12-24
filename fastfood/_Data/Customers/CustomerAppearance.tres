@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="CustomerAppearanceData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/CustomerAppearanceData.cs" id="script"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Clothes/Shirt.png" id="Clothes_Shirt"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/ClothesDetails/Circle.png" id="ClothesDetails_Circle"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/ClothesDetails/Overalls.png" id="ClothesDetails_Overalls"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/ClothesDetails/Sleeves.png" id="ClothesDetails_Sleeves"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/ClothesDetails/Stripes.png" id="ClothesDetails_Stripes"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/ClothesDetails/Tie.png" id="ClothesDetails_Tie"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/ClothesDetails/Zipper.png" id="ClothesDetails_Zipper"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Afro.png" id="Hair_Afro"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Bob.png" id="Hair_Bob"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Bun.png" id="Hair_Bun"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Long.png" id="Hair_Long"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Mohawk.png" id="Hair_Mohawk"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Short.png" id="Hair_Short"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/SidePart.png" id="Hair_SidePart"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/SidesOnly.png" id="Hair_SidesOnly"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Spiky.png" id="Hair_Spiky"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Beards/Full.png" id="Beards_Full"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Beards/Goatee.png" id="Beards_Goatee"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Beards/Mustache.png" id="Beards_Mustache"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Glasses/Round.png" id="Glasses_Round"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Glasses/Sun.png" id="Glasses_Sun"]
+
+[resource]
+script = ExtResource("script")
+SkinTones = PackedColorArray(1, 0.8784, 0.7686, 1, 1, 0.8196, 0.6471, 1, 0.8784, 0.6588, 0.4706, 1, 0.7216, 0.4784, 0.3137, 1, 0.5412, 0.3373, 0.2196, 1, 0.4196, 0.2588, 0.1882, 1)
+HairColors = PackedColorArray(0.2275, 0.1647, 0.1569, 1, 0.4196, 0.2588, 0.149, 1, 0.6588, 0.3922, 0.1725, 1, 0.9098, 0.7529, 0.3765, 1, 0.7843, 0.3137, 0.1725, 1, 0.7216, 0.7059, 0.7529, 1, 0.298, 0.4706, 0.7843, 1, 0.8471, 0.3765, 0.6275, 1)
+ClothesColors = PackedColorArray(0.4745, 0.2745, 0.4118, 1, 0.2824, 0.4706, 0.6588, 1, 0.3098, 0.5647, 0.3451, 1, 0.7843, 0.3137, 0.2824, 1, 0.8784, 0.6275, 0.251, 1, 0.9098, 0.8941, 0.9412, 1, 0.3137, 0.3137, 0.3608, 1, 0.3451, 0.6902, 0.6588, 1)
+Clothes = Array[Texture2D]([ExtResource("Clothes_Shirt")])
+ClothesDetails = Array[Texture2D]([ExtResource("ClothesDetails_Circle"), ExtResource("ClothesDetails_Overalls"), ExtResource("ClothesDetails_Sleeves"), ExtResource("ClothesDetails_Stripes"), ExtResource("ClothesDetails_Tie"), ExtResource("ClothesDetails_Zipper")])
+Hairs = Array[Texture2D]([ExtResource("Hair_Afro"), ExtResource("Hair_Bob"), ExtResource("Hair_Bun"), ExtResource("Hair_Long"), ExtResource("Hair_Mohawk"), ExtResource("Hair_Short"), ExtResource("Hair_SidePart"), ExtResource("Hair_SidesOnly"), ExtResource("Hair_Spiky")])
+Beards = Array[Texture2D]([ExtResource("Beards_Full"), ExtResource("Beards_Goatee"), ExtResource("Beards_Mustache")])
+Glasses = Array[Texture2D]([ExtResource("Glasses_Round"), ExtResource("Glasses_Sun")])

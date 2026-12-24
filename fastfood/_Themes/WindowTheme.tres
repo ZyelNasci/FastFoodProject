@@ -1,0 +1,128 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://_Sprites/UI/MenuPanel.png" id="7_panel"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/MenuItemHover.png" id="8_hover"]
+[ext_resource type="FontFile" path="res://_Fonts/Pixel.fnt" id="9_font"]
+
+[sub_resource type="StyleBoxTexture" id="Panel"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+texture = ExtResource("7_panel")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxEmpty" id="ItemNormal"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="ItemHover"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+texture = ExtResource("8_hover")
+
+[sub_resource type="StyleBoxFlat" id="BuyNormal"]
+content_margin_left = 4.0
+content_margin_top = 1.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+bg_color = Color(0.95, 0.85, 0.66, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.29, 0.086, 0.047, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="BuyHover"]
+content_margin_left = 4.0
+content_margin_top = 1.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.29, 0.086, 0.047, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="BuyPressed"]
+content_margin_left = 4.0
+content_margin_top = 1.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+bg_color = Color(0.8, 0.66, 0.45, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.29, 0.086, 0.047, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="BuyDisabled"]
+content_margin_left = 4.0
+content_margin_top = 1.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+bg_color = Color(0.17, 0.09, 0.145, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="TabNormal"]
+content_margin_left = 3.0
+content_margin_top = 2.0
+content_margin_right = 3.0
+content_margin_bottom = 2.0
+bg_color = Color(0.17, 0.09, 0.145, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="TabHover"]
+content_margin_left = 3.0
+content_margin_top = 2.0
+content_margin_right = 3.0
+content_margin_bottom = 2.0
+bg_color = Color(0.42, 0.27, 0.37, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="TabSelected"]
+content_margin_left = 3.0
+content_margin_top = 2.0
+content_margin_right = 3.0
+content_margin_bottom = 2.0
+bg_color = Color(0.68, 0.5, 0.25, 1)
+anti_aliasing = false
+
+[resource]
+default_font = ExtResource("9_font")
+default_font_size = 10
+Button/colors/font_color = Color(0.95, 0.85, 0.66, 1)
+Button/colors/font_disabled_color = Color(0.95, 0.85, 0.66, 0.6)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/styles/disabled = SubResource("ItemNormal")
+Button/styles/focus = SubResource("ItemNormal")
+Button/styles/hover = SubResource("ItemHover")
+Button/styles/normal = SubResource("ItemNormal")
+Button/styles/pressed = SubResource("ItemHover")
+Label/colors/font_color = Color(0.95, 0.85, 0.66, 1)
+PanelContainer/styles/panel = SubResource("Panel")
+BuyButton/base_type = &"Button"
+BuyButton/colors/font_color = Color(0.29, 0.086, 0.047, 1)
+BuyButton/colors/font_hover_color = Color(0.29, 0.086, 0.047, 1)
+BuyButton/colors/font_pressed_color = Color(0.29, 0.086, 0.047, 1)
+BuyButton/colors/font_disabled_color = Color(0.95, 0.85, 0.66, 0.6)
+BuyButton/styles/normal = SubResource("BuyNormal")
+BuyButton/styles/hover = SubResource("BuyHover")
+BuyButton/styles/pressed = SubResource("BuyPressed")
+BuyButton/styles/disabled = SubResource("BuyDisabled")
+TabButton/base_type = &"Button"
+TabButton/styles/normal = SubResource("TabNormal")
+TabButton/styles/hover = SubResource("TabHover")
+TabButton/styles/pressed = SubResource("TabSelected")
+TabButton/styles/hover_pressed = SubResource("TabSelected")
