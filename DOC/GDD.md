@@ -58,6 +58,8 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 - As janelas ficam dentro de uma tela transparente única.
 - Ao arrastar uma loja para perto de outra, ela encaixa: encosta pelas laterais, por cima ou por baixo, e alinha as pontas. O espaço entre elas é igual em todos os lados. Puxar mais solta.
 - A loja nova aparece encaixada num espaço livre ao lado das outras.
+- Duas lojas soltas que se encaixam formam um grupo, com uma moldura em volta, de fundo bem transparente, e uma barra "Group" em cima. Arrastar a barra move todas juntas, e arrastar uma loja separa só ela. As outras continuam no mesmo grupo, a não ser que sobre só uma.
+- Um grupo encaixa em outro pela moldura, e os dois continuam separados, cada um com a sua barra. Uma loja solta também encaixa por fora de um grupo sem entrar nele. Para entrar, ela precisa ser puxada para dentro da área do grupo, e ao soltar vai para o lugar livre mais perto. A moldura se ajusta durante o arrasto, quando uma loja entra, sai ou anda dentro dele. O grupo para inteiro na borda da tela.
 - A loja tem uma moldura e um fundo atrás do cliente, que mudam com as skins.
 
 ## Menus da loja e menu principal
@@ -77,7 +79,7 @@ Janelas coladas:
 
 - **PENDENTE:** preços finais de upgrades e skins.
 - Barraca nova se compra no menu principal. Preço provisório: a segunda custa 500, e cada próxima custa o dobro. O limite é 10.
-- Settings tem volume, "sempre no topo" e apagar o progresso, com confirmação.
+- Settings tem volume, "sempre no topo", ligar ou desligar os grupos de lojas (ligados por padrão) e apagar o progresso, com confirmação.
 - O Esc abre e fecha o menu principal.
 
 ## Upgrades
@@ -119,5 +121,5 @@ Só mudam o que se vê e se ouve, nunca as regras.
 
 ## Progressão
 - Infinita: ganhar mais dinheiro e melhorar as lojas.
-- O progresso é salvo sozinho a cada pagamento, ao mover ou mudar o tamanho de uma janela e ao fechar: dinheiro total, estatísticas de cada loja, skins compradas, barracas, comidas, upgrades e skins em uso de cada uma, e lugar e tamanho das janelas.
+- O progresso é salvo sozinho a cada pagamento, ao mover ou mudar o tamanho de uma janela e ao fechar: dinheiro total, estatísticas de cada loja, skins compradas, barracas, grupos, comidas, upgrades e skins em uso de cada uma, e lugar e tamanho das janelas.
 - A parte idle é o Atendente, que entrega os pedidos sozinho.

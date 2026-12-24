@@ -95,6 +95,13 @@ text = "Always on top: On"
 alignment = 0
 script = ExtResource("6_text")
 
+[node name="GroupsButton" type="Button" parent="Pages/Settings"]
+layout_mode = 2
+focus_mode = 0
+text = "Store groups: On"
+alignment = 0
+script = ExtResource("6_text")
+
 [node name="ResetButton" type="Button" parent="Pages/Settings"]
 layout_mode = 2
 focus_mode = 0

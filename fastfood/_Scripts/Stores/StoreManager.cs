@@ -86,14 +86,13 @@ public partial class StoreManager : Node
         return store;
     }
 
-    // Procura um espaço livre encostado em outra barraca: à direita, à esquerda, embaixo e em cima.
+    // Procura um espaço livre encostado em uma barraca solta ou por fora de um grupo: à direita, à esquerda, embaixo e em cima.
     // Se não houver, ela fica na posição inicial
     private Vector2 FindFreePosition(FoodStore newStore)
     {
         Rect2 window = newStore.SnapRect;
         var screen = new Rect2(Vector2.Zero, newStore.GetViewportRect().Size);
-        List<Rect2> others = GetTree().GetNodesInGroup(FoodStore.GroupName).OfType<FoodStore>()
-            .Where(store => store != newStore).Select(store => store.SnapRect).ToList();
+        List<Rect2> others = StoreGroupManager.Find(GetTree()).GetSnapTargets(newStore);
 
         foreach (Rect2 other in others)
         {
