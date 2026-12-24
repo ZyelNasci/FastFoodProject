@@ -1,11 +1,22 @@
-[gd_scene load_steps=3 format=3 uid="uid://bqu4lqauu1piy"]
+[gd_scene format=3 uid="uid://bqu4lqauu1piy"]
 
 [ext_resource type="PackedScene" uid="uid://b470ncs8le233" path="res://_Prefabs/StoreFood.tscn" id="1_1u5cc"]
 [ext_resource type="Script" uid="uid://cykoihqjdp2mq" path="res://_Scripts/Behaviour/DragManager.cs" id="1_fgbs7"]
+[ext_resource type="PackedScene" path="res://_Prefabs/MainMenuWindow.tscn" id="2_menu"]
+[ext_resource type="Script" path="res://_Scripts/Stores/StoreManager.cs" id="3_stores"]
+[ext_resource type="Resource" path="res://_Data/Settings/ExpansionSettings.tres" id="4_expansion"]
+[ext_resource type="PackedScene" path="res://_Prefabs/ShopWindow.tscn" id="5_shop"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_fgbs7")
-metadata/_edit_horizontal_guides_ = [-15.0]
 
-[node name="StoreFood" parent="." instance=ExtResource("1_1u5cc")]
-position = Vector2(823, 359)
+[node name="StoreManager" type="Node" parent="."]
+script = ExtResource("3_stores")
+StoreScene = ExtResource("1_1u5cc")
+Settings = ExtResource("4_expansion")
+
+[node name="MainMenuWindow" parent="." instance=ExtResource("2_menu")]
+position = Vector2(1000, 359)
+
+[node name="ShopWindow" parent="." instance=ExtResource("5_shop")]
+position = Vector2(1000, 359)

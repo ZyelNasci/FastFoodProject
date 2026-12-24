@@ -1,0 +1,24 @@
+using Godot;
+
+// Valor ganho numa entrega, que sobe e some
+public partial class MoneyPopup : Label
+{
+    /// <summary>Quanto o texto sobe, em pixels.</summary>
+    [Export] public float Rise { get; private set; } = 26f;
+
+    /// <summary>Duração da subida, em segundos.</summary>
+    [Export] public float Duration { get; private set; } = 0.9f;
+
+    // Mostra o valor subindo, centralizado na posição pedida
+    public void Play(double value, Vector2 position)
+    {
+        Text = "+" + MoneyManager.Format(value);
+        Size = GetMinimumSize();
+        Position = (position - Size / 2f).Round();
+
+        Tween tween = CreateTween();
+        tween.TweenProperty(this, "position:y", Position.Y - Rise, Duration).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        tween.Parallel().TweenProperty(this, "modulate:a", 0f, Duration * 0.4f).SetDelay(Duration * 0.6f);
+        tween.TweenCallback(Callable.From(QueueFree));
+    }
+}

@@ -1,67 +1,82 @@
-using Godot; 
-using System;
+using Godot;
 
-public partial class DragManager : Node2D 
+// Pega, move e solta os objetos arrastáveis com o mouse
+public partial class DragManager : Node2D
 {
-     private DragArea objectSelected = null;
-    private DragArea lastObjectSelected = null;
-    private Vector2 dragOffset;
+    private Draggable _selected;
+    private Vector2 _grabOffset;
+    private ClickThroughManager _clickThrough;
+
+    // Busca quem controla o clique que atravessa a janela
+    public override void _Ready()
+    {
+        _clickThrough = GetNode<ClickThroughManager>("/root/ClickThroughManager");
+    }
+
+    // Durante um arrasto, trata o movimento e o soltar antes da interface, para um botão no caminho não interromper
     public override void _Input(InputEvent @event)
     {
-        if (@event is InputEventMouseButton mouseButton)
+        if (_selected == null) return;
+
+        // A comida pode ter sido trocada por outra enquanto estava na mão
+        if (!IsInstanceValid(_selected))
         {
-            if (mouseButton.Pressed && mouseButton.ButtonIndex == MouseButton.Left)
-            {
-                Vector2 mousePos = GetViewport().GetMousePosition();
-                var spaceState = GetWorld2D().DirectSpaceState;
-
-                var query = new PhysicsPointQueryParameters2D
-                {
-                    Position = mousePos,
-                    CollisionMask = 1,
-                    CollideWithAreas = true,
-                    CollideWithBodies = true
-                };
-
-                var results = spaceState.IntersectPoint(query, 32);
-                DragArea newObject = null;
-                int maiorZ = int.MinValue;
-
-                foreach (var result in results)
-                {
-                    var collider = result["collider"];
-                    DragArea area = collider.As<DragArea>();
-                    if (area != null && area.ZIndex > maiorZ)
-                    {
-                        maiorZ = area.ZIndex;
-                        newObject = area;
-                    }
-                }
-
-                if (newObject != null)
-                {
-                    lastObjectSelected?.ResetIndex();
-                    newObject?.FronIndex();
-                    objectSelected = newObject;
-                    dragOffset = mousePos - objectSelected.GlobalPosition;
-                    objectSelected.StartDragging();
-                }
-            }
-            else if (!mouseButton.Pressed && mouseButton.ButtonIndex == MouseButton.Left)
-            {
-                if (objectSelected != null)
-                {
-                    objectSelected.StopDragging();
-                    lastObjectSelected = objectSelected;
-                    objectSelected = null;
-                }
-            }
+            Release();
+            return;
         }
 
-        if (@event is InputEventMouseMotion mouseMotion && objectSelected != null)
-        {
-            //dragOffset = GetViewport().GetMousePosition() - objetoSelecionado.GlobalPosition;                
-            objectSelected.DragTo(mouseMotion.Position - dragOffset);
-        }
+        if (@event is InputEventMouseMotion motion)
+            _selected.DragTo(ToWorld(motion.Position) - _grabOffset);
+        else if (@event is InputEventMouseButton && @event.IsActionReleased("game_action"))
+            Release();
+        else
+            return;
+
+        GetViewport().SetInputAsHandled();
+    }
+
+    // Pega um objeto quando o clique não foi usado pela interface
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (@event is InputEventMouseButton button && button.IsActionPressed("game_action"))
+            TryGrab(ToWorld(button.Position));
+    }
+
+    // Solta o objeto se a janela perder o foco, para ele não ficar preso ao mouse
+    public override void _Notification(int what)
+    {
+        if (what == NotificationApplicationFocusOut)
+            Release();
+    }
+
+    // Converte uma posição da tela para o mundo do jogo
+    private Vector2 ToWorld(Vector2 screenPosition)
+    {
+        return GetCanvasTransform().AffineInverse() * screenPosition;
+    }
+
+    // Pega o objeto que está na frente, embaixo do mouse. Se na frente houver algo que não é arrastado, não pega nada
+    private void TryGrab(Vector2 position)
+    {
+        Release();
+
+        if (PointerPicker.FindTop(this, position) is not Draggable target) return;
+
+        _selected = target;
+        _grabOffset = position - target.GlobalPosition;
+        _clickThrough.KeepClickable = true;
+        target.StartDragging();
+    }
+
+    // Solta o objeto que está sendo arrastado
+    private void Release()
+    {
+        if (_selected == null) return;
+
+        Draggable released = _selected;
+        _selected = null;
+        _clickThrough.KeepClickable = false;
+        if (IsInstanceValid(released))
+            released.StopDragging();
     }
 }

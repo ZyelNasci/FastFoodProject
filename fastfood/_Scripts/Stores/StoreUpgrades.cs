@@ -1,0 +1,76 @@
+using Godot;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+// Níveis dos upgrades de uma barraca
+public class StoreUpgrades
+{
+    private const string SaveKey = "upgrades";
+
+    // Avisa que um upgrade subiu de nível
+    public event Action Changed;
+
+    private readonly Dictionary<UpgradeData, int> _levels = new();
+    private readonly MoneyManager _money;
+
+    // Guarda de onde sai o dinheiro
+    public StoreUpgrades(MoneyManager money)
+    {
+        _money = money;
+    }
+
+    // Nível atual de um upgrade
+    public int GetLevel(UpgradeData upgrade)
+    {
+        return _levels.GetValueOrDefault(upgrade);
+    }
+
+    // Diz se o upgrade já está no nível máximo
+    public bool IsMaxed(UpgradeData upgrade)
+    {
+        return GetLevel(upgrade) >= upgrade.MaxLevel;
+    }
+
+    // Preço do próximo nível
+    public double GetNextPrice(UpgradeData upgrade)
+    {
+        return Math.Round(upgrade.BasePrice * Math.Pow(upgrade.PriceMultiplier, GetLevel(upgrade)));
+    }
+
+    // Soma o bônus de todos os upgrades de um tipo
+    public float GetBonus(UpgradeType type)
+    {
+        return _levels.Where(pair => pair.Key.Type == type).Sum(pair => pair.Key.BonusPerLevel * pair.Value);
+    }
+
+    // Compra o próximo nível. Não faz nada sem dinheiro ou no nível máximo
+    public void TryBuy(UpgradeData upgrade)
+    {
+        if (IsMaxed(upgrade) || !_money.TrySpend(GetNextPrice(upgrade))) return;
+
+        _levels[upgrade] = GetLevel(upgrade) + 1;
+        Changed?.Invoke();
+    }
+
+    // Lê os níveis do save
+    public void Load(ConfigFile data, string section, IEnumerable<UpgradeData> upgrades)
+    {
+        var saved = data.GetValue(section, SaveKey, new Godot.Collections.Dictionary()).AsGodotDictionary();
+        foreach (UpgradeData upgrade in upgrades)
+        {
+            if (saved.TryGetValue(upgrade.Id, out Variant level))
+                _levels[upgrade] = Mathf.Clamp(level.AsInt32(), 0, upgrade.MaxLevel);
+        }
+    }
+
+    // Escreve os níveis no save
+    public void Save(ConfigFile data, string section)
+    {
+        var levels = new Godot.Collections.Dictionary();
+        foreach (var (upgrade, level) in _levels)
+            levels[upgrade.Id] = level;
+
+        data.SetValue(section, SaveKey, levels);
+    }
+}

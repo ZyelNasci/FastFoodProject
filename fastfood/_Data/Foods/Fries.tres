@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FoodData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/FoodData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://_Sprites/Placeholder/Foods/Fries.png" id="2_texture"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Fries"
+Category = 1
+Texture = ExtResource("2_texture")
+Price = 6
+UnlockPrice = 150

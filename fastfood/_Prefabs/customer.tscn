@@ -1,56 +1,86 @@
-[gd_scene load_steps=8 format=3 uid="uid://ccfitrbf1vvf4"]
+[gd_scene format=3 uid="uid://ccfitrbf1vvf4"]
 
-[ext_resource type="Texture2D" uid="uid://btssixwm382x3" path="res://_Sprites/Placeholder/NPCs/Careca.png" id="1_k17k3"]
+[ext_resource type="Script" path="res://_Scripts/Customers/Customer.cs" id="1_script"]
+[ext_resource type="Script" path="res://_Scripts/Customers/CustomerAppearance.cs" id="2_appearance"]
+[ext_resource type="Resource" path="res://_Data/Customers/CustomerAppearance.tres" id="3_data"]
+[ext_resource type="Script" path="res://_Scripts/Customers/SpeechBubble.cs" id="4_bubble"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/SpeechBubble.png" id="5_panel"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/SpeechBubbleTail.png" id="6_tail"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Body.png" id="7_body"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Face.png" id="8_face"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Clothes/Shirt.png" id="9_shirt"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kjt78"]
-atlas = ExtResource("1_k17k3")
-region = Rect2(0, 0, 60, 80)
+[sub_resource type="CircleShape2D" id="CircleShape2D_head"]
+radius = 22.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_sph8s"]
-atlas = ExtResource("1_k17k3")
-region = Rect2(60, 0, 60, 80)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bubble"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("5_panel")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_83gr8"]
-atlas = ExtResource("1_k17k3")
-region = Rect2(120, 0, 60, 80)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1hy0n"]
-atlas = ExtResource("1_k17k3")
-region = Rect2(180, 0, 60, 80)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_3psas"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kjt78")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sph8s")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_83gr8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1hy0n")
-}],
-"loop": true,
-"name": &"Idle",
-"speed": 5.0
-}]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_k17k3"]
-radius = 29.0172
-
-[node name="Customer" type="Area2D"]
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="Customer" type="Area2D" unique_id=1914495343]
 texture_filter = 1
-scale = Vector2(1.25, 1.25)
-sprite_frames = SubResource("SpriteFrames_3psas")
-animation = &"Idle"
-autoplay = "Idle"
-frame_progress = 0.249244
+collision_layer = 12
+collision_mask = 0
+script = ExtResource("1_script")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(1, -21)
-shape = SubResource("CircleShape2D_k17k3")
+[node name="HeadShape" type="CollisionShape2D" parent="." unique_id=1327458815]
+position = Vector2(0, -19)
+shape = SubResource("CircleShape2D_head")
+
+[node name="Appearance" type="Node2D" parent="."]
+position = Vector2(0, -7)
+script = ExtResource("2_appearance")
+Data = ExtResource("3_data")
+
+[node name="Body" type="Sprite2D" parent="Appearance"]
+texture = ExtResource("7_body")
+hframes = 4
+
+[node name="Clothes" type="Sprite2D" parent="Appearance"]
+texture = ExtResource("9_shirt")
+hframes = 4
+
+[node name="ClothesDetail" type="Sprite2D" parent="Appearance"]
+hframes = 4
+
+[node name="Face" type="Sprite2D" parent="Appearance"]
+texture = ExtResource("8_face")
+hframes = 4
+
+[node name="Beard" type="Sprite2D" parent="Appearance"]
+hframes = 4
+
+[node name="Hair" type="Sprite2D" parent="Appearance"]
+hframes = 4
+
+[node name="Glasses" type="Sprite2D" parent="Appearance"]
+hframes = 4
+
+[node name="SpeechBubble" type="Node2D" parent="."]
+position = Vector2(0, -42)
+script = ExtResource("4_bubble")
+
+[node name="Panel" type="PanelContainer" parent="SpeechBubble"]
+offset_left = -18.0
+offset_top = -34.0
+offset_right = 18.0
+offset_bottom = -5.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_bubble")
+
+[node name="Icons" type="HBoxContainer" parent="SpeechBubble/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Tail" type="Sprite2D" parent="SpeechBubble"]
+position = Vector2(-3, -6)
+texture = ExtResource("6_tail")
+centered = false

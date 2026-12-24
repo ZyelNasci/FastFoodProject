@@ -1,38 +1,56 @@
 using Godot;
-using System;
 
+// Autoload. Mantém a janela transparente, sem borda e do tamanho da tela.
+// Depende de Project Settings > Display > Window: Transparent e Always on Top ligados
 public partial class WindowManager : Node
 {
-	// Autoloaded
- 	// Remember to set the Project Settings correctly:
-  	// Project Settings > Advanced Settings
-   	// Display > Window > Transparent > TRUE
-    	// Display > Window > Always on Top > TRUE
-     	// Display > Window > Aspect > Expand (Recommended)
-	
-	public override void _Ready()
-	{
-		// Makes the background actually transparent
-		GetViewport().TransparentBg = true;
-		// Seems to function better when window is maximized or fullscreen, up to you
-		DisplayServer.WindowSetMode(DisplayServer.WindowMode.Maximized);
-		// If not, the default window border will still be rendered
-		DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.Borderless, true);
-		// To avoid wacky behaviours
-		DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.ResizeDisabled, true);
-		
-		// Even though window should not be resizable, if the window is moved between monitor (of different sizes)
-		// via shortcut, the window may lose transparency. This refreshes the window to become transparent again 
-		GetViewport().SizeChanged += ViewportSizeRefresh;
-	}
-	
-	
-	
-	// Used to avoid losing transparency when the borderless window is moved between monitors
-	// of different sizes using the shortcut Super + any arrow key
-	private void ViewportSizeRefresh()
-	{
-		DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.Borderless, false);
-		DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.Borderless, true);
-	}
+    private const string AlwaysOnTopKey = "always_on_top";
+
+    // Diz se a janela fica na frente dos outros programas
+    public bool IsAlwaysOnTop { get; private set; }
+
+    private SaveManager _save;
+    private int _lastScreen = -1;
+
+    // Configura a janela ao abrir o jogo
+    public override void _Ready()
+    {
+        GetViewport().TransparentBg = true;
+        DisplayServer.WindowSetMode(DisplayServer.WindowMode.Maximized);
+        DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.Borderless, true);
+        DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.ResizeDisabled, true);
+
+        _save = GetNode<SaveManager>("/root/SaveManager");
+        ApplyAlwaysOnTop(_save.Data.GetValue(SaveManager.SettingsSection, AlwaysOnTopKey, true).AsBool());
+
+        GetViewport().SizeChanged += RefreshTransparency;
+    }
+
+    // Liga ou desliga a janela sempre no topo e salva a escolha
+    public void SetAlwaysOnTop(bool enabled)
+    {
+        ApplyAlwaysOnTop(enabled);
+        _save.Data.SetValue(SaveManager.SettingsSection, AlwaysOnTopKey, enabled);
+        _save.RequestSave();
+    }
+
+    // Aplica a escolha na janela
+    private void ApplyAlwaysOnTop(bool enabled)
+    {
+        IsAlwaysOnTop = enabled;
+        DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.AlwaysOnTop, enabled);
+    }
+
+    // Refaz a borda quando a janela troca de monitor, para ela não perder a transparência
+    private void RefreshTransparency()
+    {
+        // Ligar e desligar a borda muda o tamanho da janela e emite SizeChanged de novo (até depois que o método termina).
+        // Atualizar só quando o monitor muda evita um ciclo sem fim
+        int screen = DisplayServer.WindowGetCurrentScreen();
+        if (screen == _lastScreen) return;
+
+        _lastScreen = screen;
+        DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.Borderless, false);
+        DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.Borderless, true);
+    }
 }
