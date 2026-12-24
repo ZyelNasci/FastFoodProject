@@ -42,7 +42,7 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 
 ## Dinheiro
 - É um só, somado de todas as janelas.
-- Cada janela mostra só o próprio faturamento, que é o total que ela já ganhou. O total do jogador aparece no menu principal.
+- Todas as barracas e o menu principal mostram o mesmo valor: o dinheiro total.
 - Serve para desbloquear comidas, upgrades e janelas adicionais.
 - Cada item paga quando some atrás do balcão, com o valor subindo dali.
 
@@ -51,23 +51,35 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 - A parte de cima serve para arrastar a janela e tem:
   - botão que diminui a janela;
   - botão que aumenta a janela;
-  - botão de configuração.
+  - botão de lista, que abre o dropdown da loja;
+  - botão de casinha, que abre o menu principal.
 - São 3 tamanhos de janela: 1x, 2x e 3x. A loja começa no menor. O menu principal tem tamanho próprio e começa em 2x.
+- Os tamanhos se completam: uma loja 2x tem o tamanho exato de 2 lojas 1x mais o espaço entre elas, e uma 3x o de 3 lojas mais os 2 espaços. Vale na largura e na altura.
 - As janelas ficam dentro de uma tela transparente única.
+- Ao arrastar uma loja para perto de outra, ela encaixa: encosta pelas laterais, por cima ou por baixo, e alinha as pontas. O espaço entre elas é igual em todos os lados. Puxar mais solta.
+- A loja nova aparece encaixada num espaço livre ao lado das outras.
+- A loja tem uma moldura e um fundo atrás do cliente, que mudam com as skins.
 
-## Menu da janela
-O botão de configuração abre um dropdown com duas opções:
-- **Shop:** compra comidas, upgrades, skins e outros itens só daquela janela.
-  - Tem uma aba por categoria, para caber muitas comidas.
-  - Abre do lado da loja e do mesmo tamanho dela.
-- **Menu principal:** abre outra janela flutuante com o menu do jogo, onde ficam fechar o jogo, settings e o resto.
+## Menus da loja e menu principal
+A barra da loja tem dois botões de menu:
+- **Lista:** abre um dropdown com Foods, Upgrades e Skins. Cada opção abre uma janela colada na loja, com as compras só daquela loja.
+  - Foods tem uma aba por categoria, para caber muitas comidas.
+  - Skins só escolhe quais a loja usa, entre as já compradas.
+  - Só uma loja fica com essa janela aberta por vez.
+- **Casinha:** abre o menu principal, com a compra de lojas, Skins, Settings e fechar o jogo. Skins e Settings abrem janelas coladas nele.
+
+Janelas coladas:
+- Andam e mudam de tamanho junto com a janela principal, arrastando qualquer uma das duas.
+- Ficam à direita, ou à esquerda se não couber ou se só a direita tiver outra janela. Trocam de lado sozinhas na borda e nunca saem da tela.
+- Têm só o botão de fechar. Fechar o menu principal fecha a janela colada nele.
+- As da loja usam as cores da moldura que a loja está usando. O menu principal, Skins e Settings têm uma moldura própria, de letreiro de lanchonete.
 
 - **PENDENTE:** preços finais de upgrades e skins.
-- Barraca nova se compra no menu principal. Preço provisório: a segunda custa 500, e cada próxima custa 3 vezes mais. O limite é 5.
+- Barraca nova se compra no menu principal. Preço provisório: a segunda custa 500, e cada próxima custa o dobro. O limite é 10.
 - Settings tem "sempre no topo" e apagar o progresso, com confirmação. O volume entra quando houver som.
 - O Esc abre e fecha o menu principal.
 
-## Upgrades e skins
+## Upgrades
 Comprados no Shop, valem só para a barraca que comprou. Preços provisórios.
 
 | Item | O que faz | Preço |
@@ -75,13 +87,25 @@ Comprados no Shop, valem só para a barraca que comprou. Preços provisórios.
 | Mais clientes | O próximo cliente chega 10% mais rápido por nível, até o nível 5 | 100, dobra a cada nível |
 | Preço melhor | Cada venda rende 20% a mais por nível, até o nível 10 | 150, dobra a cada nível |
 | Atendente | Entrega os pedidos sozinho, mais devagar que o jogador, só com o jogo aberto | 1.000 |
-| Skins | 3 cores para a janela da barraca, só visual | 200 cada |
 
 - O Atendente leva um produto a cada 2,5 segundos. O tempo é provisório.
 - O preço de venda com bônus é arredondado para um número inteiro.
-- As skins são azul, verde e rosa. A vermelha original já vem.
+
+## Skins
+Só visuais. Compradas no menu principal, valem para o jogo todo: a skin comprada pode ser usada em qualquer loja, e em várias ao mesmo tempo. Cada loja escolhe as suas no Shop, de graça.
+
+São 2 categorias, e a loja usa uma de cada. Preços provisórios.
+
+| Moldura | Background | Preço |
+|---|---|---|
+| Wood | Diner | Já vêm |
+| Forest | Cafe | 300 cada |
+| Ocean | Retro | 600 cada |
+| Sakura | Pizzeria | 1.000 cada |
+| Midnight | Sushi | 2.000 cada |
+| Royal | City | 5.000 cada |
 
 ## Progressão
 - Infinita: ganhar mais dinheiro e melhorar as lojas.
-- O progresso é salvo sozinho a cada pagamento, ao mover ou mudar o tamanho de uma janela e ao fechar: dinheiro total, barracas, faturamento, comidas, upgrades e skins de cada uma, e lugar e tamanho das janelas.
+- O progresso é salvo sozinho a cada pagamento, ao mover ou mudar o tamanho de uma janela e ao fechar: dinheiro total, skins compradas, barracas, comidas, upgrades e skins em uso de cada uma, e lugar e tamanho das janelas.
 - A parte idle é o Atendente, que entrega os pedidos sozinho.

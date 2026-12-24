@@ -15,12 +15,14 @@ public partial class PopupWindow : FloatingWindow
     public virtual void Open()
     {
         MoveToFront();
+        Attached?.MoveToFront();
         SetOpen(true);
     }
 
-    // Fecha a janela
-    public void Close()
+    // Fecha a janela, e a que está colada nela
+    public virtual void Close()
     {
+        Attached?.Close();
         SetOpen(false);
     }
 

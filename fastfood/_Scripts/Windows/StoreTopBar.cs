@@ -1,25 +1,28 @@
 using Godot;
 
-// Barra de cima da barraca: tem também o botão de configuração, com o menu que desce
+// Barra de cima da barraca: tem também o menu que desce, com as partes do Shop, e o botão do menu principal
 public partial class StoreTopBar : WindowTopBar
 {
-    // Liga o botão de configuração e as opções do menu
+    // Liga os botões e as opções do menu
     public override void _Ready()
     {
         base._Ready();
-        var settings = GetNode<PixelButton>("SettingsButton");
-        var menu = GetNode<WindowMenu>("Menu");
+        var shop = GetNode<PixelButton>("ShopButton");
+        shop.Pressed += () => GetNode<WindowMenu>("Menu").Toggle(shop);
+        GetNode<PixelButton>("MainMenuButton").Pressed += () => MainMenuWindow.Find(GetTree())?.Open();
 
-        settings.Pressed += () => menu.Toggle(settings);
-        GetNode<Button>("Menu/Items/ShopButton").Pressed += () =>
+        ConnectOption("FoodsButton", ShopSection.Foods);
+        ConnectOption("UpgradesButton", ShopSection.Upgrades);
+        ConnectOption("SkinsButton", ShopSection.Skins);
+    }
+
+    // Faz uma opção do menu abrir uma parte do Shop
+    private void ConnectOption(string button, ShopSection section)
+    {
+        GetNode<Button>("Menu/Items/" + button).Pressed += () =>
         {
-            menu.Hide();
-            ShopWindow.Find(GetTree())?.OpenFor((FoodStore)Window);
-        };
-        GetNode<Button>("Menu/Items/MainMenuButton").Pressed += () =>
-        {
-            menu.Hide();
-            MainMenuWindow.Find(GetTree())?.Open();
+            GetNode<WindowMenu>("Menu").Hide();
+            ShopWindow.Find(GetTree())?.OpenFor((FoodStore)Window, section);
         };
     }
 }

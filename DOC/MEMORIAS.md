@@ -2,7 +2,31 @@
 
 Registro de decisões e combinados. Mais recente no topo.
 
+## 2026-12-24
+- Combinado: lojas 2x e 3x encaixam certinho com 2 e 3 lojas pequenas do lado ou embaixo, com os mesmos espaços.
+- Decidido pelo Claude: a diferença é completada por um contorno escuro mais grosso (2 pixels no 2x e 4 no 3x), porque esticar a imagem deixaria os pixels tortos. As janelas param sempre em pixels inteiros.
+- Combinado: as janelas de compras da loja usam as cores da moldura equipada nela, e o menu principal tem uma moldura única, igual em Skins e Settings. Substitui o combinado de todos os menus com moldura de madeira.
+- Decidido pelo Claude: a moldura do menu principal é um letreiro de lanchonete, com lâmpadas, toldo e hambúrguer. O dropdown da loja continua de madeira em todas as skins.
+- Combinado: as janelas de compras ficam coladas na loja, e Skins e Settings ficam coladas no menu principal. Andam e mudam de tamanho juntas. Substitui o combinado de janelas soltas.
+- Combinado: o Shop da loja virou Foods, Upgrades e Skins, cada um aberto pelo dropdown. O menu principal ganhou um botão próprio na barra, que agora tem 4.
+- Combinado: só uma loja fica com a janela de compras aberta por vez, e ela prefere o lado sem outra janela.
+- Decidido pelo Claude: a engrenagem virou um ícone de lista, porque o botão não abre mais configurações. A janela colada tem só o X.
+- Combinado: skins em 2 categorias, Moldura e Background, com 6 de cada. A moldura Wood e o fundo Diner são os padrões.
+- Combinado: skins são compradas no menu principal e valem para todas as lojas. Substitui o combinado de skins compradas no Shop, só para uma loja.
+- Combinado: as janelas do menu principal, do Shop e de skins usam a moldura de madeira.
+- Decidido pelo Claude: cada loja escolhe as skins em uso no Shop dela, de graça. Comprar não muda nenhuma loja sozinho.
+- Decidido pelo Claude: as skins antigas (vermelha, azul, verde e rosa) saíram, e quem tinha comprado não recebe o dinheiro de volta. Preços provisórios, de 300 a 5.000.
+- Combinado: o preço das lojas dobra a cada compra (antes triplicava).
+- Combinado: o espaço entre lojas encaixadas é igual em todos os lados.
+- Combinado: a loja ganhou um fundo de lanchonete, e o Zyel aprovou.
+- Decidido pelo Claude: o espaço entre lojas é de 4 pixels. Com o fundo, o clique não atravessa mais o meio da loja.
+- Combinado: o limite de lojas é 10, e elas encaixam umas nas outras ao serem arrastadas.
+- Decidido pelo Claude: o encaixe vale a até 16 pixels, só entre lojas (Shop e menu principal não encaixam). A loja nova já aparece encaixada num espaço livre.
+- Combinado: F7 soma 200 de dinheiro, só para testes. Fica em `InputManager.cs` e precisa sair antes do lançamento.
+- Combinado: no Shop, o preço de venda da comida aparece com `$`, em verde, e não mais com `+`.
+
 ## 2026-12-23
+- Combinado: o jogo mostra só o dinheiro total, em todas as barracas e no menu principal. O faturamento individual saiu, porque ter dois valores causava estranhamento. Substitui o combinado de cada janela mostrar só o próprio faturamento.
 - Combinado: etapa 5 feita: upgrades (mais clientes, preço melhor e Atendente) e skins, em abas próprias no Shop.
 - Decidido pelo Claude: o Atendente não aparece na tela. A comida vai sozinha do balcão até o cliente.
 - Decidido pelo Claude: o Atendente não tira a comida da mão do jogador, mas busca a que caiu fora do balcão.

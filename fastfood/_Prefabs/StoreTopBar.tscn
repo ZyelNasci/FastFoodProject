@@ -5,7 +5,8 @@
 [ext_resource type="Script" path="res://_Scripts/Windows/WindowMenu.cs" id="3_menu"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonDecrease.png" id="4_decrease"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonIncrease.png" id="5_increase"]
-[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonSettings.png" id="6_settings"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonList.png" id="6_list"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonHome.png" id="9_home"]
 [ext_resource type="Theme" path="res://_Themes/WindowTheme.tres" id="7_theme"]
 [ext_resource type="Script" path="res://_Scripts/Windows/TextButton.cs" id="8_text"]
 
@@ -18,9 +19,9 @@ script = ExtResource("1_bar")
 
 [node name="DecreaseButton" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = -45.0
+offset_left = -60.0
 offset_top = 2.0
-offset_right = -32.0
+offset_right = -47.0
 offset_bottom = 14.0
 focus_mode = 0
 texture_normal = ExtResource("4_decrease")
@@ -28,22 +29,32 @@ script = ExtResource("2_button")
 
 [node name="IncreaseButton" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = -30.0
+offset_left = -45.0
 offset_top = 2.0
-offset_right = -17.0
+offset_right = -32.0
 offset_bottom = 14.0
 focus_mode = 0
 texture_normal = ExtResource("5_increase")
 script = ExtResource("2_button")
 
-[node name="SettingsButton" type="TextureButton" parent="."]
+[node name="ShopButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = -30.0
+offset_top = 2.0
+offset_right = -17.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("6_list")
+script = ExtResource("2_button")
+
+[node name="MainMenuButton" type="TextureButton" parent="."]
 layout_mode = 0
 offset_left = -15.0
 offset_top = 2.0
 offset_right = -2.0
 offset_bottom = 14.0
 focus_mode = 0
-texture_normal = ExtResource("6_settings")
+texture_normal = ExtResource("9_home")
 script = ExtResource("2_button")
 
 [node name="Menu" type="PanelContainer" parent="." groups=["MouseBlockerUI"]]
@@ -58,16 +69,23 @@ custom_minimum_size = Vector2(72, 0)
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="ShopButton" type="Button" parent="Menu/Items"]
+[node name="FoodsButton" type="Button" parent="Menu/Items"]
 layout_mode = 2
 focus_mode = 0
-text = "Shop"
+text = "Foods"
 script = ExtResource("8_text")
 alignment = 0
 
-[node name="MainMenuButton" type="Button" parent="Menu/Items"]
+[node name="UpgradesButton" type="Button" parent="Menu/Items"]
 layout_mode = 2
 focus_mode = 0
-text = "Main menu"
+text = "Upgrades"
+script = ExtResource("8_text")
+alignment = 0
+
+[node name="SkinsButton" type="Button" parent="Menu/Items"]
+layout_mode = 2
+focus_mode = 0
+text = "Skins"
 script = ExtResource("8_text")
 alignment = 0

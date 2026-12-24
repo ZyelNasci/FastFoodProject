@@ -18,14 +18,6 @@ public abstract class ShopOffer
     // Quanto custa agora
     public abstract double Price { get; }
 
-    protected FoodStore Store { get; }
-
-    // Guarda a barraca que vai receber a compra
-    protected ShopOffer(FoodStore store)
-    {
-        Store = store;
-    }
-
     // Diz se o botão pode ser apertado com este dinheiro
     public abstract bool CanPress(double money);
 
