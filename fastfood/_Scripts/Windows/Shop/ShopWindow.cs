@@ -24,6 +24,15 @@ public partial class ShopWindow : OfferWindow
         _defaultFrame = Sprite.Texture;
     }
 
+    // Abre uma parte do Shop na barraca, ou fecha se ela já está aberta
+    public void Toggle(FoodStore store, ShopSection section)
+    {
+        if (store.OpenSection == section)
+            Close();
+        else
+            OpenFor(store, section);
+    }
+
     // Abre uma parte do Shop colada na barraca. Há um Shop só, então ele sai da barraca em que estava
     public void OpenFor(FoodStore store, ShopSection section)
     {
@@ -38,8 +47,9 @@ public partial class ShopWindow : OfferWindow
 
         GetNode<Label>("Title").Text = section.ToString();
         MatchFrame();
-        ShowTabs(Tabs.Where(tab => ((StoreTab)tab).Section == section).ToList());
+        ShowTabs(GetTabs(section).ToList());
         AttachTo(store);
+        store.SetOpenSection(section);
     }
 
     // Fecha e deixa de acompanhar a barraca
@@ -47,15 +57,30 @@ public partial class ShopWindow : OfferWindow
     {
         base.Close();
         if (_store != null)
+        {
             _store.ShopChanged -= OnStoreChanged;
+            _store.SetOpenSection(null);
+        }
 
         _store = null;
+    }
+
+    // Cria todas as ofertas de uma parte do Shop para uma barraca, mesmo com a janela fechada
+    public IEnumerable<ShopOffer> CreateOffers(FoodStore store, ShopSection section)
+    {
+        return GetTabs(section).SelectMany(tab => tab.CreateOffers(store, Catalog));
     }
 
     // Mostra as ofertas da aba para a barraca
     protected override IEnumerable<ShopOffer> GetOffers(ShopTab tab)
     {
         return ((StoreTab)tab).CreateOffers(_store, Catalog);
+    }
+
+    // Abas de uma parte do Shop
+    private IEnumerable<StoreTab> GetTabs(ShopSection section)
+    {
+        return Tabs.Cast<StoreTab>().Where(tab => tab.Section == section);
     }
 
     // Atualiza a lista e a moldura depois de uma compra ou troca

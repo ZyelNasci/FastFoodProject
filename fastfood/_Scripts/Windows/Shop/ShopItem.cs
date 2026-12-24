@@ -18,17 +18,16 @@ public partial class ShopItem : HBoxContainer
         _icon.Texture = offer.Icon;
         GetNode<Label>("Info/Name").Text = offer.Title;
 
-        var description = GetNode<Label>("Info/Description");
-        description.Text = offer.Description;
-        description.Visible = offer.Description != "";
-
         _button = GetNode<Button>("Info/Bottom/Button");
         _button.Pressed += OnPressed;
     }
 
-    // Atualiza a informação e o botão
+    // Atualiza a explicação, a informação e o botão
     public void Refresh(double money)
     {
+        var description = GetNode<Label>("Info/Description");
+        description.Text = _offer.Description;
+        description.Visible = _offer.Description != "";
         GetNode<Label>("Info/Bottom/Price").Text = _offer.Info;
 
         bool wasDisabled = _button.Disabled;

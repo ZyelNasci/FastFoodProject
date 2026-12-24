@@ -35,13 +35,23 @@ public class StoreUpgrades
     // Preço do próximo nível
     public double GetNextPrice(UpgradeData upgrade)
     {
-        return Math.Round(upgrade.BasePrice * Math.Pow(upgrade.PriceMultiplier, GetLevel(upgrade)));
+        int level = GetLevel(upgrade);
+        if (upgrade.SecondLevelPrice > 0 && level > 0)
+            return Math.Round(upgrade.SecondLevelPrice * Math.Pow(upgrade.PriceMultiplier, level - 1));
+
+        return Math.Round(upgrade.BasePrice * Math.Pow(upgrade.PriceMultiplier, level));
     }
 
     // Soma o bônus de todos os upgrades de um tipo
     public float GetBonus(UpgradeType type)
     {
         return _levels.Where(pair => pair.Key.Type == type).Sum(pair => pair.Key.BonusPerLevel * pair.Value);
+    }
+
+    // Soma o bônus sem contar o primeiro nível de cada upgrade, para os que ligam algo no primeiro e melhoram nos outros
+    public float GetBonusAfterFirst(UpgradeType type)
+    {
+        return _levels.Where(pair => pair.Key.Type == type && pair.Value > 0).Sum(pair => pair.Key.BonusPerLevel * (pair.Value - 1));
     }
 
     // Compra o próximo nível. Não faz nada sem dinheiro ou no nível máximo

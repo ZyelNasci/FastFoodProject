@@ -1,4 +1,6 @@
 using Godot;
+using System.Collections.Generic;
+using System.Linq;
 
 // Uma comida na tela. A aparência e o tamanho vêm do FoodData
 public partial class Food : Draggable
@@ -31,6 +33,15 @@ public partial class Food : Draggable
     // Diz se ela não está na mão do jogador nem sendo levada pelo Atendente
     public bool IsFree => !IsDragging && !_isCarried;
 
+    // Diz se ela está parada em algum lugar, sem ninguém segurando
+    public bool IsResting => IsFree && !_fall.IsFalling;
+
+    // Diz se ela foi arremessada e ainda não chegou no fim da tela
+    public bool IsFlying => _fall.IsFlying;
+
+    // Clientes da barraca dona desta comida
+    private IEnumerable<Customer> StoreCustomers => Store?.Customers ?? System.Array.Empty<Customer>();
+
     private CollisionShape2D _collision;
     private FallBehaviour _fall;
     private Vector2 _baseScale;
@@ -60,11 +71,13 @@ public partial class Food : Draggable
         if (IsDragging)
         {
             Juice.HoldScale(Vector2.One * 1.15f);
-            Store?.CurrentCustomer?.ReactToNear(Data, FindCustomer() != null);
+            Customer near = FindCustomer();
+            foreach (Customer customer in StoreCustomers)
+                customer.ReactToNear(Data, customer == near);
             return;
         }
 
-        float stretch = Mathf.Min(_fall.Speed / 3000f, 0.2f);
+        float stretch = Mathf.Min(Mathf.Abs(_fall.Speed) / 3000f, 0.2f);
         Juice.HoldScale(new Vector2(1f - stretch, 1f + stretch) * (IsHovered && IsFree && !_isDelivered ? 1.1f : 1f));
     }
 
@@ -95,7 +108,8 @@ public partial class Food : Draggable
         Juice.Pivot = null;
         Juice.Squash(-0.25f);
         ShowShadow(true);
-        Store?.CurrentCustomer?.Anticipate(Data);
+        foreach (Customer customer in StoreCustomers)
+            customer.Anticipate(Data);
     }
 
     // Ao soltar na cabeça de um cliente que pediu esta comida, entrega. Senão, ela cai
@@ -104,7 +118,8 @@ public partial class Food : Draggable
         Customer customer = FindCustomer();
         base.StopDragging();
         ShowShadow(false);
-        Store?.CurrentCustomer?.CalmDown();
+        foreach (Customer other in StoreCustomers)
+            other.CalmDown();
 
         if (customer != null && customer.TryReceive(Data, 0f))
             EmitSignal(SignalName.Delivered, customer);
@@ -112,8 +127,38 @@ public partial class Food : Draggable
             SoundManager.Play(Sfx.Drop);
     }
 
+    // Arremessa a comida num arco até uma posição horizontal da tela. Ela passa na frente das janelas e cai no fim da tela
+    public void Fling(float targetX)
+    {
+        const float duration = 0.7f;
+
+        AttachTo(GetTree().CurrentScene);
+        MoveToFront();
+        SoundManager.Play(Sfx.Drop, (float)GD.RandRange(0.8, 1.2), -6f);
+        Juice.Pivot = null;
+        Juice.Squash(-0.3f);
+        Juice.Twist(targetX < GlobalPosition.X ? -1.2f : 1.2f);
+        _fall.Launch(new Vector2((targetX - GlobalPosition.X) / duration, (float)GD.RandRange(-380.0, -260.0)), duration);
+    }
+
     // Leva a comida sozinha até a cabeça do cliente e entrega. No caminho, o jogador não consegue pegar
-    public void CarryTo(Customer customer)
+    public void CarryTo(Customer customer, float duration)
+    {
+        MoveCarried(customer.HeadPosition, duration, () => FinishCarrying(customer));
+    }
+
+    // Leva a comida sozinha de volta para o lugar dela no balcão
+    public void CarryHome(Vector2 slot, float duration)
+    {
+        MoveCarried(slot, duration, () =>
+        {
+            SetCarried(false);
+            _fall.StartFalling();
+        });
+    }
+
+    // Move a comida num arco, na mão do Atendente, até uma posição da barraca dela
+    private void MoveCarried(Vector2 end, float duration, System.Action finished)
     {
         SetCarried(true);
         AttachTo(Store.FoodContainer);
@@ -123,11 +168,10 @@ public partial class Food : Draggable
         Juice.Twist(0.2f);
 
         Vector2 start = Position;
-        Vector2 end = customer.HeadPosition;
         Tween tween = CreateTween().SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
         tween.TweenMethod(Callable.From<float>(progress =>
-            Position = start.Lerp(end, progress) + Vector2.Up * Mathf.Sin(progress * Mathf.Pi) * CarryHeight), 0f, 1f, CarryDuration);
-        tween.TweenCallback(Callable.From(() => FinishCarrying(customer)));
+            Position = start.Lerp(end, progress) + Vector2.Up * Mathf.Sin(progress * Mathf.Pi) * CarryHeight), 0f, 1f, duration);
+        tween.TweenCallback(Callable.From(finished));
     }
 
     // Cai por trás do balcão e some. O layer é onde ela passa a ser desenhada, e o hiddenY é a altura em que o balcão a esconde
@@ -165,6 +209,9 @@ public partial class Food : Draggable
     private void SetCarried(bool carried)
     {
         _isCarried = carried;
+
+        // Trazida de fora da janela, ela passa na frente das outras barracas
+        ZIndex = carried && Store.IsOutside(this) ? AttendantHand.FrontZIndex - 1 : 0;
         CollisionLayer = carried ? 0 : PhysicsLayers.Draggable;
         _fall.ProcessMode = carried ? ProcessModeEnum.Disabled : ProcessModeEnum.Inherit;
     }
@@ -197,7 +244,7 @@ public partial class Food : Draggable
         _collision.Shape = new RectangleShape2D { Size = Data.Texture.GetSize() };
     }
 
-    // Procura um cliente da própria barraca com a cabeça encostada na comida
+    // Procura um cliente da própria barraca com a cabeça encostada na comida. Entre vários, prefere quem pediu ela, e depois o mais perto
     private Customer FindCustomer()
     {
         // Roda a cada quadro do arrasto, então a consulta é liberada na hora
@@ -211,14 +258,15 @@ public partial class Food : Draggable
         };
 
         var hits = GetWorld2D().DirectSpaceState.IntersectShape(query);
-        Customer found = null;
+        var found = new List<Customer>();
         foreach (var hit in hits)
         {
             if (hit["collider"].As<GodotObject>() is Customer customer && Store != null && Store.IsAncestorOf(customer))
-                found = customer;
+                found.Add(customer);
         }
 
-        return found;
+        return found.OrderByDescending(customer => customer.Wants(Data))
+            .ThenBy(customer => customer.GetNode<Node2D>("HeadShape").GlobalPosition.DistanceTo(GlobalPosition)).FirstOrDefault();
     }
 
     // Ao pousar no balcão de uma barraca, a comida passa a andar junto com ela e fica do tamanho dela

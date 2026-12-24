@@ -18,6 +18,9 @@ public abstract class ShopOffer
     // Quanto custa agora
     public abstract double Price { get; }
 
+    // Identifica esta compra, para saber se o jogador já viu ela
+    public virtual string PurchaseId => Title;
+
     // Diz se o botão pode ser apertado com este dinheiro
     public abstract bool CanPress(double money);
 

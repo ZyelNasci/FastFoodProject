@@ -38,7 +38,7 @@ collision_mask = 0
 script = ExtResource("1_window")
 WindowSettings = ExtResource("2_settings")
 SaveId = "main_menu"
-DefaultSizeIndex = 1
+DefaultSizeIndex = 2
 MinSizeIndex = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -112,7 +112,7 @@ offset_right = 64.0
 offset_bottom = 59.0
 mouse_filter = 2
 theme = ExtResource("10_theme")
-theme_override_constants/separation = 4
+theme_override_constants/separation = 2
 
 [node name="Money" type="PanelContainer" parent="Items"]
 layout_mode = 2
@@ -146,10 +146,16 @@ text = "Settings"
 alignment = 0
 script = ExtResource("6_text")
 
+[node name="EventsButton" type="Button" parent="Items"]
+layout_mode = 2
+focus_mode = 0
+text = "Events"
+alignment = 0
+script = ExtResource("6_text")
+
 [node name="QuitButton" type="Button" parent="Items"]
 layout_mode = 2
 focus_mode = 0
 text = "Quit"
 alignment = 0
 script = ExtResource("6_text")
-

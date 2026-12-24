@@ -1,6 +1,6 @@
 using Godot;
 
-// Janela do menu principal: dinheiro total, compra de barraca, fechar o jogo e as janelas de skins e de settings
+// Janela do menu principal: dinheiro total, compra de barraca, fechar o jogo e as janelas de skins, de settings e de eventos
 public partial class MainMenuWindow : PopupWindow
 {
     private const string GroupName = "MainMenuWindow";
@@ -27,6 +27,7 @@ public partial class MainMenuWindow : PopupWindow
         _newStoreButton.Pressed += _stores.TryBuyStore;
         GetNode<Button>("Items/SkinsButton").Pressed += () => SkinShopWindow.Find(GetTree()).OpenFor(this);
         GetNode<Button>("Items/SettingsButton").Pressed += () => SettingsWindow.Find(GetTree()).OpenFor(this);
+        GetNode<Button>("Items/EventsButton").Pressed += () => EventsWindow.Find(GetTree()).OpenFor(this);
         GetNode<Button>("Items/QuitButton").Pressed += SaveManager.SaveAndQuit;
 
         _money.TotalChanged += UpdateMoney;

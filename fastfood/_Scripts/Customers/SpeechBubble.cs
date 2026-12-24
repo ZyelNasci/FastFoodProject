@@ -1,5 +1,6 @@
 using Godot;
 using System.Collections.Generic;
+using System.Linq;
 
 // Balão de fala com os ícones do que ainda falta entregar. A posição do nó é a ponta do balão
 public partial class SpeechBubble : Node2D
@@ -7,12 +8,23 @@ public partial class SpeechBubble : Node2D
     // Velocidade do sobe e desce de 1 pixel, em radianos por segundo
     private const float BobSpeed = 3f;
 
+    // Com esta quantidade de produtos ou mais, os ícones ficam um por cima do outro, para o balão ficar estreito
+    private const int TightCount = 3;
+
+    // Espaço entre os ícones apertados, em pixels. Negativo faz um cobrir parte do outro
+    private const int TightSeparation = -6;
+
+    // Até onde o balão pode ir para cada lado, em relação à ponta
+    public float MinX { get; set; } = float.NegativeInfinity;
+    public float MaxX { get; set; } = float.PositiveInfinity;
+
     private readonly Dictionary<FoodData, TextureRect> _iconOf = new();
     private PanelContainer _panel;
     private HBoxContainer _icons;
     private Sprite2D _tail;
     private Juice _juice;
     private FoodData _highlighted;
+    private int _separation;
     private float _baseY;
     private float _time;
 
@@ -21,6 +33,7 @@ public partial class SpeechBubble : Node2D
     {
         _panel = GetNode<PanelContainer>("Panel");
         _icons = GetNode<HBoxContainer>("Panel/Icons");
+        _separation = _icons.GetThemeConstant("separation");
         _tail = GetNode<Sprite2D>("Tail");
         _juice = Juice.Of(this);
         _baseY = Position.Y;
@@ -45,7 +58,7 @@ public partial class SpeechBubble : Node2D
             icon.QueueFree();
         }
 
-        foreach (FoodData item in items)
+        foreach (FoodData item in Arrange(items))
         {
             var icon = new TextureRect
             {
@@ -57,6 +70,7 @@ public partial class SpeechBubble : Node2D
             _iconOf[item] = icon;
         }
 
+        TightenIcons();
         Visible = items.Count > 0;
         FitToIcons();
         Highlight(_highlighted);
@@ -102,13 +116,35 @@ public partial class SpeechBubble : Node2D
         _juice.Twist(0.1f);
     }
 
-    // Ajusta o tamanho do balão aos ícones, centralizado em cima da ponta
+    // Com os ícones apertados, põe o mais estreito no meio, para ele cobrir pouco dos outros e nenhum sumir
+    private static IEnumerable<FoodData> Arrange(IReadOnlyCollection<FoodData> items)
+    {
+        if (items.Count < TightCount) return items;
+
+        FoodData narrowest = items.MinBy(item => item.Texture.GetWidth());
+        List<FoodData> arranged = items.Where(item => item != narrowest).ToList();
+        arranged.Insert(items.Count / 2, narrowest);
+        return arranged;
+    }
+
+    // Aperta os ícones quando são muitos, com o do meio na frente dos outros. Com poucos, volta ao espaço normal
+    private void TightenIcons()
+    {
+        int count = _icons.GetChildCount();
+        bool isTight = count >= TightCount;
+        _icons.AddThemeConstantOverride("separation", isTight ? TightSeparation : _separation);
+
+        for (int i = 0; i < count; i++)
+            _icons.GetChild<TextureRect>(i).ShowBehindParent = isTight && i != count / 2;
+    }
+
+    // Ajusta o tamanho do balão aos ícones, centralizado em cima da ponta. Perto da borda da barraca, ele vai para o lado, para não sair dela
     private void FitToIcons()
     {
         Vector2 size = _panel.GetCombinedMinimumSize();
         float tailHeight = _tail.Texture.GetHeight() - 1;
 
         _panel.Size = size;
-        _panel.Position = new Vector2(Mathf.Round(-size.X / 2f), -size.Y - tailHeight);
+        _panel.Position = new Vector2(Mathf.Round(Mathf.Clamp(-size.X / 2f, MinX, MaxX - size.X)), -size.Y - tailHeight);
     }
 }

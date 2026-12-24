@@ -8,10 +8,11 @@ public class UpgradeOffer : ShopOffer
 
     public override string Title => _upgrade.DisplayName;
     public override Texture2D Icon => _upgrade.Icon;
-    public override string Description => _upgrade.Description;
+    public override string Description => _store.Upgrades.GetLevel(_upgrade) > 0 && _upgrade.LevelDescription != "" ? _upgrade.LevelDescription : _upgrade.Description;
     public override string Info => $"{_store.Upgrades.GetLevel(_upgrade)}/{_upgrade.MaxLevel}";
     public override string StatusText => _store.Upgrades.IsMaxed(_upgrade) ? "Max" : null;
     public override double Price => _store.Upgrades.GetNextPrice(_upgrade);
+    public override string PurchaseId => $"{_upgrade.Id} {_store.Upgrades.GetLevel(_upgrade)}";
 
     // Guarda a barraca e o upgrade
     public UpgradeOffer(FoodStore store, UpgradeData upgrade)

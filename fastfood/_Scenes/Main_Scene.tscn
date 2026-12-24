@@ -10,6 +10,10 @@
 [ext_resource type="PackedScene" path="res://_Prefabs/SettingsWindow.tscn" id="7_config"]
 [ext_resource type="PackedScene" path="res://_Prefabs/StatsWindow.tscn" id="8_stats"]
 [ext_resource type="Script" path="res://_Scripts/Stores/StoreGroupManager.cs" id="9_groups"]
+[ext_resource type="Script" path="res://_Scripts/Events/GameEventManager.cs" id="10_events"]
+[ext_resource type="Resource" path="res://_Data/Settings/GameEventSettings.tres" id="11_event_settings"]
+[ext_resource type="PackedScene" path="res://_Prefabs/EventBanner.tscn" id="12_banner"]
+[ext_resource type="PackedScene" path="res://_Prefabs/EventsWindow.tscn" id="13_events_window"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_fgbs7")
@@ -21,6 +25,11 @@ Settings = ExtResource("4_expansion")
 
 [node name="StoreGroupManager" type="Node" parent="."]
 script = ExtResource("9_groups")
+
+[node name="GameEventManager" type="Node" parent="."]
+script = ExtResource("10_events")
+Settings = ExtResource("11_event_settings")
+BannerScene = ExtResource("12_banner")
 
 [node name="MainMenuWindow" parent="." instance=ExtResource("2_menu")]
 position = Vector2(1000, 359)
@@ -35,4 +44,7 @@ position = Vector2(1000, 359)
 position = Vector2(1000, 359)
 
 [node name="StatsWindow" parent="." instance=ExtResource("8_stats")]
+position = Vector2(1000, 359)
+
+[node name="EventsWindow" parent="." instance=ExtResource("13_events_window")]
 position = Vector2(1000, 359)

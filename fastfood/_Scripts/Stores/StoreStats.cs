@@ -44,6 +44,14 @@ public class StoreStats
         DropOld();
     }
 
+    // Registra uma gorjeta, que entra no faturamento sem contar como comida vendida
+    public void AddTip(double value)
+    {
+        TotalEarned += value;
+        _recent.Enqueue((Now, value));
+        DropOld();
+    }
+
     // Calcula a média por segundo das vendas do último minuto. Aberta há menos tempo, usa só esse tempo
     public double GetPerSecond()
     {

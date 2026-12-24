@@ -169,15 +169,23 @@ public partial class FloatingWindow : Draggable
         Attached?.MatchSize(this);
         DragTo(GlobalPosition + anchor - ToGlobal(localAnchor));
 
-        // O desenho sai do tamanho antigo e cresce até o novo. O botão clicado continua parado
+        // O desenho sai do tamanho antigo e vai até o novo. O botão clicado continua parado, e a janela colada usa o mesmo
+        // ponto, para as duas crescerem como uma só
         SoundManager.Play(Sfx.Resize, direction > 0 ? 1.2f : 0.85f);
-        Juice.Pivot = localAnchor;
-        Juice.PopIn(0f, oldScale / Scale.X);
-        Attached?.Juice.PopIn(0f, oldScale / Scale.X);
+        Vector2 center = ToGlobal(localAnchor);
+        AnimateResize(center, oldScale);
+        Attached?.AnimateResize(center, oldScale);
 
         OnResized();
         EmitSignal(SignalName.Resized);
         SaveManager.RequestSave();
+    }
+
+    // Anima o desenho do tamanho antigo até o atual, com um ponto da tela parado
+    private void AnimateResize(Vector2 center, float oldScale)
+    {
+        Juice.Pivot = ToLocal(center);
+        Juice.PopIn(0f, oldScale / Scale.X);
     }
 
     // Fica do mesmo tamanho de outra janela

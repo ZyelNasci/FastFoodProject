@@ -3,6 +3,29 @@
 Registro de decisões e combinados. Mais recente no topo.
 
 ## 2026-12-24
+- Combinado: os botões de Upgrades e Foods ficam no visor de dinheiro. Na barra de cima, cobriam o enfeite das molduras. A lista ficou só com Skins e Statistics.
+- Combinado: uma bolinha avisa quando dá para comprar algo. Some ao abrir a janela e só volta com uma compra nova.
+- Decidido pelo Claude: o que o jogador já viu na bolinha vale por loja e não fica no save. Gastar o dinheiro e juntar de novo não acende ela para o mesmo item, para não piscar em todas as lojas a cada compra.
+- Combinado: valores altos de dinheiro não são abreviados. A partir de 10 bilhões, o número encosta nos botões do visor.
+- Combinado: eventos a cada 10 a 20 minutos, em todas as lojas: Rush hour e Earthquake. No Earthquake, as comidas não caem na loja do lado.
+- Decidido pelo Claude: os dois eventos têm a mesma chance. Rush hour dura 45 segundos, e Earthquake, 6. O tempo só conta com o jogo aberto e recomeça ao reabrir.
+- Decidido pelo Claude: no Earthquake, a comida que está na mão do jogador ou do Atendente não voa.
+- Combinado: a janela Events, no menu principal, começa os eventos na hora, para testes. Precisa sair antes do lançamento, como o F7.
+- Combinado: o menu principal começa no tamanho 3x. Substitui o começo em 2x.
+- Combinado: cada loja atende até 3 clientes de uma vez, com espera de 3 a 10 segundos, 2 vezes maior para o segundo e 4 para o terceiro. Substitui o combinado de um cliente por vez.
+- Combinado: os ícones de um pedido de 3 ficam apertados, no tamanho normal, e o balão não sai da janela.
+- Decidido pelo Claude: o balcão repõe cada produto logo depois da entrega, porque com vários clientes outro pode querer o mesmo. Substitui o combinado de repor só no fim do pedido.
+- Combinado: num jogo novo, os 3 primeiros clientes chegam de 2 a 5 segundos cada.
+- Combinado: o Atendente aparece como uma mão, que se estica para buscar a comida fora da janela, no dobro do tempo. Substitui a decisão de ele não aparecer na tela.
+- Combinado: o Atendente tem 100 níveis, no mesmo botão da compra, e cada um aumenta a velocidade de entrega.
+- Decidido pelo Claude: cada nível soma 5% de velocidade. O segundo custa 100, e os próximos sobem 4%. Subindo a partir de 1.000, os 100 níveis custariam cerca de 2,6 milhões, contra 120 mil agora.
+- Combinado: mais níveis para o upgrade de clientes.
+- Decidido pelo Claude: são 30 níveis de +20% de clientes, com preço subindo 20%. O nível 5 rende o mesmo que antes.
+- Combinado: o cliente pode dar gorjeta, com uma chance bem pequena, e um upgrade aumenta ela.
+- Decidido pelo Claude: a chance é de 2%, mais 2 pontos por nível, até 10 níveis. A gorjeta vale o mesmo que o pedido e entra no faturamento da loja.
+- Adiado: caixas registradoras como upgrade, para liberar o segundo e o terceiro cliente. Por enquanto ficam de fora.
+- Combinado: toda loja começa no tamanho 2x, a primeira e as compradas.
+- Combinado: ao mudar de tamanho, a janela e o menu colado nela crescem e diminuem juntos, como uma só.
 - Combinado: Settings tem a opção de ligar ou desligar os grupos de lojas, e eles começam ligados. Desligados, as lojas continuam encaixando, mas cada uma anda sozinha.
 - Combinado: encaixar uma loja solta num grupo não põe ela nele. Ela só entra se for puxada para dentro da área do grupo, como no Shader Graph. A moldura se ajusta ao vivo, durante o arrasto. Duas lojas soltas que se encaixam formam um grupo.
 - Decidido pelo Claude: a loja entra com 25% dela dentro da área. Ao soltar, ela vai para o lugar livre mais perto.

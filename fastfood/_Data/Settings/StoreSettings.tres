@@ -4,7 +4,14 @@
 
 [resource]
 script = ExtResource("1_script")
-MinCustomerDelay = 2.0
-MaxCustomerDelay = 6.0
+MinCustomerDelay = 3.0
+MaxCustomerDelay = 10.0
 MaxOrderSize = 3
 RestockDelay = 0.3
+MaxCustomers = 3
+CrowdDelayMultiplier = 2.0
+TipChance = 0.02
+TipRate = 1.0
+QuickCustomers = 3
+MinQuickDelay = 2.0
+MaxQuickDelay = 5.0

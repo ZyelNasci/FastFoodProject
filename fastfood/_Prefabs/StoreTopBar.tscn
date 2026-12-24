@@ -9,6 +9,10 @@
 [ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonHome.png" id="9_home"]
 [ext_resource type="Theme" path="res://_Themes/WindowTheme.tres" id="7_theme"]
 [ext_resource type="Script" path="res://_Scripts/Windows/TextButton.cs" id="8_text"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonUpgrades.png" id="10_upgrades"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonFoods.png" id="11_foods"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ShopBadge.png" id="12_badge"]
+[ext_resource type="Script" path="res://_Scripts/Windows/Shop/ShopBadge.cs" id="13_badge"]
 
 [node name="TopBar" type="Control"]
 texture_filter = 1
@@ -16,6 +20,48 @@ layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_bar")
+
+[node name="UpgradesButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = -34.0
+offset_top = 188.0
+offset_right = -21.0
+offset_bottom = 200.0
+focus_mode = 0
+texture_normal = ExtResource("10_upgrades")
+script = ExtResource("2_button")
+
+[node name="Badge" type="TextureRect" parent="UpgradesButton"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -3.0
+offset_right = 17.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = ExtResource("12_badge")
+script = ExtResource("13_badge")
+Section = 1
+
+[node name="FoodsButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = -19.0
+offset_top = 188.0
+offset_right = -6.0
+offset_bottom = 200.0
+focus_mode = 0
+texture_normal = ExtResource("11_foods")
+script = ExtResource("2_button")
+
+[node name="Badge" type="TextureRect" parent="FoodsButton"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -3.0
+offset_right = 17.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = ExtResource("12_badge")
+script = ExtResource("13_badge")
+Section = 0
 
 [node name="DecreaseButton" type="TextureButton" parent="."]
 layout_mode = 0
@@ -37,7 +83,7 @@ focus_mode = 0
 texture_normal = ExtResource("5_increase")
 script = ExtResource("2_button")
 
-[node name="ShopButton" type="TextureButton" parent="."]
+[node name="ListButton" type="TextureButton" parent="."]
 layout_mode = 0
 offset_left = -30.0
 offset_top = 2.0
@@ -68,20 +114,6 @@ script = ExtResource("3_menu")
 custom_minimum_size = Vector2(72, 0)
 layout_mode = 2
 theme_override_constants/separation = 0
-
-[node name="FoodsButton" type="Button" parent="Menu/Items"]
-layout_mode = 2
-focus_mode = 0
-text = "Foods"
-script = ExtResource("8_text")
-alignment = 0
-
-[node name="UpgradesButton" type="Button" parent="Menu/Items"]
-layout_mode = 2
-focus_mode = 0
-text = "Upgrades"
-script = ExtResource("8_text")
-alignment = 0
 
 [node name="SkinsButton" type="Button" parent="Menu/Items"]
 layout_mode = 2
