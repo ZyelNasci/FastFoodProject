@@ -1,5 +1,4 @@
 using Godot;
-using System.Globalization;
 
 // Janela de estatísticas colada em uma barraca: faturamento, média por segundo, comidas vendidas e clientes atendidos
 public partial class StatsWindow : AttachedWindow
@@ -54,11 +53,11 @@ public partial class StatsWindow : AttachedWindow
     {
         StoreStats stats = _store.Stats;
         SetValue(_total, MoneyManager.Format(stats.TotalEarned), animate);
-        SetValue(_foods, stats.FoodsSold.ToString("N0", CultureInfo.InvariantCulture), animate);
-        SetValue(_customers, stats.CustomersServed.ToString("N0", CultureInfo.InvariantCulture), animate);
+        SetValue(_foods, LanguageManager.FormatNumber(stats.FoodsSold), animate);
+        SetValue(_customers, LanguageManager.FormatNumber(stats.CustomersServed), animate);
 
         // A média muda o tempo todo, então não pula. As casas decimais aparecem porque ela começa baixa
-        SetValue(_perSecond, "$ " + stats.GetPerSecond().ToString("N2", CultureInfo.InvariantCulture), false);
+        SetValue(_perSecond, "$ " + LanguageManager.FormatNumber(stats.GetPerSecond(), 2), false);
     }
 
     // Escreve num visor, se o texto for outro

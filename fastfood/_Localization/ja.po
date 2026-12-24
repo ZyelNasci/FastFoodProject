@@ -1,0 +1,311 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Janelas e botões
+
+msgid "Main menu"
+msgstr "メニュー"
+
+msgid "New store {0}"
+msgstr "あたらしいみせ {0}"
+
+msgid "Max stores"
+msgstr "みせは さいだい"
+
+msgid "Upgrades"
+msgstr "きょうか"
+
+msgid "Foods"
+msgstr "たべもの"
+
+msgid "Skins"
+msgstr "スキン"
+
+msgid "Settings"
+msgstr "せってい"
+
+msgid "Events"
+msgstr "イベント"
+
+msgid "Quit"
+msgstr "おわる"
+
+msgid "Shop"
+msgstr "ショップ"
+
+msgid "Statistics"
+msgstr "とうけい"
+
+msgid "Group"
+msgstr "グループ"
+
+# Abas
+
+msgid "Main dishes"
+msgstr "メイン"
+
+msgid "Sides"
+msgstr "サイド"
+
+msgid "Drinks"
+msgstr "ドリンク"
+
+msgid "Frames"
+msgstr "フレーム"
+
+msgid "Backgrounds"
+msgstr "はいけい"
+
+msgid "All stores"
+msgstr "ぜんぶの みせ"
+
+# Compras
+
+msgid "In use"
+msgstr "しようちゅう"
+
+msgid "Use"
+msgstr "つかう"
+
+msgid "Owned"
+msgstr "もっている"
+
+msgid "Max"
+msgstr "さいだい"
+
+msgid "Earns {0}"
+msgstr "うりね {0}"
+
+msgid "For {0} store"
+msgstr "{0}けんの みせ"
+
+msgid "For {0} stores"
+msgstr "{0}けんの みせ"
+
+# Settings
+
+msgid "Language: {0}"
+msgstr "げんご: {0}"
+
+msgid "Sound: {0}"
+msgstr "おと: {0}"
+
+msgid "Sound: Off"
+msgstr "おと: オフ"
+
+msgid "Always on top: {0}"
+msgstr "つねに まえ: {0}"
+
+msgid "Store groups: {0}"
+msgstr "みせの グループ: {0}"
+
+msgid "On"
+msgstr "オン"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "Reset progress"
+msgstr "データを けす"
+
+msgid "Erase all progress?"
+msgstr "ぜんぶ けしますか?"
+
+msgid "Yes, erase"
+msgstr "はい"
+
+msgid "Cancel"
+msgstr "いいえ"
+
+# Estatísticas
+
+msgid "Total earned"
+msgstr "うりあげ"
+
+msgid "Per second"
+msgstr "まいびょう"
+
+msgid "Foods sold"
+msgstr "うれた かず"
+
+msgid "Customers served"
+msgstr "おきゃくの かず"
+
+# Eventos
+
+msgid "Next event {0}"
+msgstr "つぎの イベント {0}"
+
+msgid "Ends in {0}"
+msgstr "のこり {0}"
+
+msgid "Rush hour"
+msgstr "ラッシュアワー"
+
+msgid "Earthquake"
+msgstr "じしん"
+
+msgid "Rush hour!"
+msgstr "ラッシュアワー!"
+
+msgid "Earthquake!"
+msgstr "じしん!"
+
+msgid "Tip +{0}"
+msgstr "チップ +{0}"
+
+# Upgrades
+
+msgid "More customers"
+msgstr "おきゃく アップ"
+
+msgid "+20% customers"
+msgstr "+20% おきゃく"
+
+msgid "Better prices"
+msgstr "ねだん アップ"
+
+msgid "+20% income"
+msgstr "+20% うりあげ"
+
+msgid "Better tips"
+msgstr "チップ アップ"
+
+msgid "+2% tip chance"
+msgstr "+2% チップりつ"
+
+msgid "Attendant"
+msgstr "てんいん"
+
+msgid "Serves for you"
+msgstr "じどうで わたす"
+
+msgid "+5% speed"
+msgstr "+5% スピード"
+
+# Comidas
+
+msgid "Hamburger"
+msgstr "ハンバーガー"
+
+msgid "Hot dog"
+msgstr "ホットドッグ"
+
+msgid "Esfiha"
+msgstr "エスフィハ"
+
+msgid "Tacos"
+msgstr "タコス"
+
+msgid "Burrito"
+msgstr "ブリトー"
+
+msgid "Pizza"
+msgstr "ピザ"
+
+msgid "Chicken bucket"
+msgstr "チキンバケツ"
+
+msgid "Sushi"
+msgstr "すし"
+
+msgid "Feijoada"
+msgstr "フェイジョアーダ"
+
+msgid "BBQ ribs"
+msgstr "BBQリブ"
+
+msgid "Fries"
+msgstr "ポテト"
+
+msgid "Rice"
+msgstr "ごはん"
+
+msgid "Breadsticks"
+msgstr "パンスティック"
+
+msgid "Salad"
+msgstr "サラダ"
+
+msgid "Mashed potatoes"
+msgstr "マッシュポテト"
+
+msgid "Nachos"
+msgstr "ナチョス"
+
+msgid "Onion rings"
+msgstr "オニオンリング"
+
+msgid "Cola"
+msgstr "コーラ"
+
+msgid "Water"
+msgstr "みず"
+
+msgid "Orange soda"
+msgstr "オレンジソーダ"
+
+msgid "Lemon soda"
+msgstr "レモンソーダ"
+
+msgid "Grape soda"
+msgstr "グレープソーダ"
+
+msgid "Milk"
+msgstr "ミルク"
+
+msgid "Coffee"
+msgstr "コーヒー"
+
+msgid "Orange juice"
+msgstr "オレンジジュース"
+
+msgid "Pineapple juice"
+msgstr "パインジュース"
+
+msgid "Strawberry juice"
+msgstr "いちごジュース"
+
+msgid "Hot chocolate"
+msgstr "ココア"
+
+msgid "Milkshake"
+msgstr "シェイク"
+
+# Skins
+
+msgid "Wood"
+msgstr "ウッド"
+
+msgid "Forest"
+msgstr "もり"
+
+msgid "Ocean"
+msgstr "うみ"
+
+msgid "Sakura"
+msgstr "さくら"
+
+msgid "Midnight"
+msgstr "よなか"
+
+msgid "Royal"
+msgstr "おうさま"
+
+msgid "Diner"
+msgstr "ダイナー"
+
+msgid "Cafe"
+msgstr "カフェ"
+
+msgid "Retro"
+msgstr "レトロ"
+
+msgid "Pizzeria"
+msgstr "ピザや"
+
+msgid "City"
+msgstr "まち"

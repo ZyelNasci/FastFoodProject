@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://_Scripts/Windows/MainMenuWindow.cs" id="1_window"]
 [ext_resource type="Resource" path="res://_Data/Settings/WindowSettings.tres" id="2_settings"]
-[ext_resource type="Texture2D" path="res://_Sprites/UI/MenuWindow.png" id="3_sprite"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/MainMenuWindow.png" id="3_sprite"]
 [ext_resource type="Script" path="res://_Scripts/Windows/WindowTopBar.cs" id="4_bar"]
 [ext_resource type="Script" path="res://_Scripts/Windows/PixelButton.cs" id="5_button"]
 [ext_resource type="Script" path="res://_Scripts/Windows/TextButton.cs" id="6_text"]
@@ -12,12 +12,14 @@
 [ext_resource type="Theme" path="res://_Themes/WindowTheme.tres" id="10_theme"]
 [ext_resource type="FontFile" path="res://_Fonts/PixelDigital.fnt" id="11_font"]
 [ext_resource type="Script" path="res://_Scripts/Effects/MoneyCounter.cs" id="12_counter"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ShopBadge.png" id="13_badge"]
+[ext_resource type="Script" path="res://_Scripts/Windows/Shop/BulkBadge.cs" id="14_bulk"]
 
 [sub_resource type="RectangleShape2D" id="BarShape"]
 size = Vector2(144, 21)
 
 [sub_resource type="RectangleShape2D" id="BodyShape"]
-size = Vector2(145, 115)
+size = Vector2(145, 147)
 
 [sub_resource type="StyleBoxFlat" id="MoneyPanel"]
 content_margin_left = 4.0
@@ -45,7 +47,7 @@ MinSizeIndex = 1
 texture = ExtResource("3_sprite")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -57)
+position = Vector2(0, -73)
 shape = SubResource("BarShape")
 
 [node name="MouseBlocker" type="Area2D" parent="."]
@@ -58,9 +60,9 @@ shape = SubResource("BodyShape")
 
 [node name="Title" type="Label" parent="."]
 offset_left = -68.0
-offset_top = -65.0
+offset_top = -81.0
 offset_right = 20.0
-offset_bottom = -49.0
+offset_bottom = -65.0
 theme = ExtResource("10_theme")
 text = "Main menu"
 vertical_alignment = 1
@@ -69,9 +71,9 @@ vertical_alignment = 1
 layout_mode = 3
 anchors_preset = 0
 offset_left = 69.0
-offset_top = -65.0
+offset_top = -81.0
 offset_right = 69.0
-offset_bottom = -65.0
+offset_bottom = -81.0
 mouse_filter = 2
 script = ExtResource("4_bar")
 
@@ -107,9 +109,9 @@ script = ExtResource("5_button")
 
 [node name="Items" type="VBoxContainer" parent="."]
 offset_left = -64.0
-offset_top = -41.0
+offset_top = -57.0
 offset_right = 64.0
-offset_bottom = 59.0
+offset_bottom = 75.0
 mouse_filter = 2
 theme = ExtResource("10_theme")
 theme_override_constants/separation = 2
@@ -131,6 +133,42 @@ focus_mode = 0
 text = "New store"
 alignment = 0
 script = ExtResource("6_text")
+
+[node name="UpgradesButton" type="Button" parent="Items"]
+layout_mode = 2
+focus_mode = 0
+text = "Upgrades"
+alignment = 0
+script = ExtResource("6_text")
+
+[node name="Badge" type="TextureRect" parent="Items/UpgradesButton"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 2.0
+offset_right = 64.0
+offset_bottom = 11.0
+mouse_filter = 2
+texture = ExtResource("13_badge")
+script = ExtResource("14_bulk")
+Section = 1
+
+[node name="FoodsButton" type="Button" parent="Items"]
+layout_mode = 2
+focus_mode = 0
+text = "Foods"
+alignment = 0
+script = ExtResource("6_text")
+
+[node name="Badge" type="TextureRect" parent="Items/FoodsButton"]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 2.0
+offset_right = 46.0
+offset_bottom = 11.0
+mouse_filter = 2
+texture = ExtResource("13_badge")
+script = ExtResource("14_bulk")
+Section = 0
 
 [node name="SkinsButton" type="Button" parent="Items"]
 layout_mode = 2

@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
-DisplayName = "Soda"
+DisplayName = "Cola"
 Category = 2
 Texture = ExtResource("2_texture")
 Price = 4

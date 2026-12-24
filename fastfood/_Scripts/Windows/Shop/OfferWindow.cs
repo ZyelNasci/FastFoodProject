@@ -49,6 +49,14 @@ public abstract partial class OfferWindow : AttachedWindow
         Skins.OwnedChanged -= OnSkinsChanged;
     }
 
+    // Refaz as linhas ao trocar o idioma, porque algumas são montadas no código
+    public override void _Notification(int what)
+    {
+        base._Notification(what);
+        if (what == NotificationTranslationChanged && IsNodeReady())
+            RefreshItems();
+    }
+
     // Diz quais ofertas aparecem numa aba
     protected abstract IEnumerable<ShopOffer> GetOffers(ShopTab tab);
 

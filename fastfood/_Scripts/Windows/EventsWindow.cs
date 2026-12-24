@@ -36,7 +36,7 @@ public partial class EventsWindow : AttachedWindow
     {
         base._Process(delta);
         int seconds = Mathf.CeilToInt(_events.Remaining);
-        string label = _events.Current == GameEvent.None ? "Next event" : "Ends in";
-        _timer.Text = $"{label} {seconds / 60}:{seconds % 60:00}";
+        string label = _events.Current == GameEvent.None ? "Next event {0}" : "Ends in {0}";
+        _timer.Text = LanguageManager.Translate(label, $"{seconds / 60}:{seconds % 60:00}");
     }
 }

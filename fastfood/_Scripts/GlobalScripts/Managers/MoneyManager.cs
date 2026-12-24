@@ -1,5 +1,4 @@
 using Godot;
-using System.Globalization;
 
 // Autoload. Guarda o dinheiro do jogador, somado de todas as barracas
 public partial class MoneyManager : Node
@@ -43,7 +42,7 @@ public partial class MoneyManager : Node
     // Escreve um valor do jeito que ele aparece no jogo
     public static string Format(double value)
     {
-        return "$ " + value.ToString("N0", CultureInfo.InvariantCulture);
+        return "$ " + LanguageManager.FormatNumber(value);
     }
 
     // Muda o total e avisa

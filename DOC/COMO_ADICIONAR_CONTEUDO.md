@@ -3,14 +3,14 @@
 Nada disto precisa de código. Os caminhos são a partir da pasta `fastfood`.
 
 ## Comida nova
-1. Ponha a imagem em `_Sprites`.
+1. Ponha a imagem em `_Sprites/Placeholder/Foods`, com até 26 x 21 pixels. O contorno segue a regra de arte do `DIRETRIZES.md`.
 2. Em `_Data/Foods`, clique com o botão direito → **Create New → Resource** e escolha `FoodData`.
 3. No Inspector, preencha `DisplayName`, `Category`, `Texture`, `Price` (quanto rende) e `UnlockPrice` (quanto custa no Shop). A área de clique e de colisão usa o tamanho da imagem, então corte as bordas vazias.
-4. Pronto: ela aparece no Shop sozinha. Com `UnlockPrice` 0, toda barraca já começa com ela.
+4. Pronto: ela aparece no Shop e na janela Foods do menu principal sozinha. Com `UnlockPrice` 0, toda barraca já começa com ela.
 5. Não renomeie o arquivo depois de lançar o jogo: o save usa o nome dele.
 
 ## Upgrade novo
-1. Em `_Data/Upgrades`, crie um Resource do tipo `UpgradeData`. Ele aparece sozinho no Shop.
+1. Em `_Data/Upgrades`, crie um Resource do tipo `UpgradeData`. Ele aparece sozinho no Shop e na janela Upgrades do menu principal.
 2. `BonusPerLevel` é quanto cada nível soma: 0,1 é 10%. O preço começa em `BasePrice` e multiplica por `PriceMultiplier` a cada nível.
    - Se o primeiro nível for diferente dos outros, como no Atendente, use `SecondLevelPrice` para o preço a partir do segundo e `LevelDescription` para o texto.
 3. Um efeito que ainda não existe precisa de código: adicione em `_Scripts/Data/UpgradeType.cs` e use com `Upgrades.GetBonus`.
@@ -52,12 +52,16 @@ Ficam em `_Data/Settings/WindowSettings.tres`, do menor para o maior. No mesmo a
 ## Categoria de comida nova (precisa de código)
 1. Adicione o nome no fim de `_Scripts/Data/FoodCategory.cs`.
 2. Em `_Prefabs/StoreFood.tscn`, crie em `FoodSlots` um `Marker2D` com o mesmo nome.
-3. Em `_Prefabs/ShopWindow.tscn`, duplique uma aba de comida em `Tabs` e troque `Category`, `Title` e o ícone.
+3. Em `_Prefabs/ShopWindow.tscn` e em `_Prefabs/BulkShopWindow.tscn`, duplique uma aba de comida em `Tabs` e troque `Category`, `Title` e o ícone.
 
 ## Textos e fontes
 - `Pixel.fnt` (tamanho 10) é a dos textos, `PixelOutline.fnt` (10) tem contorno, e `PixelDigital.fnt` (15) é a dos valores no visor.
 - Use sempre esses tamanhos, senão o texto embaça.
-- Elas não têm acentos. Para traduzir o jogo, é preciso desenhar as letras que faltam.
+- As letras com acento do português e do espanhol, o hiragana e o katakana já estão na fonte. Kanji e outros alfabetos precisam ser desenhados, nas duas: `Pixel` e `PixelOutline`.
+- **Traduções:** ficam em `_Localization/`, um arquivo `.po` por idioma. O `msgid` é o texto em inglês, igual ao da cena, do `.tres` ou do código, e o `msgstr` é a tradução. Um texto sem tradução aparece em inglês.
+- Todo texto novo do jogo, como o nome de uma comida, skin ou upgrade, precisa entrar nos três arquivos `.po`. Nas linhas de compra cabem cerca de 15 letras.
+- O texto fixo se traduz sozinho. No código, use `LanguageManager.Translate("New store {0}", valor)`, e `LanguageManager.FormatNumber` para números. Uma janela que monta textos precisa refazer eles em `NotificationTranslationChanged`.
+- **Idioma novo:** crie o `.po`, adicione ele em Project Settings > Localization e na lista do `LanguageManager.cs`.
 
 ## Sons
 - **Trocar um som:** substitua o `.wav` em `_Sounds`, com o mesmo nome.

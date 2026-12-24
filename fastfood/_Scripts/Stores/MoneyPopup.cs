@@ -12,10 +12,10 @@ public partial class MoneyPopup : Label
     /// <summary>Cor do texto quando é uma gorjeta.</summary>
     [Export] public Color TipColor { get; private set; } = new(1f, 0.85f, 0.2f);
 
-    // Mostra o valor subindo, centralizado na posição pedida. A gorjeta tem outra cor e a palavra Tip
+    // Mostra o valor subindo, centralizado na posição pedida. A gorjeta tem outra cor e a palavra gorjeta
     public void Play(double value, Vector2 position, bool isTip = false)
     {
-        Text = (isTip ? "Tip +" : "+") + MoneyManager.Format(value);
+        Text = isTip ? LanguageManager.Translate("Tip +{0}", MoneyManager.Format(value)) : "+" + MoneyManager.Format(value);
         if (isTip)
             AddThemeColorOverride("font_color", TipColor);
 

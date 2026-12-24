@@ -3,6 +3,23 @@
 Registro de decisões e combinados. Mais recente no topo.
 
 ## 2026-12-24
+- Combinado: o jogo tem 4 idiomas: português do Brasil, espanhol, inglês e japonês. A troca fica em Settings.
+- Decidido pelo Claude: na primeira vez, o jogo abre no idioma do computador, ou em inglês se ele não for um dos 4. Apagar o progresso não muda o idioma.
+- Decidido pelo Claude: o japonês usa só hiragana e katakana, sem kanji, como nos jogos antigos. Kanji não fica legível no tamanho da fonte do jogo.
+- Decidido pelo Claude: em português e espanhol, os números usam ponto no milhar e vírgula nos centavos. O dinheiro continua "$" em todos.
+- Decidido pelo Claude: as traduções foram feitas por mim. Antes do lançamento, o espanhol e o japonês precisam da revisão de quem fala o idioma.
+- Combinado: o menu principal tem uma janela Upgrades, que compra o mesmo upgrade para todas as lojas, ou para quantas o dinheiro der, e mostra a soma e a quantidade de lojas.
+- Decidido pelo Claude: cada clique compra um nível por loja, começando pelas de nível menor. Se faltar dinheiro para um Atendente novo, a compra vai para as lojas em que o dinheiro dá.
+- Combinado: o menu principal também tem uma janela Foods, que compra a mesma comida para todas as lojas, ou para quantas o dinheiro der. Os botões Upgrades e Foods de lá têm a bolinha de aviso.
+- Combinado: a janela Foods do menu principal só compra. A troca de comida continua no Shop de cada loja.
+- Decidido pelo Claude: em Foods, quem compra já começa a vender. Quando todas as lojas têm a comida, aparece "Owned", como nas skins.
+- Decidido pelo Claude: a bolinha do menu principal não acende de novo só porque o dinheiro passou a dar para mais lojas. Num upgrade, ela volta quando todas as lojas passam de nível.
+- Decidido pelo Claude: o menu principal ficou 32 pixels mais alto, para caber os dois botões novos.
+- Combinado: sempre que o Claude fizer uma build, ele cola no chat o comando para abrir ela dali mesmo.
+- Combinado: nunca usar contorno preto num desenho, a não ser que combine com o item. O contorno pode destacar, mas numa cor que combine. O hot dog, o refrigerante e os ícones das abas de comida foram corrigidos.
+- Combinado: 25 comidas novas: 8 pratos principais, 6 acompanhamentos e 11 bebidas. A lista está no `GDD.md`.
+- Decidido pelo Claude: cada sabor é uma bebida própria no Shop. O refrigerante que já existia virou o de cola, e os novos são laranja, limão e uva. Os sucos são laranja, abacaxi e morango.
+- Decidido pelo Claude: os preços das comidas novas são provisórios. Em cada categoria, a próxima custa mais e rende mais. Nas bebidas, os dois sobem mais devagar.
 - Combinado: os botões de Upgrades e Foods ficam no visor de dinheiro. Na barra de cima, cobriam o enfeite das molduras. A lista ficou só com Skins e Statistics.
 - Combinado: uma bolinha avisa quando dá para comprar algo. Some ao abrir a janela e só volta com uma compra nova.
 - Decidido pelo Claude: o que o jogador já viu na bolinha vale por loja e não fica no save. Gastar o dinheiro e juntar de novo não acende ela para o mesmo item, para não piscar em todas as lojas a cada compra.

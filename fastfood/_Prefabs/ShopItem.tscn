@@ -30,6 +30,7 @@ text = "Name"
 [node name="Description" type="Label" parent="Info"]
 modulate = Color(1, 1, 1, 0.65)
 layout_mode = 2
+theme_override_constants/line_spacing = 0
 text = "Description"
 
 [node name="Bottom" type="HBoxContainer" parent="Info"]
