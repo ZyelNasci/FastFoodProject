@@ -51,6 +51,9 @@ public partial class FoodStore : FloatingWindow
     // Área usada no encaixe: só a parte visível da janela, com metade do espaço entre lojas em volta
     public Rect2 SnapRect => VisibleRect.Grow(WindowSettings.SnapGap / 2f);
 
+    // Diz se está na mão do jogador, ou acabou de ser solta e ainda não achou o lugar dela
+    public bool IsHeld => IsBeingMoved || _needsPlace;
+
     private readonly HashSet<FoodData> _owned = new();
     private readonly Dictionary<FoodCategory, FoodData> _equipped = new();
     private readonly Dictionary<FoodCategory, Food> _foods = new();
@@ -58,6 +61,7 @@ public partial class FoodStore : FloatingWindow
     private CustomerSpawner _spawner;
     private MoneyCounter _moneyCounter;
     private bool _isSnapped;
+    private bool _needsPlace;
 
     // Altura, dentro da barraca, em que o balcão esconde o que cai
     private float CounterLineY => GetNode<Node2D>("CounterLine").Position.Y;
@@ -97,19 +101,35 @@ public partial class FoodStore : FloatingWindow
         _isSnapped = true;
     }
 
-    // Ao ser arrastada, encaixa nas barracas próximas
+    // Ao ser arrastada, encaixa nas barracas próximas e por fora dos grupos, e entra ou sai dos grupos pelo caminho
     public override void DragTo(Vector2 target)
     {
         if (IsBeingMoved)
         {
-            var others = GetTree().GetNodesInGroup(GroupName).OfType<FoodStore>().Where(store => store != this).Select(store => store.SnapRect).ToList();
+            _needsPlace = true;
+            var groups = StoreGroupManager.Find(GetTree());
+            groups.TryEnter(this, target - GlobalPosition);
+
+            List<Rect2> others = groups.GetSnapTargets(this);
             var window = new Rect2(SnapRect.Position + target - GlobalPosition, SnapRect.Size);
             Vector2 snapped = WindowSnapper.Snap(window, others, WindowSettings.SnapDistance);
             target += snapped - window.Position;
-            UpdateSnapped(others.Any(other => other.Grow(1f).Intersects(new Rect2(snapped, window.Size))));
+
+            groups.TryLeave(this, target - GlobalPosition);
+            UpdateSnapped(others.Any(other => StoreSnapper.AreJoined(other, new Rect2(snapped, window.Size))));
         }
 
         base.DragTo(target);
+    }
+
+    // Ao ser solta, por ela ou pela janela colada nela, se arruma no grupo em que estiver
+    public override void _Process(double delta)
+    {
+        base._Process(delta);
+        if (!_needsPlace || IsBeingMoved) return;
+
+        _needsPlace = false;
+        StoreGroupManager.Find(GetTree()).Drop(this);
     }
 
     // Diz se a comida já foi comprada para esta barraca

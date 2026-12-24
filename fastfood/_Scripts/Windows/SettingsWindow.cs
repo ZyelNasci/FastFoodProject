@@ -1,6 +1,6 @@
 using Godot;
 
-// Janela de settings, colada no menu principal: volume, sempre no topo e apagar o progresso
+// Janela de settings, colada no menu principal: volume, sempre no topo, grupos de lojas e apagar o progresso
 public partial class SettingsWindow : AttachedWindow
 {
     private const string GroupName = "SettingsWindow";
@@ -10,8 +10,10 @@ public partial class SettingsWindow : AttachedWindow
 
     private WindowManager _windowManager;
     private SoundManager _soundManager;
+    private StoreGroupManager _groupManager;
     private Button _volumeButton;
     private Button _alwaysOnTopButton;
+    private Button _groupsButton;
     private Control _options;
     private Control _confirmReset;
 
@@ -28,17 +30,21 @@ public partial class SettingsWindow : AttachedWindow
         AddToGroup(GroupName);
         _windowManager = GetNode<WindowManager>("/root/WindowManager");
         _soundManager = GetNode<SoundManager>("/root/SoundManager");
+        _groupManager = StoreGroupManager.Find(GetTree());
         _volumeButton = GetNode<Button>("Pages/Settings/VolumeButton");
         _options = GetNode<Control>("Pages/Settings");
         _confirmReset = GetNode<Control>("Pages/ConfirmReset");
         _alwaysOnTopButton = GetNode<Button>("Pages/Settings/AlwaysOnTopButton");
+        _groupsButton = GetNode<Button>("Pages/Settings/GroupsButton");
 
         _volumeButton.Pressed += StepVolume;
         _alwaysOnTopButton.Pressed += ToggleAlwaysOnTop;
+        _groupsButton.Pressed += ToggleGroups;
         GetNode<Button>("Pages/Settings/ResetButton").Pressed += () => AskReset(true);
         GetNode<Button>("Pages/ConfirmReset/EraseButton").Pressed += SaveManager.ResetProgress;
         GetNode<Button>("Pages/ConfirmReset/CancelButton").Pressed += () => AskReset(false);
         UpdateAlwaysOnTopText();
+        UpdateGroupsText();
         UpdateVolumeText();
     }
 
@@ -81,5 +87,18 @@ public partial class SettingsWindow : AttachedWindow
     private void UpdateAlwaysOnTopText()
     {
         _alwaysOnTopButton.Text = "Always on top: " + (_windowManager.IsAlwaysOnTop ? "On" : "Off");
+    }
+
+    // Troca a opção de as lojas encaixadas formarem grupos
+    private void ToggleGroups()
+    {
+        _groupManager.SetEnabled(!_groupManager.IsEnabled);
+        UpdateGroupsText();
+    }
+
+    // Mostra se os grupos estão ligados
+    private void UpdateGroupsText()
+    {
+        _groupsButton.Text = "Store groups: " + (_groupManager.IsEnabled ? "On" : "Off");
     }
 }

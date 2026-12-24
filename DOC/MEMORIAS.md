@@ -3,6 +3,13 @@
 Registro de decisões e combinados. Mais recente no topo.
 
 ## 2026-12-24
+- Combinado: Settings tem a opção de ligar ou desligar os grupos de lojas, e eles começam ligados. Desligados, as lojas continuam encaixando, mas cada uma anda sozinha.
+- Combinado: encaixar uma loja solta num grupo não põe ela nele. Ela só entra se for puxada para dentro da área do grupo, como no Shader Graph. A moldura se ajusta ao vivo, durante o arrasto. Duas lojas soltas que se encaixam formam um grupo.
+- Decidido pelo Claude: a loja entra com 25% dela dentro da área. Ao soltar, ela vai para o lugar livre mais perto.
+- Decidido pelo Claude: uma loja sai do grupo quando não encosta em nenhuma outra dele e já está fora da área. Um grupo que perde uma loja do meio continua sendo um só.
+- Decidido pelo Claude: a loja nova aparece por fora dos grupos, solta. Se encaixar numa loja solta, as duas formam um grupo.
+- Combinado: lojas encaixadas formam um grupo, com uma barra em cima que move todas. Arrastar a loja separa só ela. O grupo tem uma moldura com fundo bem transparente, colada nas lojas. Um grupo encaixa na moldura de outro, e os dois continuam separados.
+- Decidido pelo Claude: quem está em cada grupo fica no save. Se a barra ficar fora da tela, o grupo se ajusta sozinho.
 - Combinado: o dropdown da loja ganhou Statistics, com o total que a loja já faturou, a média por segundo, as comidas vendidas e os clientes atendidos. O visor das lojas continua mostrando só o dinheiro total.
 - Decidido pelo Claude: a média por segundo usa as vendas do último minuto, tem 2 casas decimais e recomeça ao abrir o jogo. Os outros números ficam salvos.
 - Decidido pelo Claude: o que as lojas venderam antes desta versão não entra nas estatísticas, porque não era guardado.
