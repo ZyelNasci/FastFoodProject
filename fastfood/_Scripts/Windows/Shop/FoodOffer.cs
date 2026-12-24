@@ -11,6 +11,7 @@ public class FoodOffer : ShopOffer
     public override string Info => MoneyManager.Format(_store.GetSalePrice(_food));
     public override string StatusText => _store.IsEquipped(_food) ? "In use" : _store.IsOwned(_food) ? "Use" : null;
     public override double Price => _food.UnlockPrice;
+    public override string PurchaseId => _food.Id;
 
     // Guarda a barraca e a comida
     public FoodOffer(FoodStore store, FoodData food)

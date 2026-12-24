@@ -31,11 +31,13 @@ public partial class StoreManager : Node
 
     private SaveManager _save;
     private MoneyManager _money;
+    private bool _isNewGame;
 
     // Lê quantas barracas o jogador tem e cria todas
     public override void _Ready()
     {
         _money = GetNode<MoneyManager>("/root/MoneyManager");
+        _isNewGame = !_save.Data.HasSectionKey(Section, CountKey);
         Count = Mathf.Clamp(_save.Data.GetValue(Section, CountKey, 1).AsInt32(), 1, Settings.MaxStores);
 
         // A cena ainda está sendo montada, então as barracas entram logo depois
@@ -72,16 +74,17 @@ public partial class StoreManager : Node
     private void LoadStore(int index)
     {
         const float interval = 0.08f;
-        Juice.Of(CreateStore(index)).PopIn(index * interval);
+        Juice.Of(CreateStore(index, _isNewGame)).PopIn(index * interval);
     }
 
     // Cria a barraca de número index, começando em 0
-    private FoodStore CreateStore(int index)
+    private FoodStore CreateStore(int index, bool isNewGame = false)
     {
         var store = StoreScene.Instantiate<FoodStore>();
         store.SaveId = $"store_{index + 1}";
         store.Name = $"Store{index + 1}";
         store.Position = FirstPosition;
+        store.IsNewGame = isNewGame;
         GetParent().AddChild(store);
         return store;
     }

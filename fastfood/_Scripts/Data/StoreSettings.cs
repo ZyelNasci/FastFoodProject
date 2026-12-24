@@ -15,4 +15,28 @@ public partial class StoreSettings : Resource
 
     /// <summary>Tempo, em segundos, para repor o balcão depois que o pedido acaba.</summary>
     [Export(PropertyHint.Range, "0,10,0.1,or_greater")] public float RestockDelay { get; private set; } = 0.3f;
+
+    /// <summary>Quantos clientes a barraca atende ao mesmo tempo, no máximo. Com mais de 1, o balcão repõe cada produto logo depois da entrega.</summary>
+    [Export(PropertyHint.Range, "1,3,1")] public int MaxCustomers { get; private set; } = 3;
+
+    /// <summary>Quanto a espera pelo próximo aumenta a cada cliente que já está na barraca. Com 2, o segundo demora 2 vezes mais, e o terceiro, 4 vezes.</summary>
+    [Export(PropertyHint.Range, "1,5,0.1,or_greater")] public float CrowdDelayMultiplier { get; private set; } = 2f;
+
+    /// <summary>Chance de um cliente dar gorjeta ao receber tudo, sem o upgrade: 0,02 é 2%.</summary>
+    [Export(PropertyHint.Range, "0,1,0.01")] public float TipChance { get; private set; } = 0.02f;
+
+    /// <summary>Tamanho da gorjeta, em relação ao que o cliente pagou: 1 é o mesmo valor do pedido.</summary>
+    [Export(PropertyHint.Range, "0,5,0.1,or_greater")] public float TipRate { get; private set; } = 1f;
+
+    /// <summary>Quantos clientes chegam rápido quando o jogador abre o jogo pela primeira vez.</summary>
+    [Export(PropertyHint.Range, "0,10,1,or_greater")] public int QuickCustomers { get; private set; } = 3;
+
+    /// <summary>Tempo mínimo, em segundos, até cada um desses primeiros clientes.</summary>
+    [Export(PropertyHint.Range, "0,60,0.1,or_greater")] public float MinQuickDelay { get; private set; } = 2f;
+
+    /// <summary>Tempo máximo, em segundos, até cada um desses primeiros clientes.</summary>
+    [Export(PropertyHint.Range, "0,60,0.1,or_greater")] public float MaxQuickDelay { get; private set; } = 5f;
+
+    // Diz se a barraca atende mais de um cliente ao mesmo tempo
+    public bool IsCrowded => MaxCustomers > 1;
 }

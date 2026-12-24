@@ -1,27 +1,32 @@
 using Godot;
 using System;
 
-// Barra de cima da barraca: tem também o menu que desce, com as partes do Shop, e o botão do menu principal
+// Botões da barraca: os da barra de cima, com o menu que desce e o menu principal, e os de upgrades e de comidas, que ficam no visor de dinheiro
 public partial class StoreTopBar : WindowTopBar
 {
+    private FoodStore Store => (FoodStore)Window;
+
     // Liga os botões e as opções do menu
     public override void _Ready()
     {
         base._Ready();
-        var shop = GetNode<PixelButton>("ShopButton");
-        shop.Pressed += () => GetNode<WindowMenu>("Menu").Toggle(shop);
+        var list = GetNode<PixelButton>("ListButton");
+        list.Pressed += () => GetNode<WindowMenu>("Menu").Toggle(list);
         GetNode<PixelButton>("MainMenuButton").Pressed += () => MainMenuWindow.Find(GetTree())?.Open();
 
-        ConnectOption("FoodsButton", ShopSection.Foods);
-        ConnectOption("UpgradesButton", ShopSection.Upgrades);
-        ConnectOption("SkinsButton", ShopSection.Skins);
-        ConnectOption("StatsButton", () => StatsWindow.Find(GetTree())?.OpenFor((FoodStore)Window));
+        ConnectSection("UpgradesButton", ShopSection.Upgrades);
+        ConnectSection("FoodsButton", ShopSection.Foods);
+        ConnectOption("SkinsButton", () => ShopWindow.Find(GetTree())?.OpenFor(Store, ShopSection.Skins));
+        ConnectOption("StatsButton", () => StatsWindow.Find(GetTree())?.OpenFor(Store));
     }
 
-    // Faz uma opção do menu abrir uma parte do Shop
-    private void ConnectOption(string button, ShopSection section)
+    // Faz um botão do visor abrir e fechar uma parte do Shop, e liga a bolinha dele
+    private void ConnectSection(string name, ShopSection section)
     {
-        ConnectOption(button, () => ShopWindow.Find(GetTree())?.OpenFor((FoodStore)Window, section));
+        var button = GetNode<PixelButton>(name);
+        button.Pressed += () => ShopWindow.Find(GetTree())?.Toggle(Store, section);
+        Store.OpenSectionChanged += () => button.SetActive(Store.OpenSection == section);
+        Store.Ready += () => button.GetNode<ShopBadge>("Badge").Setup(Store);
     }
 
     // Faz uma opção do menu fechar o menu e executar uma ação

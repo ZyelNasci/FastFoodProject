@@ -20,6 +20,9 @@ public partial class FoodStore : FloatingWindow
     // Avisa que algo foi comprado ou trocado nesta barraca
     [Signal] public delegate void ShopChangedEventHandler();
 
+    // Avisa que uma parte do Shop abriu ou fechou nesta barraca
+    [Signal] public delegate void OpenSectionChangedEventHandler();
+
     /// <summary>Cena usada para criar cada comida.</summary>
     [Export] public PackedScene FoodScene { get; private set; }
 
@@ -42,8 +45,14 @@ public partial class FoodStore : FloatingWindow
     // Moldura das janelas coladas nesta barraca, ou nulo se a skin em uso não tem uma
     public Texture2D MenuFrame => Skins.GetEquipped(SkinCategory.Frame)?.MenuTexture;
 
-    // Cliente que está fazendo um pedido, ou nulo
-    public Customer CurrentCustomer => _spawner.CurrentCustomer;
+    // Diz se é a barraca de um jogo que está começando agora. Os primeiros clientes chegam mais rápido
+    public bool IsNewGame { get; set; }
+
+    // Parte do Shop aberta nesta barraca, ou nulo
+    public ShopSection? OpenSection { get; private set; }
+
+    // Clientes que estão fazendo um pedido
+    public IReadOnlyList<Customer> Customers => _spawner.Customers;
 
     // Comidas desta barraca que ainda não foram entregues
     public IReadOnlyCollection<Food> CounterFoods => _foods.Values;
@@ -62,6 +71,9 @@ public partial class FoodStore : FloatingWindow
     private MoneyCounter _moneyCounter;
     private bool _isSnapped;
     private bool _needsPlace;
+
+    // Parte de dentro da janela, onde ficam os clientes e o balcão
+    private static readonly Rect2 InnerArea = new(-70f, -83f, 139f, 162f);
 
     // Altura, dentro da barraca, em que o balcão esconde o que cai
     private float CounterLineY => GetNode<Node2D>("CounterLine").Position.Y;
@@ -83,7 +95,7 @@ public partial class FoodStore : FloatingWindow
         RefillCounter();
 
         _spawner.OrderFinished += OnOrderFinished;
-        _spawner.Open(_equipped.Values, Settings);
+        _spawner.Open(_equipped.Values, Settings, IsNewGame ? Settings.QuickCustomers : 0);
     }
 
     // Festa de uma barraca recém-comprada, com confete em volta
@@ -163,10 +175,69 @@ public partial class FoodStore : FloatingWindow
         _equipped[food.Category] = food;
 
         // Com um pedido aberto, a comida antiga ainda pode ser necessária. A troca espera o balcão ser reposto
-        if (isNewCategory || !_spawner.HasOpenOrder)
+        if (isNewCategory || !_spawner.HasOpenOrder || Settings.IsCrowded)
             StockSlot(food.Category);
 
         OnShopChanged();
+    }
+
+    // Troca a parte do Shop aberta nesta barraca. Só o ShopWindow deve usar
+    public void SetOpenSection(ShopSection? section)
+    {
+        OpenSection = section;
+        EmitSignal(SignalName.OpenSectionChanged);
+    }
+
+    // Diz se uma comida está fora da parte de dentro desta janela
+    public bool IsOutside(Food food)
+    {
+        return !InnerArea.HasPoint(ToLocal(food.GlobalPosition));
+    }
+
+    // Lugar de uma categoria no balcão, na posição dentro da barraca
+    public Vector2 GetSlotPosition(FoodCategory category)
+    {
+        return GetNode<Node2D>($"FoodSlots/{category}").Position;
+    }
+
+    // Liga ou desliga o evento Rush hour, com a festa em volta da janela
+    public void SetRush(bool isRush)
+    {
+        _spawner.IsRush = isRush;
+        GetNode<RushLights>("RushLights").SetOn(isRush);
+    }
+
+    // Joga para fora da janela uma comida do balcão que ninguém esteja segurando
+    public void TossFood()
+    {
+        List<Food> foods = _foods.Values.Where(food => food.IsResting && !IsOutside(food)).ToList();
+        if (foods.Count == 0) return;
+
+        Food tossed = foods[GD.RandRange(0, foods.Count - 1)];
+        tossed.Fling(ChooseTossTarget(tossed.HalfSize));
+    }
+
+    // Sorteia onde a comida cai no fim da tela, dos dois lados da janela. Procura um lugar livre, sem nenhuma barraca na frente.
+    // Cada tentativa pode ir mais longe que a anterior. Sem lugar livre, usa a última
+    private float ChooseTossTarget(Vector2 halfSize)
+    {
+        const int attempts = 40;
+        const float reachPerAttempt = 25f;
+
+        Vector2 screen = GetViewportRect().Size;
+        List<Rect2> windows = GetTree().GetNodesInGroup(GroupName).OfType<FoodStore>().Select(store => store.VisibleRect).ToList();
+        float x = 0f;
+        for (int i = 0; i < attempts; i++)
+        {
+            float distance = halfSize.X + (float)GD.RandRange(15.0, 120.0 + reachPerAttempt * i);
+            x = GD.Randf() < 0.5f ? VisibleRect.Position.X - distance : VisibleRect.End.X + distance;
+            x = Mathf.Clamp(x, halfSize.X, screen.X - halfSize.X);
+
+            var landing = new Rect2(x - halfSize.X, screen.Y - halfSize.Y * 2f, halfSize * 2f);
+            if (!windows.Any(window => window.Intersects(landing) || window == VisibleRect && x > window.Position.X && x < window.End.X)) return x;
+        }
+
+        return x;
     }
 
     // Preço de venda de uma comida, já com os upgrades
@@ -251,7 +322,7 @@ public partial class FoodStore : FloatingWindow
     private void ApplyUpgrades()
     {
         _spawner.SoundVolume = Upgrades.GetBonus(UpgradeType.Attendant) > 0f ? AutomaticVolume : 0f;
-        _spawner.DelayMultiplier = Mathf.Max(1f - Upgrades.GetBonus(UpgradeType.CustomerSpeed), 0f);
+        _spawner.DelayMultiplier = 1f / (1f + Upgrades.GetBonus(UpgradeType.CustomerSpeed));
     }
 
     // Põe na janela a moldura e o fundo em uso
@@ -286,7 +357,7 @@ public partial class FoodStore : FloatingWindow
     // Devolve falso se a comida certa já estava lá
     private bool StockSlot(FoodCategory category, float delay = 0f)
     {
-        FoodData data = _equipped[category];
+        FoodData data = ChooseStock(category);
         if (_foods.TryGetValue(category, out Food current))
         {
             if (current.Data == data) return false;
@@ -304,6 +375,13 @@ public partial class FoodStore : FloatingWindow
         return true;
     }
 
+    // Escolhe a comida que vai para o balcão: a que está à venda ou, depois de uma troca, a antiga enquanto alguém ainda esperar por ela
+    private FoodData ChooseStock(FoodCategory category)
+    {
+        FoodData current = _equipped[category];
+        return Customers.Select(customer => customer.FindPending(category)).FirstOrDefault(item => item != null && item != current) ?? current;
+    }
+
     // Faz a comida cair por trás do balcão. O lugar dela fica vazio até o fim do pedido
     private void OnFoodDelivered(Food food, Customer customer)
     {
@@ -315,18 +393,37 @@ public partial class FoodStore : FloatingWindow
     // Quando a comida some atrás do balcão, o pagamento entra e o cliente pode ir embora
     private void OnFoodVanished(Food food, Customer customer)
     {
-        Earn(GetSalePrice(food.Data), food.Position.X, customer.SoundVolume);
+        double price = GetSalePrice(food.Data);
+        Stats.AddSale(price);
+        Earn(price, new Vector2(food.Position.X, CounterLineY), customer.SoundVolume);
+        customer.Pay(price);
+        if (customer.IsFinishing)
+            TryTip(customer);
+
         customer.FinishItem();
+
+        // Com vários clientes, outro pode estar esperando pela mesma comida
+        if (Settings.IsCrowded)
+            RestockSoon();
     }
 
-    // Soma um valor no dinheiro do jogador, mostra ele subindo do balcão e joga moedas até o visor
-    private void Earn(double value, float x, float volume)
+    // Sorteia se o cliente que recebeu tudo dá gorjeta. Ela sai da cabeça dele, em dourado
+    private void TryTip(Customer customer)
+    {
+        if (GD.Randf() >= Settings.TipChance + Upgrades.GetBonus(UpgradeType.TipChance)) return;
+
+        double tip = System.Math.Max(System.Math.Round(customer.Paid * Settings.TipRate), 1.0);
+        Stats.AddTip(tip);
+        PixelBurst.Play(this, BurstType.Confetti, customer.HeadPosition);
+        Earn(tip, customer.HeadPosition, customer.SoundVolume, true);
+    }
+
+    // Soma um valor no dinheiro do jogador, mostra ele subindo do lugar de onde saiu e joga moedas até o visor
+    private void Earn(double value, Vector2 start, float volume, bool isTip = false)
     {
         _money.Add(value);
-        Stats.AddSale(value);
         SoundManager.Play(Sfx.Cash, volumeDb: volume);
 
-        var start = new Vector2(x, CounterLineY);
         Vector2 end = _moneyCounter.Position + new Vector2(8f, _moneyCounter.Size.Y / 2f);
         PixelBurst.Play(this, BurstType.Sparkles, start);
         CoinFlight.Play(this, start, end, value, index =>
@@ -337,7 +434,7 @@ public partial class FoodStore : FloatingWindow
 
         var popup = MoneyPopupScene.Instantiate<MoneyPopup>();
         AddChild(popup);
-        popup.Play(value, start);
+        popup.Play(value, start, isTip);
     }
 
     // Conta o cliente e repõe o balcão depois do fim do pedido
@@ -345,7 +442,12 @@ public partial class FoodStore : FloatingWindow
     {
         Stats.AddCustomer();
         SaveManager.RequestSave();
+        RestockSoon();
+    }
 
+    // Repõe o balcão depois de um instante
+    private void RestockSoon()
+    {
         Tween tween = CreateTween();
         tween.TweenInterval(Settings.RestockDelay);
         tween.TweenCallback(Callable.From(RefillCounter));

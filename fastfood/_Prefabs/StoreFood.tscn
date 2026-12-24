@@ -13,6 +13,11 @@
 [ext_resource type="Script" path="res://_Scripts/Stores/Attendant.cs" id="15_attendant"]
 [ext_resource type="Texture2D" path="res://_Sprites/Skins/Backgrounds/Diner.png" id="16_background"]
 [ext_resource type="Script" path="res://_Scripts/Effects/MoneyCounter.cs" id="17_counter"]
+[ext_resource type="Script" path="res://_Scripts/Stores/AttendantHand.cs" id="18_hand"]
+[ext_resource type="Texture2D" path="res://_Sprites/Placeholder/Attendant/HandOpen.png" id="19_open"]
+[ext_resource type="Texture2D" path="res://_Sprites/Placeholder/Attendant/HandClosed.png" id="20_closed"]
+[ext_resource type="Texture2D" path="res://_Sprites/Placeholder/Attendant/Sleeve.png" id="21_sleeve"]
+[ext_resource type="Script" path="res://_Scripts/Events/RushLights.cs" id="22_lights"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_68vxo"]
 size = Vector2(144, 21)
@@ -38,6 +43,7 @@ FoodScene = ExtResource("3_78ixw")
 MoneyPopupScene = ExtResource("14_popup")
 Settings = ExtResource("11_settings")
 WindowSettings = ExtResource("12_window")
+DefaultSizeIndex = 1
 
 [node name="Background" type="Sprite2D" parent="."]
 texture_filter = 1
@@ -110,8 +116,31 @@ position = Vector2(0, 36)
 
 [node name="Foods" type="Node2D" parent="."]
 
+[node name="AttendantArea" type="Control" parent="."]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -70.0
+offset_top = -83.0
+offset_right = 69.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Hand" type="Node2D" parent="AttendantArea"]
+visible = false
+texture_filter = 1
+position = Vector2(70, 83)
+script = ExtResource("18_hand")
+OpenHand = ExtResource("19_open")
+ClosedHand = ExtResource("20_closed")
+Sleeve = ExtResource("21_sleeve")
+
 [node name="TopBar" parent="." instance=ExtResource("13_topbar")]
 offset_left = 69.0
 offset_top = -102.5
 offset_right = 69.0
 offset_bottom = -102.5
+
+[node name="RushLights" type="Node2D" parent="."]
+visible = false
+script = ExtResource("22_lights")

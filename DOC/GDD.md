@@ -15,9 +15,11 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 ## Cliente e pedido
 - O pedido tem de 1 a 3 produtos diferentes, entre os que a barraca vende, no máximo 1 de cada categoria.
 - O cliente não vai embora até ser atendido.
-- Um cliente por vez em cada janela.
-- O tempo do próximo cliente começa a contar quando o atual vai embora.
-- Tempo provisório: de 2 a 6 segundos. **PENDENTE:** valores finais.
+- Cada loja atende até 3 clientes ao mesmo tempo. O primeiro fica no meio, na frente dos outros.
+- O próximo cliente chega de 3 a 10 segundos depois, com a loja vazia. Com 1 cliente nela, a espera dobra, e com 2, fica 4 vezes maior. **PENDENTE:** valores finais.
+- Na primeira vez que o jogador abre o jogo, os 3 primeiros clientes chegam mais rápido, de 2 a 5 segundos cada.
+- Num pedido de 3 produtos, os ícones ficam apertados no balão, com o do meio na frente. O balão nunca sai da janela.
+- Ao receber tudo, o cliente tem 2% de chance de dar uma gorjeta do mesmo valor do pedido, que sobe em dourado.
 - A aparência é sorteada: tom de pele, cabelo, barba, óculos, roupa e estampa.
 - Um produto que ele não pediu não é aceito e cai.
 
@@ -26,7 +28,7 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 - A barraca vende no máximo 3 produtos, um de cada categoria. Uma comida só substitui outra da mesma categoria.
 - Ficam em cima do balcão.
 - Cada produto tem um preço próprio.
-- O produto certo cai por trás do balcão e some. O balcão só é reposto depois que o pedido todo é entregue.
+- O produto certo cai por trás do balcão e some. O balcão repõe cada produto logo depois da entrega, porque outro cliente pode querer o mesmo.
 - Solto fora da cabeça do cliente, o produto cai até o balcão ou até o fim da tela.
 - Cada barraca começa só com o hambúrguer. As outras comidas são compradas no Shop e valem só para aquela barraca.
 
@@ -53,7 +55,8 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
   - botão que aumenta a janela;
   - botão de lista, que abre o dropdown da loja;
   - botão de casinha, que abre o menu principal.
-- São 3 tamanhos de janela: 1x, 2x e 3x. A loja começa no menor. O menu principal tem tamanho próprio, só em 2x e 3x, e começa em 2x.
+- No canto direito do visor de dinheiro ficam os botões de Upgrades (seta) e de Foods (hambúrguer), para não cobrir o enfeite da moldura.
+- São 3 tamanhos de janela: 1x, 2x e 3x. Toda loja começa em 2x, a primeira e as compradas. O menu principal tem tamanho próprio, só em 2x e 3x, e começa em 3x.
 - Os tamanhos se completam: uma loja 2x tem o tamanho exato de 2 lojas 1x mais o espaço entre elas, e uma 3x o de 3 lojas mais os 2 espaços. Vale na largura e na altura.
 - As janelas ficam dentro de uma tela transparente única.
 - Ao arrastar uma loja para perto de outra, ela encaixa: encosta pelas laterais, por cima ou por baixo, e alinha as pontas. O espaço entre elas é igual em todos os lados. Puxar mais solta.
@@ -63,19 +66,20 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 - A loja tem uma moldura e um fundo atrás do cliente, que mudam com as skins.
 
 ## Menus da loja e menu principal
-A barra da loja tem dois botões de menu:
-- **Lista:** abre um dropdown com Foods, Upgrades, Skins e Statistics. Cada opção abre uma janela colada na loja, com as compras só daquela loja.
-  - Foods tem uma aba por categoria, para caber muitas comidas.
+A loja tem quatro botões de menu. Os três primeiros abrem uma janela colada nela, só com o que é daquela loja:
+- **Upgrades** e **Foods:** abrem com um clique e fecham com outro. Foods tem uma aba por categoria, para caber muitas comidas.
+  - Uma bolinha amarela aparece no botão quando o dinheiro dá para uma compra que o jogador ainda não viu naquela loja. Ela some ao abrir a janela e só volta com uma compra nova. O próximo nível de um upgrade conta como compra nova.
+- **Lista:** abre um dropdown com Skins e Statistics.
   - Skins só escolhe quais a loja usa, entre as já compradas.
   - Statistics mostra o total que a loja já faturou, a média por segundo do último minuto, quantas comidas vendeu e quantos clientes atendeu.
   - Só uma loja fica com essa janela aberta por vez.
-- **Casinha:** abre o menu principal, com a compra de lojas, Skins, Settings e fechar o jogo. Skins e Settings abrem janelas coladas nele.
+- **Casinha:** abre o menu principal, com a compra de lojas, Skins, Settings, Events e fechar o jogo. Skins, Settings e Events abrem janelas coladas nele.
 
 Janelas coladas:
 - Andam e mudam de tamanho junto com a janela principal, arrastando qualquer uma das duas.
 - Ficam à direita, ou à esquerda se não couber ou se só a direita tiver outra janela. Trocam de lado sozinhas na borda e nunca saem da tela.
 - Têm só o botão de fechar. Fechar o menu principal fecha a janela colada nele.
-- As da loja usam as cores da moldura que a loja está usando. O menu principal, Skins e Settings têm uma moldura própria, de letreiro de lanchonete.
+- As da loja usam as cores da moldura que a loja está usando. O menu principal, Skins, Settings e Events têm uma moldura própria, de letreiro de lanchonete.
 
 - **PENDENTE:** preços finais de upgrades e skins.
 - Barraca nova se compra no menu principal. Preço provisório: a segunda custa 500, e cada próxima custa o dobro. O limite é 10.
@@ -87,12 +91,21 @@ Comprados no Shop, valem só para a barraca que comprou. Preços provisórios.
 
 | Item | O que faz | Preço |
 |---|---|---|
-| Mais clientes | O próximo cliente chega 10% mais rápido por nível, até o nível 5 | 100, dobra a cada nível |
+| Mais clientes | 20% mais clientes por nível, até o nível 30 | 100, sobe 20% a cada nível |
 | Preço melhor | Cada venda rende 20% a mais por nível, até o nível 10 | 150, dobra a cada nível |
-| Atendente | Entrega os pedidos sozinho, mais devagar que o jogador, só com o jogo aberto | 1.000 |
+| Gorjetas melhores | A chance de gorjeta sobe 2 pontos por nível, até o nível 10 | 200, dobra a cada nível |
+| Atendente | Entrega os pedidos sozinho, só com o jogo aberto. Depois do primeiro nível, cada um soma 5% de velocidade, até o nível 100 | 1.000 o primeiro, 100 o segundo, e sobe 4% a cada nível |
 
-- O Atendente leva um produto a cada 2,5 segundos. O tempo é provisório.
+- O Atendente leva um produto a cada 2,5 segundos no primeiro nível. O tempo é provisório.
+- Ele aparece como uma mão de luva branca e manga vermelha, que descansa no balcão. Quando uma comida cai fora da janela, o braço se estica até ela e traz de volta, no dobro do tempo.
 - O preço de venda com bônus é arredondado para um número inteiro.
+
+## Eventos
+A cada 10 a 20 minutos, com o jogo aberto, um dos dois eventos acontece em todas as lojas. O nome dele aparece no alto da tela.
+- **Rush hour (45 segundos):** as lojas ficam sempre com 3 clientes. Quando um sai, o próximo já vem. Lâmpadas coloridas correm em volta das janelas, com brilho, faíscas e confete.
+- **Earthquake (6 segundos):** as lojas tremem, e as comidas do balcão voam para fora e caem no fim da tela, nunca no balcão de outra loja. O Atendente busca as dele, e nas lojas sem ele quem recolhe é o jogador.
+- A janela Events, no menu principal, mostra o tempo até o próximo e começa qualquer um na hora. É só para testes e precisa sair antes do lançamento.
+- **PENDENTE:** tempos finais.
 
 ## Skins
 Só visuais. Compradas no menu principal, valem para o jogo todo: a skin comprada pode ser usada em qualquer loja, e em várias ao mesmo tempo. Cada loja escolhe as suas no Shop, de graça.

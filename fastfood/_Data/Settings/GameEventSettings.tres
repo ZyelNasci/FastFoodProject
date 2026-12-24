@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GameEventSettings" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/GameEventSettings.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+MinDelay = 600.0
+MaxDelay = 1200.0
+RushHourDuration = 45.0
+EarthquakeDuration = 6.0

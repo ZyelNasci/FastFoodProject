@@ -6,10 +6,10 @@
 [resource]
 script = ExtResource("1_script")
 DisplayName = "More customers"
-Description = "10% faster"
+Description = "+20% customers"
 Icon = ExtResource("2_icon")
 Type = 0
-BonusPerLevel = 0.1
-MaxLevel = 5
+BonusPerLevel = 0.2
+MaxLevel = 30
 BasePrice = 100
-PriceMultiplier = 2.0
+PriceMultiplier = 1.2

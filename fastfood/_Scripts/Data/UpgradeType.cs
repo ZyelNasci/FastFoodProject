@@ -3,5 +3,6 @@ public enum UpgradeType
 {
     CustomerSpeed,
     SalePrice,
-    Attendant
+    Attendant,
+    TipChance
 }

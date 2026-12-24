@@ -12,12 +12,20 @@ public partial class FallBehaviour : Node
     // Velocidade atual da queda, em pixels por segundo
     public float Speed { get; private set; }
 
+    // Diz se ainda está caindo
+    public bool IsFalling => _isFalling;
+
+    // Diz se foi arremessado e ainda não chegou no fim da tela
+    public bool IsFlying { get; private set; }
+
     // Velocidade em que ele bateu no último pouso
     public float LandingSpeed { get; private set; }
 
     private Draggable _body;
     private CollisionShape2D _collision;
     private bool _isFalling = true;
+    private float _sideSpeed;
+    private float _flightTime;
 
     // Guarda o objeto pai e passa a acompanhar o arrasto dele
     public override void _Ready()
@@ -46,6 +54,12 @@ public partial class FallBehaviour : Node
         if (!_isFalling || _body.IsDragging) return;
 
         Speed += Acceleration * (float)delta;
+        if (IsFlying)
+        {
+            Fly((float)delta);
+            return;
+        }
+
         Fall(Speed * (float)delta);
     }
 
@@ -53,6 +67,17 @@ public partial class FallBehaviour : Node
     public void StartFalling()
     {
         Speed = 0f;
+        IsFlying = false;
+        _isFalling = true;
+    }
+
+    // Arremessa: vai para o lado durante o tempo pedido, em segundos, e depois cai reto. Só para no fim da tela, sem encostar em nenhum balcão
+    public void Launch(Vector2 velocity, float duration)
+    {
+        Speed = velocity.Y;
+        _sideSpeed = velocity.X;
+        _flightTime = duration;
+        IsFlying = true;
         _isFalling = true;
     }
 
@@ -60,7 +85,20 @@ public partial class FallBehaviour : Node
     private void StopFalling()
     {
         Speed = 0f;
+        IsFlying = false;
         _isFalling = false;
+    }
+
+    // Avança um passo do arremesso, sem passar do fim da tela
+    private void Fly(float step)
+    {
+        float sideStep = Mathf.Min(step, _flightTime);
+        _flightTime -= sideStep;
+        _body.GlobalPosition += new Vector2(_sideSpeed * sideStep, Speed * step);
+
+        float bottomLimit = _body.GetViewportRect().Size.Y - _body.HalfSize.Y;
+        if (_body.GlobalPosition.Y >= bottomLimit)
+            Land(bottomLimit, null);
     }
 
     // Desce a distância pedida, parando antes se encontrar uma superfície ou o fim da tela

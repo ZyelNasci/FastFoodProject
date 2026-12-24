@@ -9,10 +9,16 @@ public partial class MoneyPopup : Label
     /// <summary>Duração da subida, em segundos.</summary>
     [Export] public float Duration { get; private set; } = 0.9f;
 
-    // Mostra o valor subindo, centralizado na posição pedida
-    public void Play(double value, Vector2 position)
+    /// <summary>Cor do texto quando é uma gorjeta.</summary>
+    [Export] public Color TipColor { get; private set; } = new(1f, 0.85f, 0.2f);
+
+    // Mostra o valor subindo, centralizado na posição pedida. A gorjeta tem outra cor e a palavra Tip
+    public void Play(double value, Vector2 position, bool isTip = false)
     {
-        Text = "+" + MoneyManager.Format(value);
+        Text = (isTip ? "Tip +" : "+") + MoneyManager.Format(value);
+        if (isTip)
+            AddThemeColorOverride("font_color", TipColor);
+
         Size = GetMinimumSize();
         Position = (position - Size / 2f).Round();
 

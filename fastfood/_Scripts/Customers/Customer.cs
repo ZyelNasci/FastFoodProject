@@ -16,11 +16,23 @@ public partial class Customer : Area2D
     /// <summary>Duração da chegada e da saída, em segundos.</summary>
     [Export] public float MoveDuration { get; private set; } = 0.35f;
 
+    /// <summary>Até onde o balão pode ir para cada lado, em pixels, a partir do meio da barraca.</summary>
+    [Export] public float BubbleLimit { get; private set; } = 69f;
+
     // Diz se ele já fez o pedido e está esperando
     public bool IsWaiting { get; private set; }
 
+    // Lugar dele na barraca
+    public Vector2 Place { get; set; }
+
     // Volume dos sons deste cliente, em decibéis. A barraca com Atendente deixa mais baixo
     public float SoundVolume { get; set; }
+
+    // Quanto ele já pagou
+    public double Paid { get; private set; }
+
+    // Diz se só falta um produto sumir atrás do balcão para o pedido acabar
+    public bool IsFinishing => _pending.Count == 0 && _itemsFalling == 1;
 
     // Tempo mínimo e máximo entre as mexidas de quem está esperando, em segundos
     private const double MinFidgetDelay = 3.0;
@@ -39,6 +51,8 @@ public partial class Customer : Area2D
     {
         _bubble = GetNode<SpeechBubble>("SpeechBubble");
         _bubble.Hide();
+        _bubble.MinX = -BubbleLimit - Place.X;
+        _bubble.MaxX = BubbleLimit - Place.X;
 
         // O pé fica parado, porque a imagem termina logo abaixo da borda do balcão
         var appearance = GetNode<Node2D>("Appearance");
@@ -66,11 +80,11 @@ public partial class Customer : Area2D
     {
         _pending.AddRange(order);
 
-        Position = Vector2.Down * HiddenOffset;
+        Position = Place + Vector2.Down * HiddenOffset;
         Modulate = Colors.Transparent;
         SoundManager.Play(Sfx.Arrive, volumeDb: SoundVolume - 4f);
         _body.Squash(-0.18f);
-        MoveTo(Vector2.Zero, Colors.White, Tween.EaseType.Out).TweenCallback(Callable.From(StartWaiting));
+        MoveTo(Place, Colors.White, Tween.EaseType.Out).TweenCallback(Callable.From(StartWaiting));
     }
 
     // Centro da cabeça, na posição dentro da barraca
@@ -80,6 +94,12 @@ public partial class Customer : Area2D
     public bool Wants(FoodData item)
     {
         return IsWaiting && _pending.Contains(item);
+    }
+
+    // Devolve o produto desta categoria que ainda falta no pedido, ou nulo
+    public FoodData FindPending(FoodCategory category)
+    {
+        return _pending.Find(item => item.Category == category);
     }
 
     // Tenta entregar um produto. Devolve falso se ele não faz parte do que falta no pedido. O volume é o dos sons desta entrega
@@ -128,6 +148,12 @@ public partial class Customer : Area2D
         _bubble.Highlight(null);
     }
 
+    // Registra o pagamento de um produto
+    public void Pay(double value)
+    {
+        Paid += value;
+    }
+
     // Um produto entregue sumiu atrás do balcão. Quando some o último, o cliente vai embora
     public void FinishItem()
     {
@@ -174,7 +200,7 @@ public partial class Customer : Area2D
         _body.Squash(-0.2f);
         PixelBurst.Play(GetParent(), BurstType.Hearts, HeadPosition);
         EmitSignal(SignalName.OrderCompleted);
-        MoveTo(Vector2.Down * HiddenOffset, Colors.Transparent, Tween.EaseType.In).TweenCallback(Callable.From(Disappear));
+        MoveTo(Place + Vector2.Down * HiddenOffset, Colors.Transparent, Tween.EaseType.In).TweenCallback(Callable.From(Disappear));
     }
 
     // Avisa a saída e remove o cliente

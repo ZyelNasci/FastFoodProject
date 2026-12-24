@@ -12,6 +12,7 @@ Nada disto precisa de código. Os caminhos são a partir da pasta `fastfood`.
 ## Upgrade novo
 1. Em `_Data/Upgrades`, crie um Resource do tipo `UpgradeData`. Ele aparece sozinho no Shop.
 2. `BonusPerLevel` é quanto cada nível soma: 0,1 é 10%. O preço começa em `BasePrice` e multiplica por `PriceMultiplier` a cada nível.
+   - Se o primeiro nível for diferente dos outros, como no Atendente, use `SecondLevelPrice` para o preço a partir do segundo e `LevelDescription` para o texto.
 3. Um efeito que ainda não existe precisa de código: adicione em `_Scripts/Data/UpgradeType.cs` e use com `Upgrades.GetBonus`.
 - O tempo entre as entregas do Atendente fica no nó `Attendant` da `_Prefabs/StoreFood.tscn`.
 
@@ -33,7 +34,14 @@ Os clientes são sorteados. As peças e cores ficam em `_Data/Customers/Customer
 - As chances de ter cabelo, barba, óculos e estampa ficam no mesmo arquivo.
 
 ## Ajustes da barraca
-Tempo entre clientes, tamanho máximo do pedido e tempo de reposição ficam em `_Data/Settings/StoreSettings.tres`.
+Tempo entre clientes, quantos cabem na barraca, os primeiros clientes de um jogo novo, gorjeta, tamanho máximo do pedido e tempo de reposição ficam em `_Data/Settings/StoreSettings.tres`.
+
+## Mão do Atendente
+As imagens ficam em `_Sprites/Placeholder/Attendant`, e as velocidades, no nó `AttendantArea/Hand` da `_Prefabs/StoreFood.tscn`. As cores do braço esticado saem da imagem da manga.
+
+## Eventos
+- **Tempos:** o intervalo e a duração ficam em `_Data/Settings/GameEventSettings.tres`.
+- **Evento novo (precisa de código):** adicione o nome em `_Scripts/Events/GameEvent.cs`, trate ele no `GameEventManager.cs` e ponha um botão na `_Prefabs/EventsWindow.tscn`.
 
 ## Barracas
 O preço e o limite de barracas ficam em `_Data/Settings/ExpansionSettings.tres`. A posição da primeira fica no nó `StoreManager` da `_Scenes/Main_Scene.tscn`.
@@ -84,4 +92,4 @@ Ficam em `_Data/Settings/WindowSettings.tres`, do menor para o maior. No mesmo a
 ## Parte nova no menu da loja (precisa de código)
 1. Adicione o nome em `_Scripts/Windows/Shop/ShopSection.cs`.
 2. Crie uma aba que herda de `StoreTab`, com esse valor em `Section`, e ponha em `Tabs` na `_Prefabs/ShopWindow.tscn`.
-3. Em `_Prefabs/StoreTopBar.tscn`, duplique uma opção do `Menu` e ligue ela no `StoreTopBar.cs`.
+3. Em `_Prefabs/StoreTopBar.tscn`, duplique uma opção do `Menu` e ligue ela no `StoreTopBar.cs`. Para um botão próprio com bolinha, duplique o `FoodsButton`, troque o `Section` da `Badge` e ligue com `ConnectSection`.
