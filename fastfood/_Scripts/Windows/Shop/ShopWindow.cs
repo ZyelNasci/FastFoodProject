@@ -27,6 +27,8 @@ public partial class ShopWindow : OfferWindow
     // Abre uma parte do Shop colada na barraca. Há um Shop só, então ele sai da barraca em que estava
     public void OpenFor(FoodStore store, ShopSection section)
     {
+        // Só uma barraca fica com janela aberta por vez
+        StatsWindow.Find(GetTree())?.Close();
         if (_store != store)
         {
             Close();
@@ -66,6 +68,6 @@ public partial class ShopWindow : OfferWindow
     // Usa a versão para menus da moldura que a barraca está usando
     private void MatchFrame()
     {
-        Sprite.Texture = _store.Skins.GetEquipped(SkinCategory.Frame)?.MenuTexture ?? _defaultFrame;
+        Sprite.Texture = _store.MenuFrame ?? _defaultFrame;
     }
 }

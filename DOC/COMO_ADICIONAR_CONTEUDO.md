@@ -39,7 +39,7 @@ Tempo entre clientes, tamanho máximo do pedido e tempo de reposição ficam em 
 O preço e o limite de barracas ficam em `_Data/Settings/ExpansionSettings.tres`. A posição da primeira fica no nó `StoreManager` da `_Scenes/Main_Scene.tscn`.
 
 ## Tamanhos da janela
-Ficam em `_Data/Settings/WindowSettings.tres`, do menor para o maior. No mesmo arquivo, `SnapDistance` é a distância do encaixe entre lojas, e 0 desliga. `SnapGap` é o espaço que fica entre elas. O contorno dos tamanhos maiores se ajusta sozinho a ele.
+Ficam em `_Data/Settings/WindowSettings.tres`, do menor para o maior. No mesmo arquivo, `SnapDistance` é a distância do encaixe entre lojas, e 0 desliga. `SnapGap` é o espaço que fica entre elas. O contorno dos tamanhos maiores se ajusta sozinho a ele. Para uma janela não ter os tamanhos menores, mude o `MinSizeIndex` dela.
 
 ## Categoria de comida nova (precisa de código)
 1. Adicione o nome no fim de `_Scripts/Data/FoodCategory.cs`.
@@ -50,6 +50,19 @@ Ficam em `_Data/Settings/WindowSettings.tres`, do menor para o maior. No mesmo a
 - `Pixel.fnt` (tamanho 10) é a dos textos, `PixelOutline.fnt` (10) tem contorno, e `PixelDigital.fnt` (15) é a dos valores no visor.
 - Use sempre esses tamanhos, senão o texto embaça.
 - Elas não têm acentos. Para traduzir o jogo, é preciso desenhar as letras que faltam.
+
+## Sons
+- **Trocar um som:** substitua o `.wav` em `_Sounds`, com o mesmo nome.
+- **Som novo (precisa de código):** ponha o `.wav` em `_Sounds`, adicione o nome em `_Scripts/Effects/Sfx.cs` e chame `SoundManager.Play(Sfx.Nome)`.
+
+## Partículas
+- **Ajustar:** quantidade, cores, velocidade, peso e duração ficam em `_Data/Effects`, um arquivo por tipo.
+- **Tipo novo (precisa de código):** crie um Resource `BurstData` nessa pasta, adicione o nome em `_Scripts/Effects/BurstType.cs` e chame `PixelBurst.Play`.
+
+## Animar qualquer coisa (precisa de código)
+- `Juice.Of(nó)` dá os efeitos prontos: `Punch` (pulo), `Squash` (amassada), `Twist` (giro), `Shake` (tremida), `PopIn` (aparecer) e `Flash` (brilho).
+- Eles mudam só o desenho. Não use em nó que um `Tween` já move, porque um apaga o outro.
+- Botões com `PixelButton` ou `TextButton` já vêm animados e com som.
 
 ## Objeto novo que dá para arrastar (precisa de código)
 - Crie uma classe que herda de `Draggable`, com os filhos `Sprite2D` e `CollisionShape2D`, na camada `Draggable`.

@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonClose.png" id="9_close"]
 [ext_resource type="Theme" path="res://_Themes/WindowTheme.tres" id="10_theme"]
 [ext_resource type="FontFile" path="res://_Fonts/PixelDigital.fnt" id="11_font"]
+[ext_resource type="Script" path="res://_Scripts/Effects/MoneyCounter.cs" id="12_counter"]
 
 [sub_resource type="RectangleShape2D" id="BarShape"]
 size = Vector2(144, 21)
@@ -38,6 +39,7 @@ script = ExtResource("1_window")
 WindowSettings = ExtResource("2_settings")
 SaveId = "main_menu"
 DefaultSizeIndex = 1
+MinSizeIndex = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("3_sprite")
@@ -121,6 +123,7 @@ theme_override_styles/panel = SubResource("MoneyPanel")
 layout_mode = 2
 text = "$ 0"
 label_settings = SubResource("MoneyLabel")
+script = ExtResource("12_counter")
 
 [node name="NewStoreButton" type="Button" parent="Items"]
 layout_mode = 2

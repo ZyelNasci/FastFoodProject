@@ -8,7 +8,8 @@ public static class PointerPicker
     // Devolve a área do jogo desenhada por cima nesta posição, ou nulo
     public static Area2D FindTop(CanvasItem context, Vector2 position)
     {
-        var query = new PhysicsPointQueryParameters2D
+        // Roda a cada passo da física, então a consulta é liberada na hora, sem acumular na memória
+        using var query = new PhysicsPointQueryParameters2D
         {
             Position = position,
             CollisionMask = PhysicsLayers.Draggable | PhysicsLayers.MouseBlocker,
@@ -17,7 +18,8 @@ public static class PointerPicker
         };
 
         Area2D top = null;
-        foreach (var result in context.GetWorld2D().DirectSpaceState.IntersectPoint(query, MaxResults))
+        var results = context.GetWorld2D().DirectSpaceState.IntersectPoint(query, MaxResults);
+        foreach (var result in results)
         {
             var candidate = result["collider"].As<Area2D>();
             if (candidate != null && (top == null || candidate.IsGreaterThan(top)))

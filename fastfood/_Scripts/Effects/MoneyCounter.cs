@@ -1,0 +1,66 @@
+using Godot;
+
+// Visor com o dinheiro total. O número corre até o valor novo, e brilha quando ganha ou gasta
+public partial class MoneyCounter : Label
+{
+    /// <summary>Tempo que o número leva para chegar no valor novo, em segundos.</summary>
+    [Export] public float RollDuration { get; private set; } = 0.5f;
+
+    /// <summary>Cor do brilho ao ganhar.</summary>
+    [Export] public Color GainColor { get; private set; } = new(0.9f, 1f, 0.75f);
+
+    /// <summary>Cor do brilho ao gastar.</summary>
+    [Export] public Color SpendColor { get; private set; } = new(1f, 0.25f, 0.2f);
+
+    private MoneyManager _money;
+    private Color _normalColor;
+    private double _shown;
+    private Tween _roll;
+
+    // Mostra o total atual e passa a acompanhar as mudanças
+    public override void _Ready()
+    {
+        // Uma cópia só deste visor, para o brilho não aparecer nos outros
+        LabelSettings = (LabelSettings)LabelSettings.Duplicate();
+        _normalColor = LabelSettings.FontColor;
+        _money = GetNode<MoneyManager>("/root/MoneyManager");
+        _money.TotalChanged += OnTotalChanged;
+        Write(_money.Total);
+    }
+
+    // Deixa de acompanhar o dinheiro ao sair da cena
+    public override void _ExitTree()
+    {
+        _money.TotalChanged -= OnTotalChanged;
+    }
+
+    // Dá um pulinho, como quando chega uma moeda
+    public void Bump()
+    {
+        Juice juice = Juice.Of(this);
+        juice.Pivot = new Vector2(0f, Size.Y / 2f);
+        juice.Punch(0.1f);
+    }
+
+    // Faz o número correr até o total novo
+    private void OnTotalChanged(double total)
+    {
+        bool isSpending = total < _shown;
+        double from = _shown;
+        LabelSettings.FontColor = isSpending ? SpendColor : GainColor;
+        if (isSpending)
+            Juice.Of(this).Shake(new Vector2(2f, 0f));
+
+        _roll?.Kill();
+        _roll = CreateTween().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        _roll.TweenMethod(Callable.From<double>(progress => Write(progress >= 1.0 ? total : from + (total - from) * progress)), 0.0, 1.0, RollDuration);
+        _roll.Parallel().TweenProperty(LabelSettings, "font_color", _normalColor, RollDuration);
+    }
+
+    // Escreve um valor
+    private void Write(double value)
+    {
+        _shown = value;
+        Text = MoneyManager.Format(value);
+    }
+}

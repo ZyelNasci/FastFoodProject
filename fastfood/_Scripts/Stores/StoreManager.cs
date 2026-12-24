@@ -40,7 +40,7 @@ public partial class StoreManager : Node
 
         // A cena ainda está sendo montada, então as barracas entram logo depois
         for (int i = 0; i < Count; i++)
-            CallDeferred(MethodName.CreateStore, i);
+            CallDeferred(MethodName.LoadStore, i);
     }
 
     // Passa a participar do save
@@ -65,6 +65,14 @@ public partial class StoreManager : Node
         store.DragTo(FindFreePosition(store));
         Count++;
         EmitSignal(SignalName.CountChanged);
+        store.Celebrate();
+    }
+
+    // Cria uma barraca que o jogador já tinha. Elas aparecem uma depois da outra
+    private void LoadStore(int index)
+    {
+        const float interval = 0.08f;
+        Juice.Of(CreateStore(index)).PopIn(index * interval);
     }
 
     // Cria a barraca de número index, começando em 0

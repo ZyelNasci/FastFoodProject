@@ -20,6 +20,7 @@ config/icon="res://_Sprites/icon.svg"
 [autoload]
 
 SaveManager="*res://_Scripts/GlobalScripts/Managers/SaveManager.cs"
+SoundManager="*res://_Scripts/GlobalScripts/Managers/SoundManager.cs"
 MoneyManager="*res://_Scripts/GlobalScripts/Managers/MoneyManager.cs"
 ContentCatalog="*res://_Scripts/GlobalScripts/Managers/ContentCatalog.cs"
 SkinManager="*res://_Scripts/GlobalScripts/Managers/SkinManager.cs"

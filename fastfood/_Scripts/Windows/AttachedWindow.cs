@@ -8,6 +8,9 @@ public abstract partial class AttachedWindow : PopupWindow
     // Janela em que esta está colada, ou nulo quando está fechada
     protected FloatingWindow Host { get; private set; }
 
+    // A inclinação separaria as duas janelas
+    protected override float MaxLean => 0f;
+
     // O lugar e o tamanho são sempre os do host
     protected override bool RemembersPlace => false;
 
@@ -113,7 +116,7 @@ public abstract partial class AttachedWindow : PopupWindow
     {
         var area = new Rect2(GetPlace(left) + VisibleRect.Position - GlobalPosition, VisibleRect.Size);
         return GetParent().GetChildren().OfType<FloatingWindow>()
-            .Any(window => window != this && window != Host && window.Visible && window.VisibleRect.Intersects(area));
+            .Any(window => window != this && window != Host && window.IsOpen && window.VisibleRect.Intersects(area));
     }
 
     // Calcula a posição desta janela em um dos lados do host

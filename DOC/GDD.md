@@ -53,7 +53,7 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
   - botão que aumenta a janela;
   - botão de lista, que abre o dropdown da loja;
   - botão de casinha, que abre o menu principal.
-- São 3 tamanhos de janela: 1x, 2x e 3x. A loja começa no menor. O menu principal tem tamanho próprio e começa em 2x.
+- São 3 tamanhos de janela: 1x, 2x e 3x. A loja começa no menor. O menu principal tem tamanho próprio, só em 2x e 3x, e começa em 2x.
 - Os tamanhos se completam: uma loja 2x tem o tamanho exato de 2 lojas 1x mais o espaço entre elas, e uma 3x o de 3 lojas mais os 2 espaços. Vale na largura e na altura.
 - As janelas ficam dentro de uma tela transparente única.
 - Ao arrastar uma loja para perto de outra, ela encaixa: encosta pelas laterais, por cima ou por baixo, e alinha as pontas. O espaço entre elas é igual em todos os lados. Puxar mais solta.
@@ -62,9 +62,10 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 
 ## Menus da loja e menu principal
 A barra da loja tem dois botões de menu:
-- **Lista:** abre um dropdown com Foods, Upgrades e Skins. Cada opção abre uma janela colada na loja, com as compras só daquela loja.
+- **Lista:** abre um dropdown com Foods, Upgrades, Skins e Statistics. Cada opção abre uma janela colada na loja, com as compras só daquela loja.
   - Foods tem uma aba por categoria, para caber muitas comidas.
   - Skins só escolhe quais a loja usa, entre as já compradas.
+  - Statistics mostra o total que a loja já faturou, a média por segundo do último minuto, quantas comidas vendeu e quantos clientes atendeu.
   - Só uma loja fica com essa janela aberta por vez.
 - **Casinha:** abre o menu principal, com a compra de lojas, Skins, Settings e fechar o jogo. Skins e Settings abrem janelas coladas nele.
 
@@ -76,7 +77,7 @@ Janelas coladas:
 
 - **PENDENTE:** preços finais de upgrades e skins.
 - Barraca nova se compra no menu principal. Preço provisório: a segunda custa 500, e cada próxima custa o dobro. O limite é 10.
-- Settings tem "sempre no topo" e apagar o progresso, com confirmação. O volume entra quando houver som.
+- Settings tem volume, "sempre no topo" e apagar o progresso, com confirmação.
 - O Esc abre e fecha o menu principal.
 
 ## Upgrades
@@ -105,7 +106,18 @@ São 2 categorias, e a loja usa uma de cada. Preços provisórios.
 | Midnight | Sushi | 2.000 cada |
 | Royal | City | 5.000 cada |
 
+## Efeitos e som
+Só mudam o que se vê e se ouve, nunca as regras.
+- **Comida:** cresce com o mouse em cima, inclina e faz sombra na mão, estica na queda, e amassa com poeira e migalhas ao pousar.
+- **Cliente:** toca o sino ao chegar, fala com um tom de voz sorteado, se anima quando o jogador pega algo do pedido, balança a cabeça para o que não pediu e sai com corações.
+- **Entrega:** cada produto do mesmo pedido soa mais agudo que o anterior.
+- **Dinheiro:** moedas voam do balcão até o visor, e o número corre até o valor novo. Gastar pisca em vermelho.
+- **Janelas:** abrem e fecham com animação, inclinam ao arrastar e dão um tranco ao encaixar.
+- **Botões e compras:** botões reagem ao mouse e ao clique, e os desligados tremem. Compras soltam brilhos, e uma loja nova ganha confete.
+- Lojas com Atendente fazem sons mais baixos.
+- **PENDENTE:** sons finais. Os atuais são provisórios.
+
 ## Progressão
 - Infinita: ganhar mais dinheiro e melhorar as lojas.
-- O progresso é salvo sozinho a cada pagamento, ao mover ou mudar o tamanho de uma janela e ao fechar: dinheiro total, skins compradas, barracas, comidas, upgrades e skins em uso de cada uma, e lugar e tamanho das janelas.
+- O progresso é salvo sozinho a cada pagamento, ao mover ou mudar o tamanho de uma janela e ao fechar: dinheiro total, estatísticas de cada loja, skins compradas, barracas, comidas, upgrades e skins em uso de cada uma, e lugar e tamanho das janelas.
 - A parte idle é o Atendente, que entrega os pedidos sozinho.

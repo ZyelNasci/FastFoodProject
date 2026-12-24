@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://_Prefabs/ShopWindow.tscn" id="5_shop"]
 [ext_resource type="PackedScene" path="res://_Prefabs/SkinShopWindow.tscn" id="6_skins"]
 [ext_resource type="PackedScene" path="res://_Prefabs/SettingsWindow.tscn" id="7_config"]
+[ext_resource type="PackedScene" path="res://_Prefabs/StatsWindow.tscn" id="8_stats"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_fgbs7")
@@ -27,4 +28,7 @@ position = Vector2(1000, 359)
 position = Vector2(1000, 359)
 
 [node name="SettingsWindow" parent="." instance=ExtResource("7_config")]
+position = Vector2(1000, 359)
+
+[node name="StatsWindow" parent="." instance=ExtResource("8_stats")]
 position = Vector2(1000, 359)

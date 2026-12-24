@@ -1,11 +1,16 @@
 using Godot;
 
-// Janela de settings, colada no menu principal: sempre no topo e apagar o progresso
+// Janela de settings, colada no menu principal: volume, sempre no topo e apagar o progresso
 public partial class SettingsWindow : AttachedWindow
 {
     private const string GroupName = "SettingsWindow";
 
+    // Quanto o volume muda a cada clique
+    private const float VolumeStep = 0.25f;
+
     private WindowManager _windowManager;
+    private SoundManager _soundManager;
+    private Button _volumeButton;
     private Button _alwaysOnTopButton;
     private Control _options;
     private Control _confirmReset;
@@ -22,15 +27,19 @@ public partial class SettingsWindow : AttachedWindow
         base._Ready();
         AddToGroup(GroupName);
         _windowManager = GetNode<WindowManager>("/root/WindowManager");
+        _soundManager = GetNode<SoundManager>("/root/SoundManager");
+        _volumeButton = GetNode<Button>("Pages/Settings/VolumeButton");
         _options = GetNode<Control>("Pages/Settings");
         _confirmReset = GetNode<Control>("Pages/ConfirmReset");
         _alwaysOnTopButton = GetNode<Button>("Pages/Settings/AlwaysOnTopButton");
 
+        _volumeButton.Pressed += StepVolume;
         _alwaysOnTopButton.Pressed += ToggleAlwaysOnTop;
         GetNode<Button>("Pages/Settings/ResetButton").Pressed += () => AskReset(true);
         GetNode<Button>("Pages/ConfirmReset/EraseButton").Pressed += SaveManager.ResetProgress;
         GetNode<Button>("Pages/ConfirmReset/CancelButton").Pressed += () => AskReset(false);
         UpdateAlwaysOnTopText();
+        UpdateVolumeText();
     }
 
     // Abre colada no menu principal, sempre nas opções
@@ -45,6 +54,20 @@ public partial class SettingsWindow : AttachedWindow
     {
         _options.Visible = !ask;
         _confirmReset.Visible = ask;
+    }
+
+    // Vai para o próximo volume. Depois do máximo, volta para desligado
+    private void StepVolume()
+    {
+        _soundManager.SetVolume(_soundManager.Volume >= 1f ? 0f : _soundManager.Volume + VolumeStep);
+        UpdateVolumeText();
+        SoundManager.Play(Sfx.Coin);
+    }
+
+    // Mostra o volume atual
+    private void UpdateVolumeText()
+    {
+        _volumeButton.Text = "Sound: " + (_soundManager.Volume <= 0f ? "Off" : Mathf.RoundToInt(_soundManager.Volume * 100f) + "%");
     }
 
     // Troca a opção de a janela ficar sempre no topo

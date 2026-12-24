@@ -80,6 +80,15 @@ public abstract partial class OfferWindow : AttachedWindow
         _tabTitle.Text = tab.Title;
         _scroll.ScrollVertical = 0;
         FillList();
+
+        // As linhas aparecem uma depois da outra, sem balançar para fora da janela
+        const float interval = 0.04f;
+        for (int i = 0; i < _items.Count; i++)
+        {
+            Juice row = Juice.Of(_items[i]);
+            row.IsCalm = true;
+            row.PopIn(i * interval);
+        }
     }
 
     // Refaz as linhas da lista
@@ -96,7 +105,7 @@ public abstract partial class OfferWindow : AttachedWindow
         {
             var item = ItemScene.Instantiate<ShopItem>();
             _list.AddChild(item);
-            item.Setup(offer);
+            item.Setup(offer, this);
             _items.Add(item);
         }
 
@@ -112,7 +121,7 @@ public abstract partial class OfferWindow : AttachedWindow
     // Uma skin comprada pode mudar o que aparece na lista
     private void OnSkinsChanged()
     {
-        if (Visible)
+        if (IsOpen)
             FillList();
     }
 }

@@ -3,9 +3,6 @@ using Godot;
 // Menu que desce do botão de configuração. Fecha ao clicar fora dele
 public partial class WindowMenu : PanelContainer
 {
-    /// <summary>Duração da animação de descer, em segundos.</summary>
-    [Export] public float OpenDuration { get; private set; } = 0.12f;
-
     private Control _opener;
 
     // Começa fechado
@@ -48,7 +45,11 @@ public partial class WindowMenu : PanelContainer
         }
 
         Show();
-        Scale = new Vector2(1f, 0f);
-        CreateTween().TweenProperty(this, "scale", Vector2.One, OpenDuration);
+        SoundManager.Play(Sfx.Open, 1.3f, -4f);
+
+        // Desce a partir da borda de cima
+        Juice juice = Juice.Of(this);
+        juice.Pivot = new Vector2(Size.X, 0f);
+        juice.GrowFrom(new Vector2(1f, 0f));
     }
 }

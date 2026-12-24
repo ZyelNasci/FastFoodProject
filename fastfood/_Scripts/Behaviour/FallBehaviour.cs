@@ -9,9 +9,14 @@ public partial class FallBehaviour : Node
     /// <summary>Aceleração da queda, em pixels por segundo ao quadrado.</summary>
     [Export] public float Acceleration { get; private set; } = 500f;
 
+    // Velocidade atual da queda, em pixels por segundo
+    public float Speed { get; private set; }
+
+    // Velocidade em que ele bateu no último pouso
+    public float LandingSpeed { get; private set; }
+
     private Draggable _body;
     private CollisionShape2D _collision;
-    private float _speed;
     private bool _isFalling = true;
 
     // Guarda o objeto pai e passa a acompanhar o arrasto dele
@@ -40,21 +45,21 @@ public partial class FallBehaviour : Node
     {
         if (!_isFalling || _body.IsDragging) return;
 
-        _speed += Acceleration * (float)delta;
-        Fall(_speed * (float)delta);
+        Speed += Acceleration * (float)delta;
+        Fall(Speed * (float)delta);
     }
 
     // Começa uma queda nova, do zero. Também serve para reavaliar o apoio depois de mudar o tamanho
     public void StartFalling()
     {
-        _speed = 0f;
+        Speed = 0f;
         _isFalling = true;
     }
 
     // Interrompe a queda
     private void StopFalling()
     {
-        _speed = 0f;
+        Speed = 0f;
         _isFalling = false;
     }
 
@@ -117,6 +122,7 @@ public partial class FallBehaviour : Node
     private void Land(float y, Node2D ground)
     {
         MoveTo(y);
+        LandingSpeed = Speed;
         StopFalling();
         EmitSignal(SignalName.Landed, ground);
     }
