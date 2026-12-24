@@ -3,6 +3,10 @@
 [ext_resource type="Texture2D" path="res://_Sprites/UI/MenuPanel.png" id="7_panel"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/MenuItemHover.png" id="8_hover"]
 [ext_resource type="FontFile" path="res://_Fonts/Pixel.fnt" id="9_font"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/BuyNormal.png" id="buy_Normal"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/BuyHover.png" id="buy_Hover"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/BuyPressed.png" id="buy_Pressed"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/BuyDisabled.png" id="buy_Disabled"]
 
 [sub_resource type="StyleBoxTexture" id="Panel"]
 content_margin_left = 3.0
@@ -28,7 +32,7 @@ content_margin_right = 4.0
 content_margin_bottom = 2.0
 texture = ExtResource("8_hover")
 
-[sub_resource type="StyleBoxFlat" id="BuyNormal"]
+[sub_resource type="StyleBoxFlat" id="UseNormal"]
 content_margin_left = 4.0
 content_margin_top = 1.0
 content_margin_right = 4.0
@@ -41,7 +45,7 @@ border_width_bottom = 1
 border_color = Color(0.29, 0.086, 0.047, 1)
 anti_aliasing = false
 
-[sub_resource type="StyleBoxFlat" id="BuyHover"]
+[sub_resource type="StyleBoxFlat" id="UseHover"]
 content_margin_left = 4.0
 content_margin_top = 1.0
 content_margin_right = 4.0
@@ -54,7 +58,7 @@ border_width_bottom = 1
 border_color = Color(0.29, 0.086, 0.047, 1)
 anti_aliasing = false
 
-[sub_resource type="StyleBoxFlat" id="BuyPressed"]
+[sub_resource type="StyleBoxFlat" id="UsePressed"]
 content_margin_left = 4.0
 content_margin_top = 1.0
 content_margin_right = 4.0
@@ -67,13 +71,57 @@ border_width_bottom = 1
 border_color = Color(0.29, 0.086, 0.047, 1)
 anti_aliasing = false
 
-[sub_resource type="StyleBoxFlat" id="BuyDisabled"]
+[sub_resource type="StyleBoxFlat" id="UseDisabled"]
 content_margin_left = 4.0
 content_margin_top = 1.0
 content_margin_right = 4.0
 content_margin_bottom = 1.0
 bg_color = Color(0.173, 0.102, 0.094, 1)
 anti_aliasing = false
+
+[sub_resource type="StyleBoxTexture" id="BuyNormal"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 3.0
+texture = ExtResource("buy_Normal")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="BuyHover"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 3.0
+texture = ExtResource("buy_Hover")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="BuyPressed"]
+content_margin_left = 4.0
+content_margin_top = 3.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+texture = ExtResource("buy_Pressed")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="BuyDisabled"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 3.0
+texture = ExtResource("buy_Disabled")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxFlat" id="TabNormal"]
 content_margin_left = 3.0
@@ -113,14 +161,23 @@ Button/styles/pressed = SubResource("ItemHover")
 Label/colors/font_color = Color(0.95, 0.85, 0.66, 1)
 PanelContainer/styles/panel = SubResource("Panel")
 BuyButton/base_type = &"Button"
-BuyButton/colors/font_color = Color(0.29, 0.086, 0.047, 1)
-BuyButton/colors/font_hover_color = Color(0.29, 0.086, 0.047, 1)
-BuyButton/colors/font_pressed_color = Color(0.29, 0.086, 0.047, 1)
-BuyButton/colors/font_disabled_color = Color(0.95, 0.85, 0.66, 0.6)
+BuyButton/colors/font_color = Color(0.05, 0.17, 0.05, 1)
+BuyButton/colors/font_hover_color = Color(0.05, 0.17, 0.05, 1)
+BuyButton/colors/font_pressed_color = Color(0.05, 0.17, 0.05, 1)
+BuyButton/colors/font_disabled_color = Color(0.66, 0.74, 0.56, 1)
 BuyButton/styles/normal = SubResource("BuyNormal")
 BuyButton/styles/hover = SubResource("BuyHover")
 BuyButton/styles/pressed = SubResource("BuyPressed")
 BuyButton/styles/disabled = SubResource("BuyDisabled")
+UseButton/base_type = &"Button"
+UseButton/colors/font_color = Color(0.29, 0.086, 0.047, 1)
+UseButton/colors/font_hover_color = Color(0.29, 0.086, 0.047, 1)
+UseButton/colors/font_pressed_color = Color(0.29, 0.086, 0.047, 1)
+UseButton/colors/font_disabled_color = Color(0.95, 0.85, 0.66, 0.6)
+UseButton/styles/normal = SubResource("UseNormal")
+UseButton/styles/hover = SubResource("UseHover")
+UseButton/styles/pressed = SubResource("UsePressed")
+UseButton/styles/disabled = SubResource("UseDisabled")
 TabButton/base_type = &"Button"
 TabButton/styles/normal = SubResource("TabNormal")
 TabButton/styles/hover = SubResource("TabHover")

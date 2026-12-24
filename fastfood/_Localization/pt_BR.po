@@ -309,3 +309,63 @@ msgstr "Pizzaria"
 
 msgid "City"
 msgstr "Cidade"
+
+# Balões de informação
+
+msgid "New store"
+msgstr "Nova loja"
+
+msgid "Always on top"
+msgstr "Sempre no topo"
+
+msgid "Store groups"
+msgstr "Grupos de lojas"
+
+msgid "Now: {0}"
+msgstr "Agora: {0}"
+
+msgid "Next level: {0}"
+msgstr "Próximo nível: {0}"
+
+msgid "Earns {0} per sale"
+msgstr "Rende {0} por venda"
+
+msgid "Customers arrive faster. The store still holds 3 at a time."
+msgstr "Os clientes chegam mais rápido. Continuam cabendo 3 por vez na loja."
+
+msgid "Customers pay more for all the foods of the store."
+msgstr "Os clientes pagam mais por todas as comidas da loja."
+
+msgid "Raises the chance of a tip. A tip is worth the same as the order."
+msgstr "Aumenta a chance de gorjeta. Ela vale o mesmo que o pedido."
+
+msgid "A hand delivers the orders for you while the game is open. The next levels make it faster."
+msgstr "Uma mão entrega os pedidos por você com o jogo aberto. Os próximos níveis deixam ela mais rápida."
+
+msgid "Each store sells one main dish at a time."
+msgstr "Cada loja vende um prato principal por vez."
+
+msgid "Each store sells one side at a time."
+msgstr "Cada loja vende um acompanhamento por vez."
+
+msgid "Each store sells one drink at a time."
+msgstr "Cada loja vende uma bebida por vez."
+
+msgid "The stores that buy it start selling it right away."
+msgstr "As lojas que compram já começam a vender."
+
+msgid "Buy it once and use it in every store. To change it, open Skins in the list button of the store."
+msgstr "Compre uma vez e use em todas as lojas. Para trocar, abra Skins no botão de lista da loja."
+
+msgid "One more store to earn money. It has its own foods and upgrades."
+msgstr "Mais uma loja para ganhar dinheiro. Ela tem comidas e melhorias próprias."
+
+msgid "Keeps the game in front of the other windows of the computer."
+msgstr "Deixa o jogo na frente das outras janelas do computador."
+
+msgid "Stores placed side by side form a group and move together."
+msgstr "Lojas encostadas formam um grupo e andam juntas."
+
+# Ganho por segundo no menu principal
+msgid "{0} per second"
+msgstr "{0} por segundo"

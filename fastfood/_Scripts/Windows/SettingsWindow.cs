@@ -1,6 +1,6 @@
 using Godot;
 
-// Janela de settings, colada no menu principal: idioma, volume, sempre no topo, grupos de lojas e apagar o progresso
+// Tela de settings, no lugar do menu principal: idioma, volume, sempre no topo, grupos de lojas e apagar o progresso
 public partial class SettingsWindow : AttachedWindow
 {
     private const string GroupName = "SettingsWindow";
@@ -48,10 +48,16 @@ public partial class SettingsWindow : AttachedWindow
         GetNode<Button>("Pages/Settings/ResetButton").Pressed += () => AskReset(true);
         GetNode<Button>("Pages/ConfirmReset/EraseButton").Pressed += SaveManager.ResetProgress;
         GetNode<Button>("Pages/ConfirmReset/CancelButton").Pressed += () => AskReset(false);
+        InfoBalloon.Attach(_alwaysOnTopButton, () => new InfoText(
+            LanguageManager.Translate("Always on top"),
+            LanguageManager.Translate("Keeps the game in front of the other windows of the computer.")));
+        InfoBalloon.Attach(_groupsButton, () => new InfoText(
+            LanguageManager.Translate("Store groups"),
+            LanguageManager.Translate("Stores placed side by side form a group and move together.")));
         UpdateTexts();
     }
 
-    // Abre colada no menu principal, sempre nas opções
+    // Abre no lugar do menu principal, sempre nas opções
     public void OpenFor(MainMenuWindow menu)
     {
         AskReset(false);

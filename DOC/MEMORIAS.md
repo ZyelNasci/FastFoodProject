@@ -3,6 +3,22 @@
 Registro de decisões e combinados. Mais recente no topo.
 
 ## 2026-12-24
+- Combinado: compras têm um botão verde, que chama mais atenção. "Use", "In use", "Owned" e "Max" continuam discretos.
+- Combinado: um balão de informação aparece com o mouse em cima de algumas coisas, principalmente dos upgrades.
+- Combinado: nas linhas de compra, o balão só aparece com o mouse em cima do nome ou da foto.
+- Combinado: com o mouse em cima de um upgrade no menu principal, cada loja mostra o nível que ela tem dele.
+- Combinado: esse nível aparece no topo da loja, chama a atenção e vale para a linha inteira do upgrade, até no botão.
+- Combinado: com o mouse em cima de uma comida no menu principal, cada loja mostra se já tem ela.
+- Decidido pelo Claude: a etiqueta da comida tem a foto dela com um ✔ verde, ou fica apagada com um ✖ vermelho em quem não tem. Sem texto, vale para todos os idiomas.
+- Decidido pelo Claude: o nível fica numa etiqueta amarela e grande, como "3/30". Ela salta ao aparecer e cobre a barra de cima da loja enquanto está na tela.
+- Decidido pelo Claude: têm balão os upgrades, as comidas, as skins à venda, "New store" e, em Settings, "Always on top" e "Store groups". Ele aparece depois de 0,2 segundo, ao lado da janela, para não cobrir a lista.
+- Decidido pelo Claude: nos upgrades da loja, o balão mostra o efeito de agora e o do próximo nível. Nos do menu principal, tem só a explicação, porque o nível já aparece em cada loja.
+- Combinado: o menu principal tem uma tela Statistics, com a soma de todas as lojas.
+- Combinado: embaixo do dinheiro, o menu principal mostra em letra pequena quanto todas as lojas juntas fazem por segundo.
+- Decidido pelo Claude: a tela Statistics mostra os mesmos quatro números da loja, e o menu ficou 32 pixels mais alto, para caber o botão e a linha nova.
+- Combinado: o menu principal não tem mais o hambúrguer em cima.
+- Combinado: o menu principal é uma janela só. Upgrades, Foods, Skins, Settings e Events aparecem no lugar dele, com um botão de voltar em cima. Substitui o combinado de Skins e Settings coladas no menu principal.
+- Decidido pelo Claude: no menu principal, o X fecha tudo, e a casinha volta para a lista do menu. As telas com lista de compras são mais altas que o menu, com o topo parado no mesmo lugar.
 - Combinado: o jogo tem 4 idiomas: português do Brasil, espanhol, inglês e japonês. A troca fica em Settings.
 - Decidido pelo Claude: na primeira vez, o jogo abre no idioma do computador, ou em inglês se ele não for um dos 4. Apagar o progresso não muda o idioma.
 - Decidido pelo Claude: o japonês usa só hiragana e katakana, sem kanji, como nos jogos antigos. Kanji não fica legível no tamanho da fonte do jogo.

@@ -13,6 +13,9 @@ public partial class UpgradeData : Resource
     /// <summary>Explicação que aparece depois do primeiro nível, quando os próximos fazem outra coisa. Vazio usa sempre a mesma.</summary>
     [Export] public string LevelDescription { get; private set; } = "";
 
+    /// <summary>Explicação completa, que aparece no balão com o mouse em cima.</summary>
+    [Export(PropertyHint.MultilineText)] public string Details { get; private set; } = "";
+
     /// <summary>Imagem que aparece no Shop.</summary>
     [Export] public Texture2D Icon { get; private set; }
 

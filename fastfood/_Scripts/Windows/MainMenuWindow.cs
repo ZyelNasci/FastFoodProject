@@ -1,6 +1,7 @@
 using Godot;
 
-// Janela do menu principal: dinheiro total, compra de barraca, fechar o jogo e as janelas de upgrades, de comidas, de skins, de settings e de eventos
+// Janela do menu principal: dinheiro total, ganho por segundo, compra de barraca, fechar o jogo e as telas de upgrades, de comidas, de skins, de estatísticas, de settings e de eventos,
+// que aparecem no lugar dela
 public partial class MainMenuWindow : PopupWindow
 {
     private const string GroupName = "MainMenuWindow";
@@ -25,9 +26,13 @@ public partial class MainMenuWindow : PopupWindow
         _newStoreButton = GetNode<Button>("Items/NewStoreButton");
 
         _newStoreButton.Pressed += _stores.TryBuyStore;
+        InfoBalloon.Attach(_newStoreButton, () => new InfoText(
+            LanguageManager.Translate("New store"),
+            LanguageManager.Translate("One more store to earn money. It has its own foods and upgrades.")));
         GetNode<Button>("Items/UpgradesButton").Pressed += () => BulkShopWindow.Find(GetTree()).OpenFor(this, ShopSection.Upgrades);
         GetNode<Button>("Items/FoodsButton").Pressed += () => BulkShopWindow.Find(GetTree()).OpenFor(this, ShopSection.Foods);
         GetNode<Button>("Items/SkinsButton").Pressed += () => SkinShopWindow.Find(GetTree()).OpenFor(this);
+        GetNode<Button>("Items/StatisticsButton").Pressed += () => GeneralStatsWindow.Find(GetTree()).OpenFor(this);
         GetNode<Button>("Items/SettingsButton").Pressed += () => SettingsWindow.Find(GetTree()).OpenFor(this);
         GetNode<Button>("Items/EventsButton").Pressed += () => EventsWindow.Find(GetTree()).OpenFor(this);
         GetNode<Button>("Items/QuitButton").Pressed += SaveManager.SaveAndQuit;
@@ -50,6 +55,13 @@ public partial class MainMenuWindow : PopupWindow
         base._Notification(what);
         if (what == NotificationTranslationChanged && IsNodeReady())
             UpdateNewStoreButton();
+    }
+
+    // Abre sempre na lista do menu, mesmo com outra tela no lugar dele
+    public override void Open()
+    {
+        Attached?.Close();
+        base.Open();
     }
 
     // Abre se estiver fechada, e fecha se estiver aberta

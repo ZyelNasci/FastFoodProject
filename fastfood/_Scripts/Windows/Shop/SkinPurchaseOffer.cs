@@ -11,6 +11,9 @@ public class SkinPurchaseOffer : ShopOffer
     public override string StatusText => _skins.IsOwned(_skin) ? "Owned" : null;
     public override double Price => _skin.UnlockPrice;
 
+    // Explica onde usar a skin depois da compra
+    public override InfoText Details => new(LanguageManager.Translate(Title), LanguageManager.Translate("Buy it once and use it in every store. To change it, open Skins in the list button of the store."));
+
     // Guarda a skin e quem faz a compra
     public SkinPurchaseOffer(SkinManager skins, SkinData skin)
     {

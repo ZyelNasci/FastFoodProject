@@ -10,19 +10,59 @@
 [ext_resource type="Texture2D" path="res://_Sprites/UI/TabMainDish.png" id="icon_MainDish"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/TabSide.png" id="icon_Side"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/TabDrink.png" id="icon_Drink"]
+[ext_resource type="Script" path="res://_Scripts/Windows/WindowTopBar.cs" id="bar"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonBack.png" id="back"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonDecrease.png" id="decrease"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonIncrease.png" id="increase"]
+[ext_resource type="Script" path="res://_Scripts/Windows/PixelButton.cs" id="pixel_button"]
 
 [sub_resource type="ButtonGroup" id="TabGroup"]
 
 [node name="BulkShopWindow" instance=ExtResource("1_base")]
 script = ExtResource("2_window")
 ItemScene = ExtResource("4_item")
+ReplacesHost = true
 WindowSettings = ExtResource("3_settings")
 
 [node name="Sprite2D" parent="."]
 texture = ExtResource("6_frame")
 
 [node name="Title" parent="."]
+offset_left = -55.0
 text = "Upgrades"
+
+[node name="TopBar" parent="."]
+script = ExtResource("bar")
+
+[node name="BackButton" type="TextureButton" parent="TopBar"]
+layout_mode = 0
+offset_left = -138.0
+offset_top = 2.0
+offset_right = -125.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("back")
+script = ExtResource("pixel_button")
+
+[node name="DecreaseButton" type="TextureButton" parent="TopBar"]
+layout_mode = 0
+offset_left = -45.0
+offset_top = 2.0
+offset_right = -32.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("decrease")
+script = ExtResource("pixel_button")
+
+[node name="IncreaseButton" type="TextureButton" parent="TopBar"]
+layout_mode = 0
+offset_left = -30.0
+offset_top = 2.0
+offset_right = -17.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("increase")
+script = ExtResource("pixel_button")
 
 [node name="Tabs" parent="."]
 offset_left = -64.0

@@ -40,7 +40,7 @@ public static class PointerPicker
     }
 
     // Procura a janela onde o nó está
-    private static FloatingWindow FindWindow(Node node)
+    public static FloatingWindow FindWindow(Node node)
     {
         while (node != null && node is not FloatingWindow)
             node = node.GetParent();

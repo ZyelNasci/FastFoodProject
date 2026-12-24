@@ -9,6 +9,9 @@ public abstract class ShopOffer
     // Explicação embaixo do nome. Vazia, não aparece
     public virtual string Description => "";
 
+    // Textos do balão que aparece com o mouse em cima. Nulo não mostra balão
+    public virtual InfoText Details => null;
+
     // Texto verde ao lado do botão
     public virtual string Info => "";
 

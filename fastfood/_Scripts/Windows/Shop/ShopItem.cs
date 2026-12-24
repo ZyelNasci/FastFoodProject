@@ -16,10 +16,12 @@ public partial class ShopItem : HBoxContainer
         _window = window;
         _icon = GetNode<TextureRect>("Icon");
         _icon.Texture = offer.Icon;
-        GetNode<Label>("Info/Name").Text = offer.Title;
+        var name = GetNode<Label>("Info/Name");
+        name.Text = offer.Title;
 
         _button = GetNode<Button>("Info/Bottom/Button");
         _button.Pressed += OnPressed;
+        InfoBalloon.Attach(this, () => _offer.Details, _icon, name);
     }
 
     // Atualiza a explicação, a informação e o botão
@@ -31,6 +33,8 @@ public partial class ShopItem : HBoxContainer
         GetNode<Label>("Info/Bottom/Price").Text = _offer.Info;
 
         bool wasDisabled = _button.Disabled;
+        // A compra tem um botão que chama a atenção. Os outros estados são mais discretos
+        _button.ThemeTypeVariation = _offer.StatusText == null ? "BuyButton" : "UseButton";
         _button.Text = _offer.StatusText ?? MoneyManager.Format(_offer.Price);
         _button.Disabled = !_offer.CanPress(money);
 

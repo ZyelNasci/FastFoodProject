@@ -7,6 +7,7 @@
 script = ExtResource("1_script")
 DisplayName = "More customers"
 Description = "+20% customers"
+Details = "Customers arrive faster. The store still holds 3 at a time."
 Icon = ExtResource("2_icon")
 Type = 0
 BonusPerLevel = 0.2

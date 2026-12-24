@@ -6,26 +6,13 @@
 [ext_resource type="Script" path="res://_Scripts/Windows/PixelButton.cs" id="5_button"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonClose.png" id="9_close"]
 [ext_resource type="Theme" path="res://_Themes/WindowTheme.tres" id="10_theme"]
-[ext_resource type="FontFile" path="res://_Fonts/PixelDigital.fnt" id="11_font"]
+[ext_resource type="PackedScene" path="res://_Prefabs/StatsPanel.tscn" id="11_panel"]
 
 [sub_resource type="RectangleShape2D" id="BarShape"]
 size = Vector2(144, 21)
 
 [sub_resource type="RectangleShape2D" id="BodyShape"]
 size = Vector2(145, 189)
-
-[sub_resource type="StyleBoxFlat" id="ValuePanel"]
-content_margin_left = 4.0
-content_margin_top = 1.0
-content_margin_right = 4.0
-content_margin_bottom = 1.0
-bg_color = Color(0, 0, 0, 1)
-anti_aliasing = false
-
-[sub_resource type="LabelSettings" id="ValueLabel"]
-font = ExtResource("11_font")
-font_size = 15
-font_color = Color(0, 1, 0, 1)
 
 [node name="StatsWindow" type="Area2D"]
 texture_filter = 1
@@ -76,82 +63,8 @@ focus_mode = 0
 texture_normal = ExtResource("9_close")
 script = ExtResource("5_button")
 
-[node name="Items" type="VBoxContainer" parent="."]
+[node name="Items" parent="." instance=ExtResource("11_panel")]
 offset_left = -64.0
 offset_top = -78.0
 offset_right = 64.0
 offset_bottom = 98.0
-mouse_filter = 2
-theme = ExtResource("10_theme")
-theme_override_constants/separation = 4
-
-[node name="TotalTitle" type="Label" parent="Items"]
-layout_mode = 2
-text = "Total earned"
-
-[node name="Total" type="PanelContainer" parent="Items"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("ValuePanel")
-
-[node name="Label" type="Label" parent="Items/Total"]
-layout_mode = 2
-text = "$ 0"
-label_settings = SubResource("ValueLabel")
-
-[node name="Space" type="Control" parent="Items"]
-custom_minimum_size = Vector2(0, 4)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="PerSecondTitle" type="Label" parent="Items"]
-layout_mode = 2
-text = "Per second"
-
-[node name="PerSecond" type="PanelContainer" parent="Items"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("ValuePanel")
-
-[node name="Label" type="Label" parent="Items/PerSecond"]
-layout_mode = 2
-text = "$ 0"
-label_settings = SubResource("ValueLabel")
-
-[node name="FoodsSpace" type="Control" parent="Items"]
-custom_minimum_size = Vector2(0, 4)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="FoodsTitle" type="Label" parent="Items"]
-layout_mode = 2
-text = "Foods sold"
-
-[node name="Foods" type="PanelContainer" parent="Items"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("ValuePanel")
-
-[node name="Label" type="Label" parent="Items/Foods"]
-layout_mode = 2
-text = "0"
-label_settings = SubResource("ValueLabel")
-
-[node name="CustomersSpace" type="Control" parent="Items"]
-custom_minimum_size = Vector2(0, 4)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="CustomersTitle" type="Label" parent="Items"]
-layout_mode = 2
-text = "Customers served"
-
-[node name="Customers" type="PanelContainer" parent="Items"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("ValuePanel")
-
-[node name="Label" type="Label" parent="Items/Customers"]
-layout_mode = 2
-text = "0"
-label_settings = SubResource("ValueLabel")

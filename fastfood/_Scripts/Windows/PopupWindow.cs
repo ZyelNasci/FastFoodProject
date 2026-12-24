@@ -9,14 +9,18 @@ public partial class PopupWindow : FloatingWindow
     // Ao fechar, já fica falso no começo da animação
     public override bool IsOpen => _isOpen;
 
+    // Diz se esta janela está trocando de lugar com outra que continua aberta. A troca é na hora, sem animação de abrir ou fechar
+    protected virtual bool IsSwapping => false;
+
     private bool _isOpen;
+    private bool _isCovered;
     private Tween _closing;
 
     // Liga o botão de fechar e começa escondida
     public override void _Ready()
     {
         base._Ready();
-        GetNode<PixelButton>("TopBar/CloseButton").Pressed += Close;
+        GetNode<PixelButton>("TopBar/CloseButton").Pressed += OnClosePressed;
         Close();
     }
 
@@ -31,8 +35,24 @@ public partial class PopupWindow : FloatingWindow
     // Fecha a janela, e a que está colada nela
     public virtual void Close()
     {
-        Attached?.Close();
         SetOpen(false);
+        Attached?.Close();
+    }
+
+    // Esconde esta janela enquanto outra ocupa o lugar dela, ou mostra de novo. Ela continua contando como aberta
+    public void SetCovered(bool covered)
+    {
+        _isCovered = covered;
+        if (!_isOpen) return;
+
+        Visible = !covered;
+        ProcessMode = covered ? ProcessModeEnum.Disabled : ProcessModeEnum.Inherit;
+    }
+
+    // O que o botão de fechar faz
+    protected virtual void OnClosePressed()
+    {
+        Close();
     }
 
     // Mostra ou esconde a janela. Desligar o processamento também tira as áreas dela da física
@@ -44,7 +64,7 @@ public partial class PopupWindow : FloatingWindow
 
         if (open)
             ShowOpening(wasOpen);
-        else if (wasOpen)
+        else if (wasOpen && !_isCovered && !IsSwapping)
             ShowClosing();
         else if (_closing == null)
             Hide();
@@ -59,6 +79,8 @@ public partial class PopupWindow : FloatingWindow
         Modulate = Colors.White;
         Juice.Pivot = null;
         Juice.HoldScale(Vector2.One);
+        if (IsSwapping) return;
+
         if (wasOpen)
         {
             Juice.Punch(0.03f);

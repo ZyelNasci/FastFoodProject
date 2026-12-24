@@ -1,4 +1,5 @@
 using Godot;
+using System.Collections.Generic;
 
 // Oferta do próximo nível de um upgrade
 public class UpgradeOffer : ShopOffer
@@ -14,6 +15,23 @@ public class UpgradeOffer : ShopOffer
     public override double Price => _store.Upgrades.GetNextPrice(_upgrade);
     public override string PurchaseId => $"{_upgrade.Id} {_store.Upgrades.GetLevel(_upgrade)}";
 
+    // Explica o upgrade e mostra o efeito do nível atual e do próximo
+    public override InfoText Details
+    {
+        get
+        {
+            int level = _store.Upgrades.GetLevel(_upgrade);
+            var values = new List<string>();
+            string current = GetEffect(level);
+            if (current != "")
+                values.Add(LanguageManager.Translate("Now: {0}", current));
+            if (level < _upgrade.MaxLevel)
+                values.Add(LanguageManager.Translate("Next level: {0}", GetEffect(level + 1)));
+
+            return new InfoText(LanguageManager.Translate(Title), LanguageManager.Translate(_upgrade.Details), string.Join("\n", values));
+        }
+    }
+
     // Guarda a barraca e o upgrade
     public UpgradeOffer(FoodStore store, UpgradeData upgrade)
     {
@@ -25,6 +43,20 @@ public class UpgradeOffer : ShopOffer
     public override bool CanPress(double money)
     {
         return !_store.Upgrades.IsMaxed(_upgrade) && money >= Price;
+    }
+
+    // Efeito total de um nível. Quando o primeiro nível liga algo, os outros contam a partir dele
+    private string GetEffect(int level)
+    {
+        bool isSwitch = _upgrade.LevelDescription != "";
+        if (isSwitch && level == 0) return "";
+        if (isSwitch && level == 1) return LanguageManager.Translate(_upgrade.Description);
+
+        // A gorjeta já tem uma chance sem o upgrade, então mostra a chance final
+        float bonus = _upgrade.BonusPerLevel * (isSwitch ? level - 1 : level);
+        bool isTip = _upgrade.Type == UpgradeType.TipChance;
+        float total = isTip ? _store.Settings.TipChance + bonus : bonus;
+        return $"{(isTip ? "" : "+")}{Mathf.RoundToInt(total * 100f)}%";
     }
 
     // Compra o próximo nível

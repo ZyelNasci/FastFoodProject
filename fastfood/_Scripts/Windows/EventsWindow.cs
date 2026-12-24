@@ -1,6 +1,6 @@
 using Godot;
 
-// Só para testes: janela colada no menu principal que começa os eventos na hora e mostra quanto falta para o próximo
+// Só para testes: tela no lugar do menu principal que começa os eventos na hora e mostra quanto falta para o próximo
 public partial class EventsWindow : AttachedWindow
 {
     private const string GroupName = "EventsWindow";
@@ -25,7 +25,7 @@ public partial class EventsWindow : AttachedWindow
         GetNode<Button>("Items/EarthquakeButton").Pressed += () => _events.Start(GameEvent.Earthquake);
     }
 
-    // Abre colada no menu principal
+    // Abre no lugar do menu principal
     public void OpenFor(MainMenuWindow menu)
     {
         AttachTo(menu);

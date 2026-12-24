@@ -8,6 +8,7 @@ script = ExtResource("1_script")
 DisplayName = "Attendant"
 Description = "Serves for you"
 LevelDescription = "+5% speed"
+Details = "A hand delivers the orders for you while the game is open. The next levels make it faster."
 Icon = ExtResource("2_icon")
 Type = 2
 BonusPerLevel = 0.05
