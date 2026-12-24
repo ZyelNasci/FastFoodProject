@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://_Sprites/Skins/Menus/Wood.png" id="3_sprite"]
+[ext_resource type="Script" path="res://_Scripts/Windows/PixelButton.cs" id="5_button"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonClose.png" id="9_close"]
+[ext_resource type="Theme" path="res://_Themes/WindowTheme.tres" id="10_theme"]
+[ext_resource type="Script" path="res://_Scripts/Windows/WindowScroll.cs" id="13_scroll"]
+
+[sub_resource type="RectangleShape2D" id="BarShape"]
+size = Vector2(144, 21)
+
+[sub_resource type="RectangleShape2D" id="BodyShape"]
+size = Vector2(145, 189)
+
+[node name="OfferWindow" type="Area2D"]
+texture_filter = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("3_sprite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -94)
+shape = SubResource("BarShape")
+
+[node name="MouseBlocker" type="Area2D" parent="."]
+position = Vector2(0, 10.5)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouseBlocker"]
+shape = SubResource("BodyShape")
+
+[node name="Title" type="Label" parent="."]
+offset_left = -68.0
+offset_top = -102.0
+offset_right = 20.0
+offset_bottom = -86.0
+theme = ExtResource("10_theme")
+text = "Shop"
+vertical_alignment = 1
+
+[node name="TopBar" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 69.0
+offset_top = -102.0
+offset_right = 69.0
+offset_bottom = -102.0
+mouse_filter = 2
+
+[node name="CloseButton" type="TextureButton" parent="TopBar"]
+layout_mode = 0
+offset_left = -15.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("9_close")
+script = ExtResource("5_button")
+
+[node name="Tabs" type="HBoxContainer" parent="."]
+offset_left = -66.0
+offset_top = -81.0
+offset_right = 66.0
+offset_bottom = -64.0
+mouse_filter = 2
+theme = ExtResource("10_theme")
+theme_override_constants/separation = 2
+
+[node name="CategoryTitle" type="Label" parent="."]
+offset_left = -66.0
+offset_top = -61.0
+offset_right = 66.0
+offset_bottom = -50.0
+theme = ExtResource("10_theme")
+text = "Main dishes"
+vertical_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+offset_left = -66.0
+offset_top = -48.0
+offset_right = 67.0
+offset_bottom = 99.0
+theme = ExtResource("10_theme")
+horizontal_scroll_mode = 0
+script = ExtResource("13_scroll")
+
+[node name="List" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 5

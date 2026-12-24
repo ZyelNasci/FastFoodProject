@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b470ncs8le233"]
 
 [ext_resource type="Script" uid="uid://dcab11v78trm6" path="res://_Scripts/Stores/FoodStore.cs" id="1_pq45k"]
-[ext_resource type="Texture2D" path="res://_Sprites/Skins/Classic.png" id="2_l7pqa"]
+[ext_resource type="Texture2D" path="res://_Sprites/Skins/Frames/Wood.png" id="2_l7pqa"]
 [ext_resource type="PackedScene" uid="uid://du2hjoqtolvvu" path="res://_Prefabs/Food.tscn" id="3_78ixw"]
 [ext_resource type="PackedScene" uid="uid://ccfitrbf1vvf4" path="res://_Prefabs/customer.tscn" id="5_78ixw"]
 [ext_resource type="FontFile" path="res://_Fonts/PixelDigital.fnt" id="6_suqe6"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://_Prefabs/StoreTopBar.tscn" id="13_topbar"]
 [ext_resource type="PackedScene" path="res://_Prefabs/MoneyPopup.tscn" id="14_popup"]
 [ext_resource type="Script" path="res://_Scripts/Stores/Attendant.cs" id="15_attendant"]
+[ext_resource type="Texture2D" path="res://_Sprites/Skins/Backgrounds/Diner.png" id="16_background"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_68vxo"]
 size = Vector2(144, 21)
@@ -20,6 +21,9 @@ size = Vector2(139, 13)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_blocker"]
 size = Vector2(145, 74)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_background"]
+size = Vector2(139, 115)
 
 [sub_resource type="LabelSettings" id="LabelSettings_suqe6"]
 font = ExtResource("6_suqe6")
@@ -33,6 +37,18 @@ FoodScene = ExtResource("3_78ixw")
 MoneyPopupScene = ExtResource("14_popup")
 Settings = ExtResource("11_settings")
 WindowSettings = ExtResource("12_window")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("16_background")
+
+[node name="MouseBlocker" type="Area2D" parent="Background"]
+position = Vector2(-0.5, -26)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/MouseBlocker"]
+shape = SubResource("RectangleShape2D_background")
 
 [node name="CustomerSpawner" type="Node2D" parent="."]
 script = ExtResource("9_spawner")
@@ -63,7 +79,7 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MouseBlocker"]
 shape = SubResource("RectangleShape2D_blocker")
 
-[node name="EarningsLabel" type="Label" parent="."]
+[node name="MoneyLabel" type="Label" parent="."]
 texture_filter = 1
 offset_left = -67.0
 offset_top = 80.0

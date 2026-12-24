@@ -6,6 +6,8 @@
 [ext_resource type="Script" path="res://_Scripts/Stores/StoreManager.cs" id="3_stores"]
 [ext_resource type="Resource" path="res://_Data/Settings/ExpansionSettings.tres" id="4_expansion"]
 [ext_resource type="PackedScene" path="res://_Prefabs/ShopWindow.tscn" id="5_shop"]
+[ext_resource type="PackedScene" path="res://_Prefabs/SkinShopWindow.tscn" id="6_skins"]
+[ext_resource type="PackedScene" path="res://_Prefabs/SettingsWindow.tscn" id="7_config"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_fgbs7")
@@ -19,4 +21,10 @@ Settings = ExtResource("4_expansion")
 position = Vector2(1000, 359)
 
 [node name="ShopWindow" parent="." instance=ExtResource("5_shop")]
+position = Vector2(1000, 359)
+
+[node name="SkinShopWindow" parent="." instance=ExtResource("6_skins")]
+position = Vector2(1000, 359)
+
+[node name="SettingsWindow" parent="." instance=ExtResource("7_config")]
 position = Vector2(1000, 359)

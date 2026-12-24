@@ -16,7 +16,7 @@
 size = Vector2(144, 21)
 
 [sub_resource type="RectangleShape2D" id="BodyShape"]
-size = Vector2(145, 109)
+size = Vector2(145, 115)
 
 [sub_resource type="StyleBoxFlat" id="MoneyPanel"]
 content_margin_left = 4.0
@@ -43,7 +43,7 @@ DefaultSizeIndex = 1
 texture = ExtResource("3_sprite")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -54)
+position = Vector2(0, -57)
 shape = SubResource("BarShape")
 
 [node name="MouseBlocker" type="Area2D" parent="."]
@@ -56,9 +56,9 @@ shape = SubResource("BodyShape")
 
 [node name="Title" type="Label" parent="."]
 offset_left = -68.0
-offset_top = -62.0
+offset_top = -65.0
 offset_right = 20.0
-offset_bottom = -46.0
+offset_bottom = -49.0
 theme = ExtResource("10_theme")
 text = "Main menu"
 vertical_alignment = 1
@@ -67,9 +67,9 @@ vertical_alignment = 1
 layout_mode = 3
 anchors_preset = 0
 offset_left = 69.0
-offset_top = -62.0
+offset_top = -65.0
 offset_right = 69.0
-offset_bottom = -62.0
+offset_bottom = -65.0
 mouse_filter = 2
 script = ExtResource("4_bar")
 
@@ -103,109 +103,50 @@ focus_mode = 0
 texture_normal = ExtResource("9_close")
 script = ExtResource("5_button")
 
-[node name="Pages" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
+[node name="Items" type="VBoxContainer" parent="."]
 offset_left = -64.0
-offset_top = -38.0
+offset_top = -41.0
 offset_right = 64.0
-offset_bottom = 56.0
+offset_bottom = 59.0
 mouse_filter = 2
 theme = ExtResource("10_theme")
-
-[node name="Main" type="VBoxContainer" parent="Pages"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="Money" type="PanelContainer" parent="Pages/Main"]
+[node name="Money" type="PanelContainer" parent="Items"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("MoneyPanel")
 
-[node name="Label" type="Label" parent="Pages/Main/Money"]
+[node name="Label" type="Label" parent="Items/Money"]
 layout_mode = 2
 text = "$ 0"
 label_settings = SubResource("MoneyLabel")
 
-[node name="NewStoreButton" type="Button" parent="Pages/Main"]
+[node name="NewStoreButton" type="Button" parent="Items"]
 layout_mode = 2
 focus_mode = 0
 text = "New store"
 alignment = 0
 script = ExtResource("6_text")
 
-[node name="SettingsButton" type="Button" parent="Pages/Main"]
+[node name="SkinsButton" type="Button" parent="Items"]
+layout_mode = 2
+focus_mode = 0
+text = "Skins"
+alignment = 0
+script = ExtResource("6_text")
+
+[node name="SettingsButton" type="Button" parent="Items"]
 layout_mode = 2
 focus_mode = 0
 text = "Settings"
 alignment = 0
 script = ExtResource("6_text")
 
-[node name="QuitButton" type="Button" parent="Pages/Main"]
+[node name="QuitButton" type="Button" parent="Items"]
 layout_mode = 2
 focus_mode = 0
 text = "Quit"
-alignment = 0
-script = ExtResource("6_text")
-
-[node name="Settings" type="VBoxContainer" parent="Pages"]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-theme_override_constants/separation = 4
-
-[node name="AlwaysOnTopButton" type="Button" parent="Pages/Settings"]
-layout_mode = 2
-focus_mode = 0
-text = "Always on top: On"
-alignment = 0
-script = ExtResource("6_text")
-
-[node name="ResetButton" type="Button" parent="Pages/Settings"]
-layout_mode = 2
-focus_mode = 0
-text = "Reset progress"
-alignment = 0
-script = ExtResource("6_text")
-
-[node name="BackButton" type="Button" parent="Pages/Settings"]
-layout_mode = 2
-focus_mode = 0
-text = "Back"
-alignment = 0
-script = ExtResource("6_text")
-
-[node name="ConfirmReset" type="VBoxContainer" parent="Pages"]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-theme_override_constants/separation = 4
-
-[node name="Label" type="Label" parent="Pages/ConfirmReset"]
-layout_mode = 2
-text = "Erase all progress?"
-
-[node name="EraseButton" type="Button" parent="Pages/ConfirmReset"]
-layout_mode = 2
-focus_mode = 0
-text = "Yes, erase"
-alignment = 0
-script = ExtResource("6_text")
-
-[node name="CancelButton" type="Button" parent="Pages/ConfirmReset"]
-layout_mode = 2
-focus_mode = 0
-text = "Cancel"
 alignment = 0
 script = ExtResource("6_text")
 

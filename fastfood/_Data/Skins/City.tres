@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/SkinData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://_Sprites/Skins/Backgrounds/City.png" id="2_texture"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "City"
+Category = 1
+Texture = ExtResource("2_texture")
+UnlockPrice = 5000

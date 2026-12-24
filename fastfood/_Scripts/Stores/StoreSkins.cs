@@ -3,69 +3,62 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-// Skins compradas de uma barraca, e qual está em uso
+// Skins em uso numa barraca, uma de cada categoria
 public class StoreSkins
 {
-    private const string OwnedKey = "owned_skins";
-    private const string EquippedKey = "equipped_skin";
+    private const string EquippedKey = "equipped_skins";
 
-    // Avisa que uma skin foi comprada ou trocada
+    // Avisa que uma skin foi trocada
     public event Action Changed;
 
-    // Skin em uso
-    public SkinData Equipped { get; private set; }
+    // Skins em uso
+    public IEnumerable<SkinData> Equipped => _equipped.Values;
 
-    private readonly HashSet<SkinData> _owned = new();
-    private readonly MoneyManager _money;
+    private readonly Dictionary<SkinCategory, SkinData> _equipped = new();
+    private readonly SkinManager _manager;
 
-    // Guarda de onde sai o dinheiro
-    public StoreSkins(MoneyManager money)
+    // Guarda quem sabe quais skins foram compradas
+    public StoreSkins(SkinManager manager)
     {
-        _money = money;
+        _manager = manager;
     }
 
-    // Diz se a skin já foi comprada
-    public bool IsOwned(SkinData skin)
+    // Devolve a skin em uso de uma categoria, ou nulo
+    public SkinData GetEquipped(SkinCategory category)
     {
-        return _owned.Contains(skin);
+        return _equipped.GetValueOrDefault(category);
     }
 
-    // Compra a skin e já usa ela. Não faz nada sem dinheiro
-    public void TryBuy(SkinData skin)
+    // Diz se a skin está em uso nesta barraca
+    public bool IsEquipped(SkinData skin)
     {
-        if (IsOwned(skin) || !_money.TrySpend(skin.UnlockPrice)) return;
-
-        _owned.Add(skin);
-        Equip(skin);
+        return GetEquipped(skin.Category) == skin;
     }
 
-    // Passa a usar uma skin já comprada
+    // Passa a usar uma skin já comprada, no lugar da outra da mesma categoria
     public void Equip(SkinData skin)
     {
-        if (!IsOwned(skin) || Equipped == skin) return;
+        if (!_manager.IsOwned(skin) || IsEquipped(skin)) return;
 
-        Equipped = skin;
+        _equipped[skin.Category] = skin;
         Changed?.Invoke();
     }
 
-    // Lê as skins do save. As de preço 0 toda barraca já tem
+    // Lê do save as skins em uso. Sem nada salvo, usa a mais barata de cada categoria
     public void Load(ConfigFile data, string section, IEnumerable<SkinData> skins)
     {
-        string[] owned = data.GetValue(section, OwnedKey, Array.Empty<string>()).AsStringArray();
-        string equipped = data.GetValue(section, EquippedKey, "").AsString();
+        string[] equipped = data.GetValue(section, EquippedKey, Array.Empty<string>()).AsStringArray();
 
-        foreach (SkinData skin in skins.Where(skin => skin.UnlockPrice == 0 || owned.Contains(skin.Id)))
+        foreach (SkinData skin in skins.Where(_manager.IsOwned))
         {
-            _owned.Add(skin);
-            if (Equipped == null || skin.Id == equipped)
-                Equipped = skin;
+            if (equipped.Contains(skin.Id) || !_equipped.ContainsKey(skin.Category))
+                _equipped[skin.Category] = skin;
         }
     }
 
-    // Escreve as skins no save
+    // Escreve no save as skins em uso
     public void Save(ConfigFile data, string section)
     {
-        data.SetValue(section, OwnedKey, _owned.Select(skin => skin.Id).ToArray());
-        data.SetValue(section, EquippedKey, Equipped?.Id ?? "");
+        data.SetValue(section, EquippedKey, _equipped.Values.Select(skin => skin.Id).ToArray());
     }
 }

@@ -1,4 +1,6 @@
 using Godot;
+using System.Collections.Generic;
+using System.Linq;
 
 // Cria as barracas que o jogador tem e vende as novas. Fica na cena principal, ao lado das janelas
 public partial class StoreManager : Node
@@ -15,11 +17,8 @@ public partial class StoreManager : Node
     /// <summary>Preços e limite de barracas.</summary>
     [Export] public ExpansionSettings Settings { get; private set; }
 
-    /// <summary>Onde a primeira barraca aparece.</summary>
+    /// <summary>Onde a primeira barraca aparece. As novas procuram um espaço livre ao lado das outras.</summary>
     [Export] public Vector2 FirstPosition { get; private set; } = new(823, 359);
-
-    /// <summary>Distância entre uma barraca nova e a anterior.</summary>
-    [Export] public Vector2 Spacing { get; private set; } = new(156, 0);
 
     // Quantas barracas o jogador tem
     public int Count { get; private set; }
@@ -62,19 +61,51 @@ public partial class StoreManager : Node
     {
         if (!CanAddStore || !_money.TrySpend(NextPrice)) return;
 
-        CreateStore(Count);
+        FoodStore store = CreateStore(Count);
+        store.DragTo(FindFreePosition(store));
         Count++;
         EmitSignal(SignalName.CountChanged);
     }
 
     // Cria a barraca de número index, começando em 0
-    private void CreateStore(int index)
+    private FoodStore CreateStore(int index)
     {
         var store = StoreScene.Instantiate<FoodStore>();
         store.SaveId = $"store_{index + 1}";
         store.Name = $"Store{index + 1}";
-        store.Position = FirstPosition + Spacing * index;
+        store.Position = FirstPosition;
         GetParent().AddChild(store);
+        return store;
+    }
+
+    // Procura um espaço livre encostado em outra barraca: à direita, à esquerda, embaixo e em cima.
+    // Se não houver, ela fica na posição inicial
+    private Vector2 FindFreePosition(FoodStore newStore)
+    {
+        Rect2 window = newStore.SnapRect;
+        var screen = new Rect2(Vector2.Zero, newStore.GetViewportRect().Size);
+        List<Rect2> others = GetTree().GetNodesInGroup(FoodStore.GroupName).OfType<FoodStore>()
+            .Where(store => store != newStore).Select(store => store.SnapRect).ToList();
+
+        foreach (Rect2 other in others)
+        {
+            Vector2[] corners =
+            {
+                new(other.End.X, other.Position.Y),
+                new(other.Position.X - window.Size.X, other.Position.Y),
+                new(other.Position.X, other.End.Y),
+                new(other.Position.X, other.Position.Y - window.Size.Y)
+            };
+
+            foreach (Vector2 corner in corners)
+            {
+                var area = new Rect2(corner, window.Size);
+                if (screen.Encloses(area) && !others.Any(rect => rect.Intersects(area)))
+                    return newStore.GlobalPosition + corner - window.Position;
+            }
+        }
+
+        return newStore.GlobalPosition;
     }
 
     // Guarda quantas barracas o jogador tem

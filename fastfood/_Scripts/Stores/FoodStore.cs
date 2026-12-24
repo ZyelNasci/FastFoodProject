@@ -2,10 +2,12 @@ using Godot;
 using System.Collections.Generic;
 using System.Linq;
 
-// Uma barraca. Guarda as comidas compradas, abastece o balcão, recebe os clientes e soma o próprio faturamento
+// Uma barraca. Guarda as comidas compradas, abastece o balcão e recebe os clientes
 public partial class FoodStore : FloatingWindow
 {
-    private const string EarningsKey = "earnings";
+    // Grupo com todas as barracas da cena
+    public const string GroupName = "Stores";
+
     private const string OwnedKey = "owned_foods";
     private const string EquippedKey = "equipped_foods";
 
@@ -21,9 +23,6 @@ public partial class FoodStore : FloatingWindow
     /// <summary>Ajustes de tempo e de pedido desta barraca.</summary>
     [Export] public StoreSettings Settings { get; private set; }
 
-    // Quanto esta barraca já faturou
-    public double Earnings { get; private set; }
-
     // Onde ficam as comidas que estão na barraca, atrás da barra de cima
     public Node2D FoodContainer { get; private set; }
 
@@ -37,12 +36,15 @@ public partial class FoodStore : FloatingWindow
     // Comidas desta barraca que ainda não foram entregues
     public IReadOnlyCollection<Food> CounterFoods => _foods.Values;
 
+    // Área usada no encaixe: só a parte visível da janela, com metade do espaço entre lojas em volta
+    public Rect2 SnapRect => VisibleRect.Grow(WindowSettings.SnapGap / 2f);
+
     private readonly HashSet<FoodData> _owned = new();
     private readonly Dictionary<FoodCategory, FoodData> _equipped = new();
     private readonly Dictionary<FoodCategory, Food> _foods = new();
     private MoneyManager _money;
     private CustomerSpawner _spawner;
-    private Label _earningsLabel;
+    private Label _moneyLabel;
 
     // Altura, dentro da barraca, em que o balcão esconde o que cai
     private float CounterLineY => GetNode<Node2D>("CounterLine").Position.Y;
@@ -51,20 +53,41 @@ public partial class FoodStore : FloatingWindow
     public override void _Ready()
     {
         base._Ready();
+        AddToGroup(GroupName);
         _money = GetNode<MoneyManager>("/root/MoneyManager");
-        _earningsLabel = GetNode<Label>("EarningsLabel");
+        _moneyLabel = GetNode<Label>("MoneyLabel");
         _spawner = GetNode<CustomerSpawner>("CustomerSpawner");
         FoodContainer = GetNode<Node2D>("Foods");
-        Earnings = SaveManager.Data.GetValue(SaveSection, EarningsKey, 0.0).AsDouble();
-        UpdateEarningsLabel();
 
         var catalog = GetNode<ContentCatalog>("/root/ContentCatalog");
         LoadFoods(catalog.Foods);
         LoadUpgradesAndSkins(catalog);
         RefillCounter();
 
+        UpdateMoneyLabel(_money.Total);
+        _money.TotalChanged += UpdateMoneyLabel;
         _spawner.OrderFinished += OnOrderFinished;
         _spawner.Open(_equipped.Values, Settings);
+    }
+
+    // Deixa de acompanhar o dinheiro ao sair da cena
+    public override void _ExitTree()
+    {
+        base._ExitTree();
+        _money.TotalChanged -= UpdateMoneyLabel;
+    }
+
+    // Ao ser arrastada, encaixa nas barracas próximas
+    public override void DragTo(Vector2 target)
+    {
+        if (IsBeingMoved)
+        {
+            var others = GetTree().GetNodesInGroup(GroupName).OfType<FoodStore>().Where(store => store != this).Select(store => store.SnapRect);
+            var window = new Rect2(SnapRect.Position + target - GlobalPosition, SnapRect.Size);
+            target += WindowSnapper.Snap(window, others, WindowSettings.SnapDistance) - window.Position;
+        }
+
+        base.DragTo(target);
     }
 
     // Diz se a comida já foi comprada para esta barraca
@@ -110,11 +133,10 @@ public partial class FoodStore : FloatingWindow
         return System.Math.Round(food.Price * (1.0 + Upgrades.GetBonus(UpgradeType.SalePrice)), System.MidpointRounding.AwayFromZero);
     }
 
-    // Guarda também o faturamento e as compras
+    // Guarda também as compras
     protected override void WriteSave(ConfigFile data)
     {
         base.WriteSave(data);
-        data.SetValue(SaveSection, EarningsKey, Earnings);
         data.SetValue(SaveSection, OwnedKey, _owned.Select(food => food.Id).ToArray());
         data.SetValue(SaveSection, EquippedKey, _equipped.Values.Select(food => food.Id).ToArray());
         Upgrades.Save(data, SaveSection);
@@ -153,11 +175,11 @@ public partial class FoodStore : FloatingWindow
         Upgrades.Changed += OnShopChanged;
         ApplyUpgrades();
 
-        Skins = new StoreSkins(_money);
+        Skins = new StoreSkins(GetNode<SkinManager>("/root/SkinManager"));
         Skins.Load(SaveManager.Data, SaveSection, catalog.Skins);
-        Skins.Changed += ApplySkin;
+        Skins.Changed += ApplySkins;
         Skins.Changed += OnShopChanged;
-        ApplySkin();
+        ApplySkins();
     }
 
     // Aplica a velocidade em que os clientes chegam
@@ -166,11 +188,14 @@ public partial class FoodStore : FloatingWindow
         _spawner.DelayMultiplier = Mathf.Max(1f - Upgrades.GetBonus(UpgradeType.CustomerSpeed), 0f);
     }
 
-    // Troca a imagem da janela pela da skin em uso
-    private void ApplySkin()
+    // Põe na janela a moldura e o fundo em uso
+    private void ApplySkins()
     {
-        if (Skins.Equipped != null)
-            Sprite.Texture = Skins.Equipped.Texture;
+        foreach (SkinData skin in Skins.Equipped)
+        {
+            Sprite2D target = skin.Category == SkinCategory.Frame ? Sprite : GetNode<Sprite2D>("Background");
+            target.Texture = skin.Texture;
+        }
     }
 
     // Avisa o Shop e salva
@@ -221,12 +246,10 @@ public partial class FoodStore : FloatingWindow
         customer.FinishItem();
     }
 
-    // Soma um valor no faturamento da barraca e no dinheiro do jogador, e mostra ele subindo do balcão
+    // Soma um valor no dinheiro do jogador, e mostra ele subindo do balcão
     private void Earn(double value, float x)
     {
-        Earnings += value;
         _money.Add(value);
-        UpdateEarningsLabel();
 
         var popup = MoneyPopupScene.Instantiate<MoneyPopup>();
         AddChild(popup);
@@ -241,9 +264,9 @@ public partial class FoodStore : FloatingWindow
         tween.TweenCallback(Callable.From(RefillCounter));
     }
 
-    // Mostra o faturamento da barraca
-    private void UpdateEarningsLabel()
+    // Mostra o dinheiro total do jogador, que é o mesmo em todas as barracas
+    private void UpdateMoneyLabel(double total)
     {
-        _earningsLabel.Text = MoneyManager.Format(Earnings);
+        _moneyLabel.Text = MoneyManager.Format(total);
     }
 }

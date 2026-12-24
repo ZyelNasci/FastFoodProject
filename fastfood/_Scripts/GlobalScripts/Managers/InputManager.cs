@@ -3,10 +3,16 @@ using Godot;
 // Autoload. Teclas que valem no jogo inteiro
 public partial class InputManager : Node
 {
-    // Abre ou fecha o menu principal no Esc
+    // Atalho de teste: dá dinheiro a cada aperto. Tirar antes de lançar o jogo
+    private const Key TestMoneyKey = Key.F7;
+    private const double TestMoneyAmount = 200;
+
+    // Trata o Esc, que abre ou fecha o menu principal, e o atalho de teste
     public override void _UnhandledInput(InputEvent @event)
     {
         if (@event.IsActionPressed("ui_cancel"))
             MainMenuWindow.Find(GetTree())?.Toggle();
+        else if (@event is InputEventKey { Pressed: true, Echo: false, Keycode: TestMoneyKey })
+            GetNode<MoneyManager>("/root/MoneyManager").Add(TestMoneyAmount);
     }
 }

@@ -72,7 +72,7 @@ content_margin_left = 4.0
 content_margin_top = 1.0
 content_margin_right = 4.0
 content_margin_bottom = 1.0
-bg_color = Color(0.17, 0.09, 0.145, 1)
+bg_color = Color(0.173, 0.102, 0.094, 1)
 anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="TabNormal"]
@@ -80,7 +80,7 @@ content_margin_left = 3.0
 content_margin_top = 2.0
 content_margin_right = 3.0
 content_margin_bottom = 2.0
-bg_color = Color(0.17, 0.09, 0.145, 1)
+bg_color = Color(0.173, 0.102, 0.094, 1)
 anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="TabHover"]
@@ -88,7 +88,7 @@ content_margin_left = 3.0
 content_margin_top = 2.0
 content_margin_right = 3.0
 content_margin_bottom = 2.0
-bg_color = Color(0.42, 0.27, 0.37, 1)
+bg_color = Color(0.478, 0.29, 0.188, 1)
 anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="TabSelected"]
@@ -96,7 +96,7 @@ content_margin_left = 3.0
 content_margin_top = 2.0
 content_margin_right = 3.0
 content_margin_bottom = 2.0
-bg_color = Color(0.68, 0.5, 0.25, 1)
+bg_color = Color(0.753, 0.486, 0.267, 1)
 anti_aliasing = false
 
 [resource]

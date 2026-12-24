@@ -8,10 +8,10 @@ public partial class Draggable : Area2D
 
     public bool IsDragging { get; private set; }
 
-    protected Sprite2D Sprite { get; private set; }
+    protected internal Sprite2D Sprite { get; private set; }
 
     // Metade do tamanho da imagem na tela, já com a escala
-    public Vector2 HalfSize => Sprite.Texture == null ? Vector2.Zero : Sprite.Texture.GetSize() * Sprite.GlobalScale.Abs() * 0.5f;
+    public virtual Vector2 HalfSize => Sprite.Texture == null ? Vector2.Zero : Sprite.Texture.GetSize() * Sprite.GlobalScale.Abs() * 0.5f;
 
     // Guarda a imagem do objeto
     public override void _Ready()
@@ -35,7 +35,7 @@ public partial class Draggable : Area2D
     }
 
     // Move o objeto até a posição pedida, sem deixar ele sair da tela
-    public void DragTo(Vector2 target)
+    public virtual void DragTo(Vector2 target)
     {
         Vector2 screenSize = GetViewportRect().Size;
         Vector2 min = HalfSize;

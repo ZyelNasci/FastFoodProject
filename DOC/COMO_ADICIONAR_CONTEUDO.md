@@ -16,8 +16,12 @@ Nada disto precisa de código. Os caminhos são a partir da pasta `fastfood`.
 - O tempo entre as entregas do Atendente fica no nó `Attendant` da `_Prefabs/StoreFood.tscn`.
 
 ## Skin nova
-1. Copie `_Sprites/Skins/Classic.png` e mude as cores, sem mudar o tamanho nem as áreas transparentes.
-2. Em `_Data/Skins`, crie um Resource do tipo `SkinData` com nome, imagem e preço. Ela aparece sozinha no Shop.
+1. Faça um PNG de 148 x 211, do tamanho da janela:
+   - **Moldura:** copie `_Sprites/Skins/Frames/Wood.png` e mude o desenho, sem mudar as áreas transparentes.
+   - Toda moldura pede também a versão para as janelas de compras, de 148 x 210. Copie `_Sprites/Skins/Menus/Wood.png` e ponha em `MenuTexture`. Sem ela, a janela fica de madeira.
+   - **Background:** copie `_Sprites/Skins/Backgrounds/Diner.png`. Deixe o centro calmo, porque o cliente fica ali.
+2. Em `_Data/Skins`, crie um Resource do tipo `SkinData` com nome, `Category`, imagem e preço. Ela aparece sozinha na janela de skins do menu principal.
+3. Com `UnlockPrice` 0, ela já vem com o jogo. Não renomeie o arquivo depois de lançar: o save usa o nome dele.
 
 ## Aparência dos clientes
 Os clientes são sorteados. As peças e cores ficam em `_Data/Customers/CustomerAppearance.tres`.
@@ -32,10 +36,10 @@ Os clientes são sorteados. As peças e cores ficam em `_Data/Customers/Customer
 Tempo entre clientes, tamanho máximo do pedido e tempo de reposição ficam em `_Data/Settings/StoreSettings.tres`.
 
 ## Barracas
-O preço e o limite de barracas ficam em `_Data/Settings/ExpansionSettings.tres`. A posição das novas fica no nó `StoreManager` da `_Scenes/Main_Scene.tscn`.
+O preço e o limite de barracas ficam em `_Data/Settings/ExpansionSettings.tres`. A posição da primeira fica no nó `StoreManager` da `_Scenes/Main_Scene.tscn`.
 
 ## Tamanhos da janela
-Ficam em `_Data/Settings/WindowSettings.tres`, do menor para o maior.
+Ficam em `_Data/Settings/WindowSettings.tres`, do menor para o maior. No mesmo arquivo, `SnapDistance` é a distância do encaixe entre lojas, e 0 desliga. `SnapGap` é o espaço que fica entre elas. O contorno dos tamanhos maiores se ajusta sozinho a ele.
 
 ## Categoria de comida nova (precisa de código)
 1. Adicione o nome no fim de `_Scripts/Data/FoodCategory.cs`.
@@ -52,8 +56,10 @@ Ficam em `_Data/Settings/WindowSettings.tres`, do menor para o maior.
 - Para ele cair, adicione um nó filho com o script `FallBehaviour`.
 
 ## Janela nova (precisa de código)
-- Herde de `PopupWindow` se ela abre e fecha, ou de `FloatingWindow` se fica sempre aberta, e ponha a barra `WindowTopBar`. Use `_Prefabs/MainMenuWindow.tscn` como modelo.
-- Preencha o `SaveId` com um nome que nenhuma outra janela usa.
+- Herde de `PopupWindow` se ela abre e fecha, de `AttachedWindow` se abre colada em outra, ou de `FloatingWindow` se fica sempre aberta, e ponha a barra `WindowTopBar`. Use `_Prefabs/MainMenuWindow.tscn` como modelo.
+- Para uma janela com abas e lista, herde de `OfferWindow` e use `_Prefabs/SkinShopWindow.tscn` como modelo.
+- Preencha o `SaveId` com um nome que nenhuma outra janela usa. As coladas não precisam.
+- Uma `AttachedWindow` abre com `AttachTo` e não usa a barra `WindowTopBar`. Use `_Prefabs/SettingsWindow.tscn` como modelo.
 - Para salvar algo a mais, sobrescreva o `WriteSave` e chame `SaveManager.RequestSave()` quando o valor mudar.
 
 ## Camadas de física
@@ -61,3 +67,8 @@ Ficam em `_Data/Settings/WindowSettings.tres`, do menor para o maior.
 - `Ground`: onde a comida pousa.
 - `MouseBlocker`: não é arrastado, mas segura o clique para ele não atravessar a janela.
 - `Customer`: a cabeça do cliente, onde a comida é entregue.
+
+## Parte nova no menu da loja (precisa de código)
+1. Adicione o nome em `_Scripts/Windows/Shop/ShopSection.cs`.
+2. Crie uma aba que herda de `StoreTab`, com esse valor em `Section`, e ponha em `Tabs` na `_Prefabs/ShopWindow.tscn`.
+3. Em `_Prefabs/StoreTopBar.tscn`, duplique uma opção do `Menu` e ligue ela no `StoreTopBar.cs`.

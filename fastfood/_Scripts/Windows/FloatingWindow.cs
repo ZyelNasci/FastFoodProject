@@ -6,13 +6,19 @@ public partial class FloatingWindow : Draggable
     private const string PositionKey = "position";
     private const string SizeKey = "size";
 
+    // Cor do contorno das molduras
+    private static readonly Color RimColor = new("2a1420");
+
     // Avisa que o tamanho mudou
     [Signal] public delegate void ResizedEventHandler();
+
+    // Avisa que uma janela foi colada nesta, ou saiu
+    [Signal] public delegate void AttachedChangedEventHandler();
 
     /// <summary>Tamanhos que a janela pode ter.</summary>
     [Export] public WindowSettings WindowSettings { get; private set; }
 
-    /// <summary>Nome desta janela no save. Precisa ser diferente para cada janela.</summary>
+    /// <summary>Nome desta janela no save. Precisa ser diferente para cada janela. As janelas coladas não usam.</summary>
     [Export] public string SaveId { get; set; } = "";
 
     /// <summary>Tamanho em que a janela aparece na primeira vez: 0 é o menor.</summary>
@@ -21,21 +27,53 @@ public partial class FloatingWindow : Draggable
     // Posição do tamanho atual na lista de tamanhos
     public int SizeIndex { get; private set; }
 
+    // Janela colada nesta, ou nulo
+    public AttachedWindow Attached { get; private set; }
+
+    // Metade do tamanho da janela na tela, com o contorno extra
+    public override Vector2 HalfSize => base.HalfSize + Vector2.One * GetRim(Scale.X);
+
+    // Parte da janela que se vê na tela, sem as bordas vazias da imagem e com o contorno extra
+    public Rect2 VisibleRect => new Rect2(GlobalPosition - base.HalfSize + _visibleArea.Position * Scale, _visibleArea.Size * Scale).Grow(GetRim(Scale.X));
+
     protected SaveManager SaveManager { get; private set; }
 
     // Seção desta janela no save
     protected string SaveSection => "window_" + SaveId;
 
+    // Diz se o lugar e o tamanho ficam salvos
+    protected virtual bool RemembersPlace => true;
+
+    // Diz se o jogador está arrastando esta janela, ou a que está colada nela
+    protected bool IsBeingMoved => IsDragging || Attached is { IsDragging: true };
+
+    private Rect2 _visibleArea;
+
     // Volta para o lugar e o tamanho salvos
     public override void _Ready()
     {
         base._Ready();
+        _visibleArea = Sprite.Texture.GetImage().GetUsedRect();
+        if (!RemembersPlace) return;
+
         if (SaveId == "")
             GD.PushError($"A janela '{Name}' está sem SaveId.");
 
         int savedSize = SaveManager.Data.GetValue(SaveSection, SizeKey, DefaultSizeIndex).AsInt32();
         SetSizeIndex(Mathf.Clamp(savedSize, 0, WindowSettings.Scales.Length - 1));
         DragTo(SaveManager.Data.GetValue(SaveSection, PositionKey, GlobalPosition).AsVector2());
+    }
+
+    // Desenha o contorno extra atrás da janela, com os cantos arredondados iguais aos da imagem
+    public override void _Draw()
+    {
+        float rim = GetRim(Scale.X) / Scale.X;
+        if (rim <= 0f) return;
+
+        Rect2 area = new(_visibleArea.Position - Sprite.Texture.GetSize() / 2f, _visibleArea.Size);
+        DrawRect(area.GrowIndividual(-3f, 0f, -3f, 0f).Grow(rim), RimColor);
+        DrawRect(area.Grow(-1f).Grow(rim), RimColor);
+        DrawRect(area.GrowIndividual(0f, -3f, 0f, -3f).Grow(rim), RimColor);
     }
 
     // Passa a participar do save
@@ -51,6 +89,13 @@ public partial class FloatingWindow : Draggable
         SaveManager.Saving -= WriteSave;
     }
 
+    // Ao pegar a janela, a que está colada também vem para a frente
+    public override void StartDragging()
+    {
+        base.StartDragging();
+        Attached?.MoveToFront();
+    }
+
     // Salva o lugar novo ao terminar o arrasto
     public override void StopDragging()
     {
@@ -58,24 +103,52 @@ public partial class FloatingWindow : Draggable
         SaveManager.RequestSave();
     }
 
-    // Diz se dá para ir para o tamanho vizinho (-1 = menor, 1 = maior) sem passar da tela
+    // Move a janela e leva junto a que está colada
+    public override void DragTo(Vector2 target)
+    {
+        base.DragTo(Attached?.MakeRoom(target) ?? target);
+
+        // O canto fica sempre num pixel inteiro, para os espaços entre as janelas saírem iguais
+        Vector2 half = base.HalfSize;
+        GlobalPosition = (GlobalPosition - half).Round() + half;
+        Attached?.FollowHost();
+    }
+
+    // Troca a janela colada nesta. Só a própria AttachedWindow deve usar
+    public void SetAttached(AttachedWindow window)
+    {
+        Attached = window;
+        EmitSignal(SignalName.AttachedChanged);
+    }
+
+    // Diz se dá para ir para o tamanho vizinho (-1 = menor, 1 = maior) sem passar da tela, contando a janela colada
     public bool CanStepSize(int direction)
     {
         int index = SizeIndex + direction;
         if (index < 0 || index >= WindowSettings.Scales.Length) return false;
+        if (direction < 0) return true;
 
-        Vector2 size = Sprite.Texture.GetSize() * WindowSettings.Scales[index];
+        float scale = WindowSettings.Scales[index];
+        Vector2 rims = Vector2.One * GetRim(scale) * 2f;
+        Vector2 size = Sprite.Texture.GetSize() * scale + rims;
+        if (Attached != null)
+        {
+            Vector2 other = Attached.Sprite.Texture.GetSize() * scale + rims;
+            size = new Vector2(size.X + WindowSettings.SnapGap + other.X, Mathf.Max(size.Y, other.Y));
+        }
+
         Vector2 screen = GetViewportRect().Size;
-        return direction < 0 || (size.X <= screen.X && size.Y <= screen.Y);
+        return size.X <= screen.X && size.Y <= screen.Y;
     }
 
-    // Vai para o tamanho vizinho, mantendo o ponto âncora no mesmo lugar da tela
+    // Vai para o tamanho vizinho, mantendo o ponto âncora no mesmo lugar da tela. A janela colada muda junto
     public void StepSize(int direction, Vector2 anchor)
     {
         if (!CanStepSize(direction)) return;
 
         Vector2 localAnchor = ToLocal(anchor);
         SetSizeIndex(SizeIndex + direction);
+        Attached?.MatchSize(this);
         DragTo(GlobalPosition + anchor - ToGlobal(localAnchor));
 
         OnResized();
@@ -94,6 +167,8 @@ public partial class FloatingWindow : Draggable
     // Escreve o que esta janela precisa guardar
     protected virtual void WriteSave(ConfigFile data)
     {
+        if (!RemembersPlace) return;
+
         data.SetValue(SaveSection, PositionKey, GlobalPosition);
         data.SetValue(SaveSection, SizeKey, SizeIndex);
     }
@@ -103,10 +178,18 @@ public partial class FloatingWindow : Draggable
     {
     }
 
+    // Espessura, em pixels da tela, do contorno extra de cada tamanho. Com ele, uma janela 2x fica do tamanho exato de
+    // 2 janelas 1x mais o espaço entre elas, uma 3x do tamanho de 3, e assim por diante
+    private float GetRim(float scale)
+    {
+        return WindowSettings.SnapGap * (scale - 1f) / 2f;
+    }
+
     // Aplica um tamanho da lista
     private void SetSizeIndex(int index)
     {
         SizeIndex = index;
         Scale = Vector2.One * WindowSettings.Scales[index];
+        QueueRedraw();
     }
 }
