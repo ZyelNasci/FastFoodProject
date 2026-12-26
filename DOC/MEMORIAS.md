@@ -3,6 +3,8 @@
 Registro de decisões e combinados. Mais recente no topo.
 
 ## 2026-12-26
+- Combinado: a versão da build tem quatro números: lançamento, demo, produção e versão. A build principal atual é a 0.0.1.0. Substitui a numeração de três números que começava em 0.1.0.
+- Combinado: o de produção sobe a cada build principal, e o de versão, a cada build de teste. Quando um número sobe, os que vêm depois dele voltam a zero: depois da principal 0.0.1.0 vem o teste 0.0.1.1, e a próxima principal é a 0.0.2.0. A pasta de cada build de teste começa com o número, como `Builds/TestesBuild/0.0.1.1_Nome/`.
 - Combinado: as builds passam a ter número de versão.
 - Decidido pelo Claude: a numeração começa em 0.1.0, e o 1.0.0 fica para o lançamento. O número do meio sobe a cada build principal e zera o último, que sobe a cada build de teste: depois da principal 0.1.0 vem o teste 0.1.1, e a próxima principal é a 0.2.0.
 - Decidido pelo Claude: o número fica no `config/version` do `fastfood/project.godot` e muda antes de exportar. O Godot copia ele para as propriedades do `.exe`. A pasta de cada build de teste começa com o número, como `Builds/TestesBuild/0.1.1_Nome/`. As pastas antigas ficam sem número.
