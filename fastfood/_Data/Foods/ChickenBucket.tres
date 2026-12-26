@@ -8,5 +8,5 @@ script = ExtResource("1_script")
 DisplayName = "Chicken bucket"
 Category = 0
 Texture = ExtResource("2_texture")
-Price = 57
-UnlockPrice = 13000
+Price = 80
+UnlockPrice = 16000

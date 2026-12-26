@@ -49,10 +49,13 @@ public partial class FoodStore : FloatingWindow
     public StoreUpgrades Upgrades { get; private set; }
     public StoreSkins Skins { get; private set; }
 
+    // Moldura do menu que abre ao lado desta barraca, igual à dela. Nulo se a skin não tem uma
+    public Texture2D MenuFrame => Skins.GetEquipped(SkinCategory.Frame)?.MenuTexture;
+
     // Faturamento, vendas e clientes desta barraca
     public StoreStats Stats { get; } = new();
 
-    // Menus só desta barraca, que abrem por cima dela
+    // Menus só desta barraca, que abrem ao lado ou por cima dela
     public ShopWindow Shop { get; private set; }
     public StatsWindow StatsMenu { get; private set; }
 
@@ -132,11 +135,11 @@ public partial class FoodStore : FloatingWindow
         PixelBurst.Play(GetParent(), BurstType.Confetti, GlobalPosition, scale: Scale.X);
     }
 
-    // Soma um valor no dinheiro desta barraca, e o mesmo valor na segunda moeda
+    // Soma um valor no dinheiro desta barraca, e a parte dos Royalties no menu principal
     public void AddMoney(double value)
     {
         Money.Add(value);
-        _money.Coins.Add(value);
+        _money.AddRoyalties(value);
     }
 
     // Diz se a comida já foi comprada para esta barraca

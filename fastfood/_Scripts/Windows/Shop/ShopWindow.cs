@@ -2,14 +2,18 @@ using Godot;
 using System.Collections.Generic;
 using System.Linq;
 
-// Menu de compras de uma barraca, que cai da barra dela como um dropdown. Cada barraca tem o seu. Mostra uma parte por vez: comidas, upgrades ou skins
+// Menu de compras de uma barraca, que abre ao lado dela, ou por cima sem espaço. Cada barraca tem o seu. Mostra uma parte por vez: comidas, upgrades ou skins
 public partial class ShopWindow : OfferWindow
 {
-    // Sem abas, o título fica no lugar delas
-    protected override float TopWithoutTabs => _title.OffsetBottom + 2f;
+    // No painel sem abas, o título fica no lugar delas
+    protected override float TopWithoutTabs => IsOver ? _title.OffsetBottom + 2f : base.TopWithoutTabs;
+
+    // A moldura combina com a da barraca
+    protected override Texture2D SideTexture => _store.MenuFrame ?? base.SideTexture;
 
     private FoodStore _store;
     private Label _title;
+    private bool _hasTabs;
 
     // Diz de qual barraca é este menu. Chamado antes de entrar na cena
     public void Setup(FoodStore store)
@@ -30,21 +34,21 @@ public partial class ShopWindow : OfferWindow
         if (_store.OpenSection == section)
             Close();
         else
-            OpenOver(section);
+            OpenSection(section);
     }
 
     // Abre uma parte do Shop
-    public void OpenOver(ShopSection section)
+    public void OpenSection(ShopSection section)
     {
         if (_store.OpenSection == null)
         {
-            _store.ShopChanged += RefreshItems;
+            _store.ShopChanged += OnShopChanged;
             _store.Money.Changed += OnMoneyChanged;
         }
 
         var tabs = GetTabs(section).ToList();
         _title.Text = section.ToString();
-        _title.Visible = tabs.Count == 1;
+        _hasTabs = tabs.Count > 1;
         ShowTabs(tabs);
         AttachTo(_store);
         _store.SetOpenSection(section);
@@ -56,7 +60,7 @@ public partial class ShopWindow : OfferWindow
         base.Close();
         if (_store.OpenSection == null) return;
 
-        _store.ShopChanged -= RefreshItems;
+        _store.ShopChanged -= OnShopChanged;
         _store.Money.Changed -= OnMoneyChanged;
         _store.SetOpenSection(null);
     }
@@ -77,6 +81,20 @@ public partial class ShopWindow : OfferWindow
     private IEnumerable<StoreTab> GetTabs(ShopSection section)
     {
         return Tabs.Cast<StoreTab>().Where(tab => tab.Section == section);
+    }
+
+    // No painel, as abas ocupam o lugar do título. Ao lado, ele fica na barra
+    protected override void OnPlaceChanged()
+    {
+        base.OnPlaceChanged();
+        _title.Visible = !IsOver || !_hasTabs;
+    }
+
+    // Atualiza a lista e a moldura depois de uma compra ou troca
+    private void OnShopChanged()
+    {
+        RefreshItems();
+        RefreshTexture();
     }
 
     // Atualiza a lista quando o dinheiro da barraca muda

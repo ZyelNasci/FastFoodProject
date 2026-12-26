@@ -14,6 +14,9 @@ public partial class FloatingWindow : Draggable
     // Cor do contorno das molduras
     private static readonly Color RimColor = new("2a1420");
 
+    // Parte não vazia de cada imagem já usada
+    private static readonly Dictionary<string, Rect2> VisibleAreas = new();
+
     // Avisa que o tamanho mudou
     [Signal] public delegate void ResizedEventHandler();
 
@@ -114,7 +117,7 @@ public partial class FloatingWindow : Draggable
     public override void _Ready()
     {
         base._Ready();
-        _visibleArea = Sprite.Texture.GetImage().GetUsedRect();
+        _visibleArea = GetVisibleArea(Sprite.Texture);
         _imageSize = BaseSize;
         if (CanStretch)
             PrepareStretch();
@@ -345,6 +348,32 @@ public partial class FloatingWindow : Draggable
         _isStretching = false;
         SaveManager.RequestSave();
         SoundManager.Play(Sfx.Drop, 0.75f, -6f);
+    }
+
+    // Troca a imagem de uma janela que não estica
+    protected void SetTexture(Texture2D texture)
+    {
+        if (Sprite.Texture == texture) return;
+
+        Sprite.Texture = texture;
+        _visibleArea = GetVisibleArea(texture);
+        _imageSize = BaseSize;
+        QueueRedraw();
+    }
+
+    // Tamanho na tela da parte visível de uma imagem, se ela fosse a desta janela, com o contorno extra
+    protected Vector2 GetVisibleSize(Texture2D texture)
+    {
+        return GetVisibleArea(texture).Size * Scale + Vector2.One * GetRim(Scale.X) * 2f;
+    }
+
+    // Parte da imagem que não é vazia. Ler a imagem é lento, então cada uma é lida uma vez só
+    private static Rect2 GetVisibleArea(Texture2D texture)
+    {
+        if (!VisibleAreas.TryGetValue(texture.ResourcePath, out Rect2 area))
+            VisibleAreas[texture.ResourcePath] = area = texture.GetImage().GetUsedRect();
+
+        return area;
     }
 
     // Encolhe a janela esticada se ela não couber na tela, e traz ela para dentro

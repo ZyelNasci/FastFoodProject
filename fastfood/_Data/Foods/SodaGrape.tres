@@ -8,5 +8,5 @@ script = ExtResource("1_script")
 DisplayName = "Grape soda"
 Category = 2
 Texture = ExtResource("2_texture")
-Price = 8
-UnlockPrice = 700
+Price = 20
+UnlockPrice = 1800

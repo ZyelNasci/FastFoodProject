@@ -13,6 +13,7 @@ Nada disto precisa de código. Os caminhos são a partir da pasta `fastfood`.
 ## Upgrade novo
 1. Em `_Data/Upgrades`, crie um Resource do tipo `UpgradeData`. Ele aparece sozinho no Shop e na janela Upgrades do menu principal.
 2. `BonusPerLevel` é quanto cada nível soma: 0,1 é 10%. O preço começa em `BasePrice` e multiplica por `PriceMultiplier` a cada nível.
+   - A lista vai do mais barato para o mais caro. Para mudar o lugar de um, use o `Order`: os menores aparecem primeiro.
    - Se o primeiro nível for diferente dos outros, como no Atendente, use `SecondLevelPrice` para o preço a partir do segundo e `LevelDescription` para o texto.
 3. Em `Details`, escreva a explicação completa, em inglês. Ela aparece no balão com o mouse em cima e também precisa de tradução.
 4. Um efeito que ainda não existe precisa de código: adicione em `_Scripts/Data/UpgradeType.cs` e use com `Upgrades.GetBonus`.
@@ -21,6 +22,7 @@ Nada disto precisa de código. Os caminhos são a partir da pasta `fastfood`.
 ## Skin nova
 1. Faça um PNG de 148 x 211, do tamanho da janela:
    - **Moldura:** copie `_Sprites/Skins/Frames/Wood.png` e mude o desenho, sem mudar as áreas transparentes.
+   - A moldura também usa uma imagem para o menu ao lado da loja, no `MenuTexture`: copie `_Sprites/Skins/Menus/Wood.png`. Vazio, o menu fica com a de madeira.
 
    - **Background:** copie `_Sprites/Skins/Backgrounds/Diner.png`. Deixe o centro calmo, porque o cliente fica ali.
 2. Em `_Data/Skins`, crie um Resource do tipo `SkinData` com nome, `Category`, imagem e preço. Ela aparece sozinha em Skins, no dropdown de cada loja.
@@ -46,7 +48,7 @@ As imagens ficam em `_Sprites/Placeholder/Attendant`, e as velocidades, no nó `
 - **Evento novo (precisa de código):** adicione o nome em `_Scripts/Events/GameEvent.cs`, trate ele no `GameEventManager.cs` e ponha um botão na `_Prefabs/EventsWindow.tscn`.
 
 ## Barracas
-O preço e o limite de barracas ficam em `_Data/Settings/ExpansionSettings.tres`. A posição da primeira fica no nó `StoreManager` da `_Scenes/Main_Scene.tscn`.
+A porcentagem dos Royalties (`RoyaltyRate`), o preço e o limite de barracas ficam em `_Data/Settings/ExpansionSettings.tres`. A posição da primeira fica no nó `StoreManager` da `_Scenes/Main_Scene.tscn`.
 
 ## Tamanhos da janela
 Ficam em `_Data/Settings/WindowSettings.tres`, do menor para o maior. No mesmo arquivo, `SnapDistance` é a distância do encaixe entre lojas, e 0 desliga. `SnapGap` é o espaço que fica entre elas. O contorno dos tamanhos maiores se ajusta sozinho a ele. Para uma janela não ter os tamanhos menores, mude o `MinSizeIndex` dela.
@@ -57,9 +59,9 @@ Ficam em `_Data/Settings/WindowSettings.tres`, do menor para o maior. No mesmo a
 3. Em `_Prefabs/ShopWindow.tscn` e em `_Prefabs/BulkShopWindow.tscn`, duplique uma aba de comida em `Tabs` e troque `Category`, `Title` e o ícone.
 
 ## Textos e fontes
-- `Pixel.fnt` (tamanho 10) é a dos textos, `PixelOutline.fnt` (10) tem contorno, e `PixelDigital.fnt` (15) é a dos valores no visor.
+- `Pixel.fnt` (tamanho 10) é a dos textos, `PixelOutline.fnt` (10) tem contorno, e `PixelDigital.fnt` (15) é a dos valores no visor, só com números, sinais, `◆` e o "B" de bilhão.
 - Use sempre esses tamanhos, senão o texto embaça.
-- O símbolo da segunda moeda é a letra `◆`, desenhada como um diamante em `Pixel` e `PixelDigital`. No código, use `MoneyManager.FormatCoins`.
+- O símbolo dos Royalties é a letra `◆`, desenhada como um diamante em `Pixel` e `PixelDigital`. No código, use `MoneyManager.FormatRoyalties`.
 - As letras com acento do português e do espanhol, o hiragana e o katakana já estão na fonte. Kanji e outros alfabetos precisam ser desenhados, nas duas: `Pixel` e `PixelOutline`.
 - **Traduções:** ficam em `_Localization/`, um arquivo `.po` por idioma. O `msgid` é o texto em inglês, igual ao da cena, do `.tres` ou do código, e o `msgstr` é a tradução. Um texto sem tradução aparece em inglês.
 - Todo texto novo do jogo, como o nome de uma comida, skin ou upgrade, precisa entrar nos três arquivos `.po`. Nas linhas de compra cabem cerca de 15 letras. Um nome maior pode ter `\n` na tradução, que quebra a linha.
@@ -89,7 +91,7 @@ Ficam em `_Data/Settings/WindowSettings.tres`, do menor para o maior. No mesmo a
 - Para uma `AttachedWindow` aparecer no lugar da outra, como as telas do menu principal, ligue `ReplacesHost` e ponha a barra com `BackButton`. Use `_Prefabs/SettingsWindow.tscn` como modelo.
 - **Balão de informação:** chame `InfoBalloon.Attach(controle, () => new InfoText(nome, explicação, valores))`, com os textos já traduzidos. Para ele abrir só em algumas partes do controle, passe elas no fim. Numa oferta do Shop, preencha o `Details` dela.
 - Preencha o `SaveId` com um nome que nenhuma outra janela usa. As coladas não precisam.
-- Uma `AttachedWindow` abre com `AttachTo`. Sem `ReplacesHost`, ela é um painel que cai da barra da outra, como os menus das lojas. Use `_Prefabs/StatsWindow.tscn` como modelo.
+- Uma `AttachedWindow` abre com `AttachTo`. Sem `ReplacesHost`, ela fica ao lado da outra, como os menus das lojas, ou vira um painel por cima dela quando não há espaço. A cena é montada para o lado, e os campos que começam com `Over` dizem como fica o painel. Use `_Prefabs/StatsWindow.tscn` como modelo.
 - Um menu de loja existe uma vez para cada loja. Quem cria é o `StoreManager`, e a imagem do painel, com a transparência, é a `_Sprites/UI/StoreMenuPanel.png`.
 - Para salvar algo a mais, sobrescreva o `WriteSave` e chame `SaveManager.RequestSave()` quando o valor mudar.
 

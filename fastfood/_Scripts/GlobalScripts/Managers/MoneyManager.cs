@@ -1,30 +1,45 @@
 using Godot;
 using System.Linq;
 
-// Autoload. Guarda a segunda moeda, a do menu principal, que soma tudo que entra em todas as barracas.
-// O dinheiro de cada barraca fica nela mesma
+// Autoload. Guarda os Royalties, a moeda do menu principal: uma parte de tudo que entra em todas as barracas.
+// O dinheiro de cada barraca fica nela mesma, inteiro
 public partial class MoneyManager : Node
 {
     private const string Section = "player";
     private const string CoinsKey = "coins";
+    private const double Million = 1e6;
+    private const double Billion = 1e9;
 
-    // Segunda moeda. Gastar o dinheiro de uma barraca não mexe nela
-    public Wallet Coins { get; private set; }
+    // Gastar o dinheiro de uma barraca não mexe nos Royalties
+    public Wallet Royalties { get; private set; }
+
+    // Parte do que as barracas ganham que vira Royalties: 0,5 é 50%
+    public double RoyaltyRate => _settings.RoyaltyRate;
+
+    private ExpansionSettings _settings;
 
     // Carrega o total salvo e passa a participar do save
     public override void _Ready()
     {
+        _settings = GD.Load<ExpansionSettings>("res://_Data/Settings/ExpansionSettings.tres");
         var save = GetNode<SaveManager>("/root/SaveManager");
-        Coins = new Wallet(Load(save.Data));
-        Coins.Changed += _ => save.RequestSave();
-        save.Saving += data => data.SetValue(Section, CoinsKey, Coins.Total);
-        save.ProgressReset += Coins.Clear;
+        Royalties = new Wallet(Load(save.Data));
+        Royalties.Changed += _ => save.RequestSave();
+        save.Saving += data => data.SetValue(Section, CoinsKey, Royalties.Total);
+        save.ProgressReset += Royalties.Clear;
     }
 
-    // Escreve um valor da segunda moeda, com o símbolo dela. As fontes do jogo desenham ele como uma pedra preciosa
-    public static string FormatCoins(double value, int decimals = 0)
+    // Soma a parte dos Royalties em um ganho de uma barraca. O ganho continua inteiro na barraca
+    public void AddRoyalties(double earned)
     {
-        return "◆ " + LanguageManager.FormatNumber(decimals == 0 ? DropCents(value) : value, decimals);
+        Royalties.Add(earned * RoyaltyRate);
+    }
+
+    // Escreve um valor de Royalties, com o símbolo deles. As fontes do jogo desenham ele como uma pedra preciosa.
+    // A partir de um bilhão fica curto, para caber no visor
+    public static string FormatRoyalties(double value, int decimals = 0)
+    {
+        return "◆ " + (decimals == 0 ? FormatTotal(value) : LanguageManager.FormatNumber(value, decimals));
     }
 
     // Escreve um valor do dinheiro das barracas com os centavos, se houver
@@ -34,12 +49,36 @@ public partial class MoneyManager : Node
         return "$ " + LanguageManager.FormatNumber(rounded, rounded % 1.0 == 0.0 ? 0 : 2);
     }
 
-    // Escreve um preço para caber num botão. A partir de um milhão fica curto, como "$ 2,55M", e arredonda para cima, para não
+    // Escreve um preço para caber num botão. A partir de um milhão fica curto, como "$ 2,55M" ou "$ 1,20B", e arredonda para cima, para não
     // parecer mais barato do que é
     public static string FormatPrice(double value)
     {
-        const double million = 1000000.0;
-        return value < million ? Format(value) : $"$ {LanguageManager.FormatNumber(System.Math.Ceiling(value / million * 100.0) / 100.0, 2)}M";
+        return "$ " + Shorten(value, System.Math.Ceiling);
+    }
+
+    // Escreve um preço em Royalties, curto como o FormatPrice
+    public static string FormatRoyaltyPrice(double value)
+    {
+        return "◆ " + Shorten(value, System.Math.Ceiling);
+    }
+
+    // Escreve quanto entra de Royalties por segundo. Os centavos só aparecem até mil, e a partir de um milhão fica curto, para caber no visor
+    public static string FormatRoyaltyRate(double value)
+    {
+        if (value >= Million) return "◆ " + Shorten(value, System.Math.Floor);
+
+        return FormatRoyalties(value, value < 1000.0 ? 2 : 0);
+    }
+
+    // Encurta um valor a partir de um milhão (M) e de um bilhão (B), com o arredondamento pedido
+    private static string Shorten(double value, System.Func<double, double> round)
+    {
+        if (value < Million) return LanguageManager.FormatNumber(DropCents(value));
+
+        // Um valor quase em um bilhão, arredondado, já é um bilhão
+        bool isBillion = round(value / Million * 100.0) >= 100000.0;
+        double rounded = round(value / (isBillion ? Billion : Million) * 100.0) / 100.0;
+        return LanguageManager.FormatNumber(rounded, 2) + (isBillion ? "B" : "M");
     }
 
     // Tira os centavos. Arredondar para cima mostraria um dinheiro que ainda não dá para a compra
@@ -49,17 +88,23 @@ public partial class MoneyManager : Node
         return System.Math.Floor(value + tolerance);
     }
 
-    // Escreve um valor do dinheiro das barracas, sem os centavos
+    // Escreve um valor do dinheiro das barracas, sem os centavos. A partir de um bilhão fica curto, para caber no visor
     public static string Format(double value)
     {
-        return "$ " + LanguageManager.FormatNumber(DropCents(value));
+        return "$ " + FormatTotal(value);
     }
 
-    // Lê o total do save. Num save de antes da segunda moeda, começa com o que as barracas já faturaram
-    private static double Load(ConfigFile data)
+    // Escreve um total sem os centavos. Ao encurtar, arredonda para baixo, para não mostrar um dinheiro que ainda não existe
+    private static string FormatTotal(double value)
+    {
+        return value < Billion ? LanguageManager.FormatNumber(DropCents(value)) : Shorten(value, System.Math.Floor);
+    }
+
+    // Lê o total do save. Num save de antes dos Royalties, começa com a parte deles no que as barracas já faturaram
+    private double Load(ConfigFile data)
     {
         if (data.HasSectionKey(Section, CoinsKey)) return data.GetValue(Section, CoinsKey).AsDouble();
 
-        return data.GetSections().Sum(section => data.GetValue(section, StoreStats.EarnedKey, 0.0).AsDouble());
+        return data.GetSections().Sum(section => data.GetValue(section, StoreStats.EarnedKey, 0.0).AsDouble()) * RoyaltyRate;
     }
 }

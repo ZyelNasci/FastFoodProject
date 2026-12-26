@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-// Visor com o dinheiro de uma barraca ou com a segunda moeda. O número corre até o valor novo, e brilha quando ganha ou gasta
+// Visor com o dinheiro de uma barraca ou com os Royalties. O número corre até o valor novo, e brilha quando ganha ou gasta
 public partial class MoneyCounter : Label
 {
     /// <summary>Tempo que o número leva para chegar no valor novo, em segundos.</summary>

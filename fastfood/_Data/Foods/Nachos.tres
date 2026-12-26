@@ -8,5 +8,5 @@ script = ExtResource("1_script")
 DisplayName = "Nachos"
 Category = 1
 Texture = ExtResource("2_texture")
-Price = 24
-UnlockPrice = 7500
+Price = 95
+UnlockPrice = 26000

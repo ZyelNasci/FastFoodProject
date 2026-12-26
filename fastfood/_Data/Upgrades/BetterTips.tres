@@ -12,5 +12,5 @@ Icon = ExtResource("2_icon")
 Type = 3
 BonusPerLevel = 0.005
 MaxLevel = 100
-BasePrice = 200
-PriceMultiplier = 1.08
+BasePrice = 1000
+PriceMultiplier = 1.2
