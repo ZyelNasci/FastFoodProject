@@ -336,8 +336,8 @@ msgstr "Los clientes llegan más rápido. En la tienda siguen cabiendo 3 a la ve
 msgid "Customers pay more for all the foods of the store."
 msgstr "Los clientes pagan más por todas las comidas de la tienda."
 
-msgid "Raises the chance of a tip. A tip is worth the same as the order."
-msgstr "Aumenta la probabilidad de propina. Vale lo mismo que el pedido."
+msgid "Raises the chance of a tip."
+msgstr "Aumenta la probabilidad de propina."
 
 msgid "A hand delivers the orders for you while the game is open. The next levels make it faster."
 msgstr "Una mano entrega los pedidos por ti con el juego abierto. Los próximos niveles la hacen más rápida."
@@ -369,3 +369,58 @@ msgstr "Las tiendas juntas forman un grupo y se mueven a la vez."
 # Ganho por segundo no menu principal
 msgid "{0} per second"
 msgstr "{0} por segundo"
+
+# Upgrades de pedidos, de entrega na mão e de grupo
+msgid "Big appetite"
+msgstr "Gran apetito"
+
+msgid "+10% big orders"
+msgstr "+10% completos"
+
+msgid "Raises the chance of an order with one food of each category on sale."
+msgstr "Aumenta la probabilidad de un pedido con una comida de cada categoría en venta."
+
+msgid "Bigger tips"
+msgstr "Propina gorda"
+
+msgid "+25% tip size"
+msgstr "+25% en propina"
+
+msgid "Each tip is worth more. Without this upgrade, it is worth the same as the order."
+msgstr "Cada propina vale más. Sin esta mejora, vale lo mismo que el pedido."
+
+msgid "VIP customer"
+msgstr "Cliente VIP"
+
+msgid "+1% VIP chance"
+msgstr "+1% de VIP"
+
+msgid "Sometimes a golden customer comes in and pays 5 times more."
+msgstr "A veces llega un cliente dorado que paga 5 veces más."
+
+msgid "Golden hand"
+msgstr "Mano de oro"
+
+msgid "+50% by hand"
+msgstr "+50% a mano"
+
+msgid "The foods you deliver yourself pay more. It does not count for the Attendant."
+msgstr "Las comidas que entregas tú pagan más. No vale para el Empleado."
+
+msgid "Streak"
+msgstr "Racha"
+
+msgid "+2% in a row"
+msgstr "+2% por entrega"
+
+msgid "Each food you deliver in a row pays more than the last, up to 10. It ends if you leave a customer waiting for 8 seconds."
+msgstr "Cada comida que entregas seguida paga más que la anterior, hasta 10. Termina si un cliente espera 8 segundos."
+
+msgid "Food court"
+msgstr "Zona de comidas"
+
+msgid "+2% per store"
+msgstr "+2% por tienda"
+
+msgid "This store earns more for each other store in the same group."
+msgstr "Esta tienda gana más por cada otra tienda del mismo grupo."

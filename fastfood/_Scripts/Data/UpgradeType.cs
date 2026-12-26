@@ -4,5 +4,11 @@ public enum UpgradeType
     CustomerSpeed,
     SalePrice,
     Attendant,
-    TipChance
+    TipChance,
+    FullOrder,
+    TipSize,
+    VipChance,
+    HandDelivery,
+    Streak,
+    FoodCourt
 }

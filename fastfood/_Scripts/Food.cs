@@ -45,6 +45,9 @@ public partial class Food : Draggable
     // Clientes da barraca dona desta comida
     private IEnumerable<Customer> StoreCustomers => Store?.Customers ?? System.Array.Empty<Customer>();
 
+    // Diz se foi o jogador que entregou, e não o Atendente
+    public bool IsHandDelivered { get; private set; }
+
     private CollisionShape2D _collision;
     private FallBehaviour _fall;
     private Vector2 _baseScale;
@@ -125,7 +128,10 @@ public partial class Food : Draggable
             other.CalmDown();
 
         if (customer != null && customer.TryReceive(Data, 0f))
+        {
+            IsHandDelivered = true;
             EmitSignal(SignalName.Delivered, customer);
+        }
         else
             SoundManager.Play(Sfx.Drop);
     }

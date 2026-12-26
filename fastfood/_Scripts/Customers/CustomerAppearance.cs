@@ -9,6 +9,11 @@ public partial class CustomerAppearance : Node2D
     /// <summary>Velocidade da animação, em quadros por segundo.</summary>
     [Export] public float FramesPerSecond { get; private set; } = 5f;
 
+    // Tons de dourado do cliente VIP
+    private static readonly Color GoldSkin = new(1.25f, 1.02f, 0.32f);
+    private static readonly Color GoldHair = new(1.4f, 1.3f, 0.75f);
+    private static readonly Color GoldClothes = new(1.35f, 0.85f, 0.12f);
+
     private Sprite2D[] _layers;
     private double _time;
 
@@ -21,6 +26,16 @@ public partial class CustomerAppearance : Node2D
             GetNode<Sprite2D>("Face"), GetNode<Sprite2D>("Beard"), GetNode<Sprite2D>("Hair"), GetNode<Sprite2D>("Glasses")
         };
         Randomize();
+    }
+
+    // Pinta tudo de dourado, menos o rosto e os óculos
+    public void MakeGolden()
+    {
+        GetNode<Sprite2D>("Body").SelfModulate = GoldSkin;
+        GetNode<Sprite2D>("Hair").SelfModulate = GoldHair;
+        GetNode<Sprite2D>("Beard").SelfModulate = GoldHair;
+        GetNode<Sprite2D>("Clothes").SelfModulate = GoldClothes;
+        GetNode<Sprite2D>("ClothesDetail").SelfModulate = GoldHair;
     }
 
     // Avança a animação em todas as camadas ao mesmo tempo

@@ -53,6 +53,12 @@ public partial class LanguageManager : Node
         return values.Length == 0 ? translated : string.Format(translated, values);
     }
 
+    // Traduz um texto e deixa ele numa linha só. Um nome comprido pode ter quebra de linha na tradução, para caber nas listas
+    public static string TranslateInline(string text)
+    {
+        return Translate(text).Replace("\n", " ");
+    }
+
     // Escreve um número com os separadores do idioma e a quantidade de casas decimais pedida
     public static string FormatNumber(double value, int decimals = 0)
     {

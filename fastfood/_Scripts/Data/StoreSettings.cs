@@ -28,6 +28,15 @@ public partial class StoreSettings : Resource
     /// <summary>Tamanho da gorjeta, em relação ao que o cliente pagou: 1 é o mesmo valor do pedido.</summary>
     [Export(PropertyHint.Range, "0,5,0.1,or_greater")] public float TipRate { get; private set; } = 1f;
 
+    /// <summary>Quantas vezes mais o cliente VIP paga. Ele só aparece com o upgrade.</summary>
+    [Export(PropertyHint.Range, "1,20,0.5,or_greater")] public float VipMultiplier { get; private set; } = 5f;
+
+    /// <summary>Tempo, em segundos com cliente esperando, até a sequência de entregas na mão acabar.</summary>
+    [Export(PropertyHint.Range, "1,60,0.5,or_greater")] public float StreakTime { get; private set; } = 8f;
+
+    /// <summary>Quantas entregas seguidas contam, no máximo, para o bônus da sequência.</summary>
+    [Export(PropertyHint.Range, "1,50,1,or_greater")] public int StreakLimit { get; private set; } = 10;
+
     /// <summary>Quantos clientes chegam rápido quando o jogador abre o jogo pela primeira vez.</summary>
     [Export(PropertyHint.Range, "0,10,1,or_greater")] public int QuickCustomers { get; private set; } = 3;
 

@@ -15,3 +15,6 @@ TipRate = 1.0
 QuickCustomers = 3
 MinQuickDelay = 2.0
 MaxQuickDelay = 5.0
+VipMultiplier = 5.0
+StreakTime = 8.0
+StreakLimit = 10

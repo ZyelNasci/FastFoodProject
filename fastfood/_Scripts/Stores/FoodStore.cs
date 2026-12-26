@@ -70,6 +70,10 @@ public partial class FoodStore : FloatingWindow
     private CustomerSpawner _spawner;
     private MoneyCounter _moneyCounter;
 
+    // Entregas seguidas feitas na mão, e o tempo que falta para a sequência acabar, em segundos
+    private int _streak;
+    private double _streakLeft;
+
     // Parte de dentro da janela, onde ficam os clientes e o balcão
     private static readonly Rect2 InnerArea = new(-70f, -83f, 139f, 162f);
 
@@ -95,6 +99,17 @@ public partial class FoodStore : FloatingWindow
 
         _spawner.OrderFinished += OnOrderFinished;
         _spawner.Open(_equipped.Values, Settings, IsNewGame ? Settings.QuickCustomers : 0);
+    }
+
+    // Conta o tempo da sequência de entregas na mão. Sem ninguém esperando, o tempo não passa
+    public override void _Process(double delta)
+    {
+        base._Process(delta);
+        if (_streak == 0 || !Customers.Any(customer => customer.IsWaiting)) return;
+
+        _streakLeft -= delta;
+        if (_streakLeft <= 0)
+            _streak = 0;
     }
 
     // Festa de uma barraca recém-comprada, com confete em volta
@@ -201,10 +216,18 @@ public partial class FoodStore : FloatingWindow
         return x;
     }
 
-    // Preço de venda de uma comida, já com os upgrades
-    public double GetSalePrice(FoodData food)
+    // Preço de venda de uma comida, já com os upgrades que valem para toda venda. O multiplier é o que muda de uma entrega para outra
+    public double GetSalePrice(FoodData food, double multiplier = 1.0)
     {
-        return System.Math.Round(food.Price * (1.0 + Upgrades.GetBonus(UpgradeType.SalePrice)), System.MidpointRounding.AwayFromZero);
+        double price = food.Price * (1.0 + Upgrades.GetBonus(UpgradeType.SalePrice)) * (1.0 + GetFoodCourtBonus()) * multiplier;
+        return System.Math.Round(price, System.MidpointRounding.AwayFromZero);
+    }
+
+    // Bônus da praça de alimentação: soma o nível dela para cada outra barraca do mesmo grupo
+    private double GetFoodCourtBonus()
+    {
+        float bonus = Upgrades.GetBonus(UpgradeType.FoodCourt);
+        return bonus > 0f ? bonus * StoreGroupManager.Find(GetTree()).GetPartners(this).OfType<FoodStore>().Count() : 0.0;
     }
 
     // Guarda também as compras
@@ -267,11 +290,13 @@ public partial class FoodStore : FloatingWindow
         PixelBurst.Play(this, BurstType.Sparkles, new Vector2(0f, -30f), 3f);
     }
 
-    // Aplica a velocidade em que os clientes chegam, e abaixa o som de quem é atendido sozinho
+    // Aplica o que muda na chegada e nos pedidos dos clientes, e abaixa o som de quem é atendido sozinho
     private void ApplyUpgrades()
     {
         _spawner.SoundVolume = Upgrades.GetBonus(UpgradeType.Attendant) > 0f ? AutomaticVolume : 0f;
         _spawner.DelayMultiplier = 1f / (1f + Upgrades.GetBonus(UpgradeType.CustomerSpeed));
+        _spawner.FullOrderChance = Upgrades.GetBonus(UpgradeType.FullOrder);
+        _spawner.VipChance = Upgrades.GetBonus(UpgradeType.VipChance);
     }
 
     // Põe na janela a moldura e o fundo em uso
@@ -335,16 +360,27 @@ public partial class FoodStore : FloatingWindow
     private void OnFoodDelivered(Food food, Customer customer)
     {
         _foods.Remove(food.Data.Category);
-        food.Vanished += () => OnFoodVanished(food, customer);
+        double handBonus = food.IsHandDelivered ? CountHandDelivery() : 0.0;
+        int streak = handBonus > 0.0 && Upgrades.GetBonus(UpgradeType.Streak) > 0f ? _streak : 0;
+        food.Vanished += () => OnFoodVanished(food, customer, handBonus, streak);
         food.FallBehind(_spawner, CounterLineY);
     }
 
-    // Quando a comida some atrás do balcão, o pagamento entra e o cliente pode ir embora
-    private void OnFoodVanished(Food food, Customer customer)
+    // Conta uma entrega feita na mão e devolve o bônus dela: o da mão de ouro mais o da sequência, que começa na segunda entrega
+    private double CountHandDelivery()
     {
-        double price = GetSalePrice(food.Data);
+        _streak++;
+        _streakLeft = Settings.StreakTime;
+        int steps = Mathf.Min(_streak - 1, Settings.StreakLimit);
+        return Upgrades.GetBonus(UpgradeType.HandDelivery) + Upgrades.GetBonus(UpgradeType.Streak) * steps;
+    }
+
+    // Quando a comida some atrás do balcão, o pagamento entra e o cliente pode ir embora
+    private void OnFoodVanished(Food food, Customer customer, double handBonus, int streak)
+    {
+        double price = GetSalePrice(food.Data, (1.0 + handBonus) * (customer.IsVip ? Settings.VipMultiplier : 1f));
         Stats.AddSale(price);
-        Earn(price, new Vector2(food.Position.X, CounterLineY), customer.SoundVolume);
+        Earn(price, new Vector2(food.Position.X, CounterLineY), customer.SoundVolume, isGolden: customer.IsVip, streak: streak);
         customer.Pay(price);
         if (customer.IsFinishing)
             TryTip(customer);
@@ -361,14 +397,14 @@ public partial class FoodStore : FloatingWindow
     {
         if (GD.Randf() >= Settings.TipChance + Upgrades.GetBonus(UpgradeType.TipChance)) return;
 
-        double tip = System.Math.Max(System.Math.Round(customer.Paid * Settings.TipRate), 1.0);
+        double tip = System.Math.Max(System.Math.Round(customer.Paid * (Settings.TipRate + Upgrades.GetBonus(UpgradeType.TipSize))), 1.0);
         Stats.AddTip(tip);
         PixelBurst.Play(this, BurstType.Confetti, customer.HeadPosition);
         Earn(tip, customer.HeadPosition, customer.SoundVolume, true);
     }
 
     // Soma um valor no dinheiro do jogador, mostra ele subindo do lugar de onde saiu e joga moedas até o visor
-    private void Earn(double value, Vector2 start, float volume, bool isTip = false)
+    private void Earn(double value, Vector2 start, float volume, bool isTip = false, bool isGolden = false, int streak = 0)
     {
         _money.Add(value);
         SoundManager.Play(Sfx.Cash, volumeDb: volume);
@@ -383,7 +419,7 @@ public partial class FoodStore : FloatingWindow
 
         var popup = MoneyPopupScene.Instantiate<MoneyPopup>();
         AddChild(popup);
-        popup.Play(value, start, isTip);
+        popup.Play(value, start, isTip, isGolden, streak);
     }
 
     // Conta o cliente e repõe o balcão depois do fim do pedido

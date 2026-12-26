@@ -35,7 +35,7 @@ Os clientes são sorteados. As peças e cores ficam em `_Data/Customers/Customer
 - As chances de ter cabelo, barba, óculos e estampa ficam no mesmo arquivo.
 
 ## Ajustes da barraca
-Tempo entre clientes, quantos cabem na barraca, os primeiros clientes de um jogo novo, gorjeta, tamanho máximo do pedido e tempo de reposição ficam em `_Data/Settings/StoreSettings.tres`.
+Tempo entre clientes, quantos cabem na barraca, os primeiros clientes de um jogo novo, gorjeta, quanto o cliente VIP paga, tempo e limite da Sequência, tamanho máximo do pedido e tempo de reposição ficam em `_Data/Settings/StoreSettings.tres`.
 
 ## Mão do Atendente
 As imagens ficam em `_Sprites/Placeholder/Attendant`, e as velocidades, no nó `AttendantArea/Hand` da `_Prefabs/StoreFood.tscn`. As cores do braço esticado saem da imagem da manga.
@@ -60,7 +60,7 @@ Ficam em `_Data/Settings/WindowSettings.tres`, do menor para o maior. No mesmo a
 - Use sempre esses tamanhos, senão o texto embaça.
 - As letras com acento do português e do espanhol, o hiragana e o katakana já estão na fonte. Kanji e outros alfabetos precisam ser desenhados, nas duas: `Pixel` e `PixelOutline`.
 - **Traduções:** ficam em `_Localization/`, um arquivo `.po` por idioma. O `msgid` é o texto em inglês, igual ao da cena, do `.tres` ou do código, e o `msgstr` é a tradução. Um texto sem tradução aparece em inglês.
-- Todo texto novo do jogo, como o nome de uma comida, skin ou upgrade, precisa entrar nos três arquivos `.po`. Nas linhas de compra cabem cerca de 15 letras.
+- Todo texto novo do jogo, como o nome de uma comida, skin ou upgrade, precisa entrar nos três arquivos `.po`. Nas linhas de compra cabem cerca de 15 letras. Um nome maior pode ter `\n` na tradução, que quebra a linha.
 - O texto fixo se traduz sozinho. No código, use `LanguageManager.Translate("New store {0}", valor)`, e `LanguageManager.FormatNumber` para números. Uma janela que monta textos precisa refazer eles em `NotificationTranslationChanged`.
 - **Idioma novo:** crie o `.po`, adicione ele em Project Settings > Localization e na lista do `LanguageManager.cs`.
 

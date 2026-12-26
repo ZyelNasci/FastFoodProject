@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/UpgradeData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/UpgradeGoldenHand.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Golden hand"
+Description = "+50% by hand"
+Details = "The foods you deliver yourself pay more. It does not count for the Attendant."
+Icon = ExtResource("2_icon")
+Type = 7
+BonusPerLevel = 0.5
+MaxLevel = 10
+BasePrice = 400
+PriceMultiplier = 2.0

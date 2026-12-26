@@ -28,6 +28,9 @@ public partial class Customer : Area2D
     // Volume dos sons deste cliente, em decibéis. A barraca com Atendente deixa mais baixo
     public float SoundVolume { get; set; }
 
+    // Diz se é um cliente VIP, que é dourado e paga mais
+    public bool IsVip { get; set; }
+
     // Quanto ele já pagou
     public double Paid { get; private set; }
 
@@ -38,11 +41,15 @@ public partial class Customer : Area2D
     private const double MinFidgetDelay = 3.0;
     private const double MaxFidgetDelay = 7.0;
 
+    // Tempo entre os brilhos do cliente VIP, em segundos
+    private const double VipSparkleDelay = 0.8;
+
     private readonly List<FoodData> _pending = new();
     private SpeechBubble _bubble;
     private Juice _body;
     private float _voice;
     private double _fidgetDelay;
+    private double _sparkleDelay;
     private int _itemsFalling;
     private int _itemsReceived;
 
@@ -55,11 +62,13 @@ public partial class Customer : Area2D
         _bubble.MaxX = BubbleLimit - Place.X;
 
         // O pé fica parado, porque a imagem termina logo abaixo da borda do balcão
-        var appearance = GetNode<Node2D>("Appearance");
+        var appearance = GetNode<CustomerAppearance>("Appearance");
         _body = Juice.Of(appearance);
         _body.Pivot = new Vector2(0f, appearance.GetNode<Sprite2D>("Body").Texture.GetHeight() / 2f);
         _voice = (float)GD.RandRange(0.75, 1.5);
         _fidgetDelay = MaxFidgetDelay;
+        if (IsVip)
+            appearance.MakeGolden();
     }
 
     // De vez em quando se mexe e balança o balão, enquanto espera
@@ -67,12 +76,25 @@ public partial class Customer : Area2D
     {
         if (!IsWaiting) return;
 
+        if (IsVip)
+            Sparkle(delta);
+
         _fidgetDelay -= delta;
         if (_fidgetDelay > 0) return;
 
         _fidgetDelay = GD.RandRange(MinFidgetDelay, MaxFidgetDelay);
         _body.Squash(0.06f);
         _bubble.Wiggle();
+    }
+
+    // Solta um brilho de tempo em tempo
+    private void Sparkle(double delta)
+    {
+        _sparkleDelay -= delta;
+        if (_sparkleDelay > 0) return;
+
+        _sparkleDelay = VipSparkleDelay;
+        PixelBurst.Play(GetParent(), BurstType.Sparkles, HeadPosition, 0.5f);
     }
 
     // Recebe o pedido, sobe de trás do balcão e mostra o balão

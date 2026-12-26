@@ -19,7 +19,7 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 - O próximo cliente chega de 3 a 10 segundos depois, com a loja vazia. Com 1 cliente nela, a espera dobra, e com 2, fica 4 vezes maior. **PENDENTE:** valores finais.
 - Na primeira vez que o jogador abre o jogo, os 3 primeiros clientes chegam mais rápido, de 2 a 5 segundos cada.
 - Num pedido de 3 produtos, os ícones ficam apertados no balão, com o do meio na frente. O balão nunca sai da janela.
-- Ao receber tudo, o cliente tem 2% de chance de dar uma gorjeta do mesmo valor do pedido, que sobe em dourado.
+- Ao receber tudo, o cliente tem 2% de chance de dar uma gorjeta do mesmo valor do pedido, que sobe em dourado. Upgrades aumentam a chance e o valor.
 - A aparência é sorteada: tom de pele, cabelo, barba, óculos, roupa e estampa.
 - Um produto que ele não pediu não é aceito e cai.
 
@@ -140,10 +140,19 @@ A janela Foods do menu principal segue as mesmas regras:
 | Mais clientes | 20% mais clientes por nível, até o nível 30 | 100, sobe 20% a cada nível |
 | Preço melhor | Cada venda rende 20% a mais por nível, até o nível 10 | 150, dobra a cada nível |
 | Gorjetas melhores | A chance de gorjeta sobe 2 pontos por nível, até o nível 10 | 200, dobra a cada nível |
+| Fome grande | A chance de um pedido completo, com uma comida de cada categoria à venda, sobe 10 pontos por nível, até o nível 10 | 250, dobra a cada nível |
+| Gorjeta gorda | A gorjeta cresce 25% do valor do pedido por nível, até o nível 10 | 300, dobra a cada nível |
+| Mão de ouro | O que o jogador entrega na mão rende 50% a mais por nível, até o nível 10 | 400, dobra a cada nível |
+| Praça de alimentação | A loja rende 2% a mais por nível para cada outra loja do mesmo grupo, até o nível 10 | 500, dobra a cada nível |
+| Sequência | Cada entrega seguida na mão rende 2% a mais por nível que a anterior, até 10 entregas. Vai até o nível 10 | 600, dobra a cada nível |
+| Cliente VIP | A chance de vir um cliente dourado, que paga 5 vezes mais, sobe 1 ponto por nível, até o nível 10 | 800, dobra a cada nível |
 | Atendente | Entrega os pedidos sozinho, só com o jogo aberto. Depois do primeiro nível, cada um soma 5% de velocidade, até o nível 100 | 1.000 o primeiro, 100 o segundo, e sobe 4% a cada nível |
 
 - O Atendente leva um produto a cada 2,5 segundos no primeiro nível. O tempo é provisório.
 - Ele aparece como uma mão de luva branca e manga vermelha, que descansa no balcão. Quando uma comida cai fora da janela, o braço se estica até ela e traz de volta, no dobro do tempo.
+- A sequência é de cada loja e acaba depois de 8 segundos com cliente esperando sem entrega na mão. Sem cliente esperando, o tempo não passa. O valor que sobe mostra quantas entregas ela tem, como "x3".
+- Mão de ouro e Sequência se somam, e não valem para o Atendente. O menu principal não conta como loja na Praça de alimentação.
+- A gorjeta do cliente VIP também é maior, porque segue o valor que ele pagou.
 - O preço de venda com bônus é arredondado para um número inteiro.
 
 ## Eventos

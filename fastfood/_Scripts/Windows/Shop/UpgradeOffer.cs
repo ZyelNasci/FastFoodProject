@@ -28,7 +28,7 @@ public class UpgradeOffer : ShopOffer
             if (level < _upgrade.MaxLevel)
                 values.Add(LanguageManager.Translate("Next level: {0}", GetEffect(level + 1)));
 
-            return new InfoText(LanguageManager.Translate(Title), LanguageManager.Translate(_upgrade.Details), string.Join("\n", values));
+            return new InfoText(LanguageManager.TranslateInline(Title), LanguageManager.Translate(_upgrade.Details), string.Join("\n", values));
         }
     }
 
@@ -52,11 +52,15 @@ public class UpgradeOffer : ShopOffer
         if (isSwitch && level == 0) return "";
         if (isSwitch && level == 1) return LanguageManager.Translate(_upgrade.Description);
 
-        // A gorjeta já tem uma chance sem o upgrade, então mostra a chance final
+        // A gorjeta já tem uma chance e um tamanho sem o upgrade, então mostra o valor final
         float bonus = _upgrade.BonusPerLevel * (isSwitch ? level - 1 : level);
-        bool isTip = _upgrade.Type == UpgradeType.TipChance;
-        float total = isTip ? _store.Settings.TipChance + bonus : bonus;
-        return $"{(isTip ? "" : "+")}{Mathf.RoundToInt(total * 100f)}%";
+        float? start = _upgrade.Type switch
+        {
+            UpgradeType.TipChance => _store.Settings.TipChance,
+            UpgradeType.TipSize => _store.Settings.TipRate,
+            _ => null
+        };
+        return $"{(start == null ? "+" : "")}{Mathf.RoundToInt(((start ?? 0f) + bonus) * 100f)}%";
     }
 
     // Compra o próximo nível

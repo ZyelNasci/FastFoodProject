@@ -3,6 +3,12 @@
 Registro de decisões e combinados. Mais recente no topo.
 
 ## 2026-12-25
+- Combinado: seis upgrades novos: Fome grande, Gorjeta gorda, Cliente VIP, Mão de ouro, Sequência e Praça de alimentação.
+- Combinado: uma barrinha fina separa os itens nas listas de melhorias e de comidas.
+- Decidido pelo Claude: os seis têm 10 níveis e dobram de preço a cada um. Preços e bônus são provisórios.
+- Decidido pelo Claude: a Sequência é de cada loja, e o tempo dela só passa com cliente esperando, para não acabar por falta de cliente.
+- Decidido pelo Claude: a Praça de alimentação aumenta a renda da loja que comprou, conforme as outras lojas do grupo.
+- Decidido pelo Claude: a barrinha também aparece na lista de skins, que é a mesma lista.
 - Combinado: o menu principal estica pelas beiradas e pelos cantos, como uma janela do Windows. A janela ganha espaço, e as letras ficam do mesmo tamanho. Os botões de diminuir e aumentar mudam as letras.
 - Combinado: as telas do menu principal usam o mesmo tamanho dele. Substitui a decisão de telas com lista mais altas que o menu.
 - Combinado: o menu principal encaixa nas lojas e entra no Group. Substitui a decisão de que ele não encaixa.
