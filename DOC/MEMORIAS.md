@@ -3,6 +3,9 @@
 Registro de decisões e combinados. Mais recente no topo.
 
 ## 2026-12-26
+- Combinado: as builds passam a ter número de versão.
+- Decidido pelo Claude: a numeração começa em 0.1.0, e o 1.0.0 fica para o lançamento. O número do meio sobe a cada build principal e zera o último, que sobe a cada build de teste: depois da principal 0.1.0 vem o teste 0.1.1, e a próxima principal é a 0.2.0.
+- Decidido pelo Claude: o número fica no `config/version` do `fastfood/project.godot` e muda antes de exportar. O Godot copia ele para as propriedades do `.exe`. A pasta de cada build de teste começa com o número, como `Builds/TestesBuild/0.1.1_Nome/`. As pastas antigas ficam sem número.
 - Combinado: o menu da loja volta a abrir numa segunda janela ao lado dela, e ela nunca fica na frente de outra loja. Quando os dois lados estão ocupados ou acabou a tela, usa o menu por cima da loja. Substitui o combinado de abrir sempre por cima.
 - Decidido pelo Claude: a segunda janela também desvia do menu principal e do menu de outras lojas, e troca de lugar sozinha com o menu aberto.
 - Decidido pelo Claude: as molduras de menu de cada skin voltaram, porque a segunda janela fica igual era antes. Substitui a decisão de tirar elas do projeto.
