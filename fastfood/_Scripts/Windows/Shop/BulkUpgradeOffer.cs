@@ -16,10 +16,10 @@ public class BulkUpgradeOffer : BulkOffer
     public override string PurchaseId => $"{_upgrade.Id} {Stores.Select(store => store.Upgrades.GetLevel(_upgrade)).DefaultIfEmpty().Min()}";
 
     // Explica o upgrade no balão e mostra o nível em cada loja
-    public override InfoText Details => new(LanguageManager.TranslateInline(Title), LanguageManager.Translate(_upgrade.Details), GetStoreNote: GetLevel);
+    public override InfoText Details => new(LanguageManager.TranslateInline(Title), LanguageManager.Translate(_upgrade.Details), GetStoreNote: GetLevel, GetBuyNote: GetNextLevel);
 
     // Guarda o upgrade
-    public BulkUpgradeOffer(Func<IEnumerable<FoodStore>> getStores, MoneyManager money, UpgradeData upgrade) : base(getStores, money)
+    public BulkUpgradeOffer(Func<IEnumerable<FoodStore>> getStores, UpgradeData upgrade) : base(getStores)
     {
         _upgrade = upgrade;
     }
@@ -28,6 +28,15 @@ public class BulkUpgradeOffer : BulkOffer
     private StoreNote GetLevel(FoodStore store)
     {
         return new StoreNote(Icon, $"{store.Upgrades.GetLevel(_upgrade)}/{_upgrade.MaxLevel}");
+    }
+
+    // Nível que a loja vai ter com a compra, como "3 > 4". Quem fica de fora continua com o nível de agora
+    private StoreNote GetNextLevel(FoodStore store)
+    {
+        if (!WillBuy(store)) return GetLevel(store) with { WillBuy = false };
+
+        int level = store.Upgrades.GetLevel(_upgrade);
+        return new StoreNote(Icon, $"{level} > {level + 1}", WillBuy: true);
     }
 
     // Só as lojas que não chegaram no nível máximo
@@ -46,12 +55,6 @@ public class BulkUpgradeOffer : BulkOffer
     protected override void Buy(FoodStore store)
     {
         store.Upgrades.TryBuy(_upgrade);
-    }
-
-    // As de nível menor vêm primeiro, para quem não tem Atendente ganhar um antes
-    protected override int GetOrder(FoodStore store)
-    {
-        return store.Upgrades.GetLevel(_upgrade);
     }
 
     // Mostra o efeito do primeiro nível se alguma loja for ganhar ele

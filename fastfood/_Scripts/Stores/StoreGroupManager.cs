@@ -205,7 +205,7 @@ public partial class StoreGroupManager : Node
 
         store.DragTo(store.GlobalPosition + slot.Value - store.SnapRect.Position);
         SoundManager.Play(Sfx.Snap);
-        Juice.Of(store).Punch(0.03f);
+        store.Bounce(0.03f);
         _save.RequestSave();
     }
 

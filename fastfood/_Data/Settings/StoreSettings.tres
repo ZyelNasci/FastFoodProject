@@ -18,3 +18,7 @@ MaxQuickDelay = 5.0
 VipMultiplier = 5.0
 StreakTime = 8.0
 StreakLimit = 10
+FoodLevelBonus = 0.05
+MaxFoodLevel = 100
+FoodLevelPriceRate = 10.0
+FoodLevelPriceMultiplier = 1.08

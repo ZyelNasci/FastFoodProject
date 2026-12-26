@@ -2,73 +2,69 @@ using Godot;
 using System.Collections.Generic;
 using System.Linq;
 
-// Janela de compras colada em uma barraca. Mostra uma parte por vez: comidas, upgrades ou skins
+// Menu de compras de uma barraca, que cai da barra dela como um dropdown. Cada barraca tem o seu. Mostra uma parte por vez: comidas, upgrades ou skins
 public partial class ShopWindow : OfferWindow
 {
-    private const string GroupName = "ShopWindow";
+    // Sem abas, o título fica no lugar delas
+    protected override float TopWithoutTabs => _title.OffsetBottom + 2f;
 
     private FoodStore _store;
-    private Texture2D _defaultFrame;
+    private Label _title;
 
-    // Procura o Shop na cena
-    public static ShopWindow Find(SceneTree tree)
+    // Diz de qual barraca é este menu. Chamado antes de entrar na cena
+    public void Setup(FoodStore store)
     {
-        return tree.GetFirstNodeInGroup(GroupName) as ShopWindow;
+        _store = store;
     }
 
-    // Entra no grupo, para as barracas acharem
+    // Guarda o título
     public override void _Ready()
     {
         base._Ready();
-        AddToGroup(GroupName);
-        _defaultFrame = Sprite.Texture;
+        _title = GetNode<Label>("Title");
     }
 
-    // Abre uma parte do Shop na barraca, ou fecha se ela já está aberta
-    public void Toggle(FoodStore store, ShopSection section)
+    // Abre uma parte do Shop, ou fecha se ela já está aberta
+    public void Toggle(ShopSection section)
     {
-        if (store.OpenSection == section)
+        if (_store.OpenSection == section)
             Close();
         else
-            OpenFor(store, section);
+            OpenOver(section);
     }
 
-    // Abre uma parte do Shop colada na barraca. Há um Shop só, então ele sai da barraca em que estava
-    public void OpenFor(FoodStore store, ShopSection section)
+    // Abre uma parte do Shop
+    public void OpenOver(ShopSection section)
     {
-        // Só uma barraca fica com janela aberta por vez
-        StatsWindow.Find(GetTree())?.Close();
-        if (_store != store)
+        if (_store.OpenSection == null)
         {
-            Close();
-            _store = store;
-            _store.ShopChanged += OnStoreChanged;
+            _store.ShopChanged += RefreshItems;
+            _store.Money.Changed += OnMoneyChanged;
         }
 
-        GetNode<Label>("Title").Text = section.ToString();
-        MatchFrame();
-        ShowTabs(GetTabs(section).ToList());
-        AttachTo(store);
-        store.SetOpenSection(section);
+        var tabs = GetTabs(section).ToList();
+        _title.Text = section.ToString();
+        _title.Visible = tabs.Count == 1;
+        ShowTabs(tabs);
+        AttachTo(_store);
+        _store.SetOpenSection(section);
     }
 
     // Fecha e deixa de acompanhar a barraca
     public override void Close()
     {
         base.Close();
-        if (_store != null)
-        {
-            _store.ShopChanged -= OnStoreChanged;
-            _store.SetOpenSection(null);
-        }
+        if (_store.OpenSection == null) return;
 
-        _store = null;
+        _store.ShopChanged -= RefreshItems;
+        _store.Money.Changed -= OnMoneyChanged;
+        _store.SetOpenSection(null);
     }
 
-    // Cria todas as ofertas de uma parte do Shop para uma barraca, mesmo com a janela fechada
-    public IEnumerable<ShopOffer> CreateOffers(FoodStore store, ShopSection section)
+    // Cria todas as ofertas de uma parte do Shop, mesmo com a janela fechada
+    public IEnumerable<ShopOffer> CreateOffers(ShopSection section)
     {
-        return GetTabs(section).SelectMany(tab => tab.CreateOffers(store, Catalog));
+        return GetTabs(section).SelectMany(GetOffers);
     }
 
     // Mostra as ofertas da aba para a barraca
@@ -83,16 +79,9 @@ public partial class ShopWindow : OfferWindow
         return Tabs.Cast<StoreTab>().Where(tab => tab.Section == section);
     }
 
-    // Atualiza a lista e a moldura depois de uma compra ou troca
-    private void OnStoreChanged()
+    // Atualiza a lista quando o dinheiro da barraca muda
+    private void OnMoneyChanged(double total)
     {
         RefreshItems();
-        MatchFrame();
-    }
-
-    // Usa a versão para menus da moldura que a barraca está usando
-    private void MatchFrame()
-    {
-        Sprite.Texture = _store.MenuFrame ?? _defaultFrame;
     }
 }

@@ -6,11 +6,11 @@
 [resource]
 script = ExtResource("1_script")
 DisplayName = "Big appetite"
-Description = "+10% big orders"
+Description = "+1% big orders"
 Details = "Raises the chance of an order with one food of each category on sale."
 Icon = ExtResource("2_icon")
 Type = 4
-BonusPerLevel = 0.1
-MaxLevel = 10
+BonusPerLevel = 0.01
+MaxLevel = 100
 BasePrice = 250
-PriceMultiplier = 2.0
+PriceMultiplier = 1.08

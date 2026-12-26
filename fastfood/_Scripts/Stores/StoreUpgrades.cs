@@ -12,10 +12,10 @@ public class StoreUpgrades
     public event Action Changed;
 
     private readonly Dictionary<UpgradeData, int> _levels = new();
-    private readonly MoneyManager _money;
+    private readonly Wallet _money;
 
     // Guarda de onde sai o dinheiro
-    public StoreUpgrades(MoneyManager money)
+    public StoreUpgrades(Wallet money)
     {
         _money = money;
     }

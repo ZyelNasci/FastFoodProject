@@ -6,11 +6,11 @@
 [resource]
 script = ExtResource("1_script")
 DisplayName = "Streak"
-Description = "+2% in a row"
+Description = "+0.5% in a row"
 Details = "Each food you deliver in a row pays more than the last, up to 10. It ends if you leave a customer waiting for 8 seconds."
 Icon = ExtResource("2_icon")
 Type = 8
-BonusPerLevel = 0.02
-MaxLevel = 10
+BonusPerLevel = 0.005
+MaxLevel = 100
 BasePrice = 600
-PriceMultiplier = 2.0
+PriceMultiplier = 1.08

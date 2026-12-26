@@ -2,7 +2,50 @@
 
 Registro de decisões e combinados. Mais recente no topo.
 
+## 2026-12-26
+- Combinado: a build principal fica solta em `Builds/`, e as de teste em `Builds/TestesBuild/`, uma pasta para cada.
+- Descoberto: o brilho na abertura era o `default_clear_color` cinza com transparência total. O Windows soma essa cor na tela, então numa janela transparente ela precisa ser preta.
+- Descoberto: no segundo Windows + D, outro programa que também fica sempre na frente, como o app do Claude, voltava por cima do jogo.
+- Decidido pelo Claude: o `WindowKeeper` confere a janela a cada quadro, traz ela de volta se algo esconder, e insiste em ficar na frente por 1,5 segundo depois de cada troca de foco.
+
 ## 2026-12-25
+- Combinado: o jogo não some com o Windows + D.
+- Decidido pelo Claude: isso vale com "Always on top" ligado, e aí o jogo também não minimiza. Desligado, ele minimiza normalmente.
+- Combinado: o menu da loja preenche toda a área de vendas e clientes, sem borda própria.
+- Combinado: o menu da loja cai da barra dela, como o dropdown, em vez de parecer uma janela em cima de outra. O dropdown continua. Substitui o menu com moldura e barra próprias.
+- Combinado: o botão que sobe o nível da comida mostra o ganho antes do preço, como "+5%".
+- Decidido pelo Claude: com um menu aberto, o botão de lista fecha ele e abre o dropdown no lugar.
+- Decidido pelo Claude: o menu é igual em todas as skins. As molduras de menu de cada skin saíram do projeto.
+- Decidido pelo Claude: nas linhas de compra, o botão verde fica embaixo da foto e do nome, para caber o ganho e o preço.
+- Descoberto: ao voltar do Windows + D, o Godot usa a altura da tela inteira, e o desenho sai do lugar do clique. O `WindowManager` tira e põe a borda quando a janela volta.
+- Combinado: as comidas também têm upgrades. São 100 níveis, e cada um soma 5% do valor da comida. O primeiro custa 10 vezes o valor dela, e os seguintes sobem 8%.
+- Combinado: na loja, a comida comprada tem um botão de usar e um de subir de nível. No menu principal há um botão só: quem não tem a comida compra, e quem já tem sobe um nível. Substitui a decisão de que o menu principal só compra.
+- Combinado: as vendas contam os centavos por dentro, e a tela mostra números inteiros. Substitui o arredondamento de cada venda.
+- Decidido pelo Claude: no menu principal, a etiqueta da comida mostra o nível em cada loja no lugar do ✔. O ✖ continua em quem não tem.
+- Decidido pelo Claude: a bolinha só avisa dos níveis da comida em uso, senão ficaria quase sempre acesa.
+- Decidido pelo Claude: preços a partir de 1 milhão ficam curtos nos botões, como "$ 2,55M", para caber na linha.
+- Combinado: a segunda moeda tem um símbolo próprio, no lugar do cifrão.
+- Decidido pelo Claude: o símbolo é um diamante. O ganho por segundo do menu principal também usa ele, porque é o que entra na segunda moeda.
+- Combinado: a barra do Group tem botões que aumentam e diminuem todas as lojas do grupo, e elas se arrumam sozinhas.
+- Combinado: os menus da loja abrem por cima dela, com o fundo um pouco transparente para ver a loja funcionando. Substitui o combinado de janelas de compras coladas ao lado.
+- Combinado: cada loja tem o seu menu, e vários ficam abertos ao mesmo tempo. Substitui o combinado de só uma loja com a janela aberta por vez.
+- Decidido pelo Claude: o menu da loja não cobre o visor de dinheiro, para o jogador ver quanto tem ao comprar e trocar entre Upgrades e Foods. O fundo é 80% opaco.
+
+- Decidido pelo Claude: os botões do Group não mudam o tamanho do menu principal, só o lugar. Se o grupo aumentado não cabe na tela, as lojas se arrumam em fileiras.
+- Combinado: cada loja tem o próprio dinheiro, e as compras de upgrades, comidas e skins dela saem dele. Substitui a decisão de um dinheiro só para todas.
+- Combinado: o dinheiro do menu principal é uma segunda moeda, de outra cor. Todo dinheiro que entra nas lojas soma nela, e ela compra lojas novas. Vai servir para outras coisas, como o prestígio.
+- Combinado: o prestígio vai zerar tudo, mas os detalhes ficam para depois.
+- Combinado: uma loja nova começa zerada, sem nenhum upgrade.
+- Combinado: as skins são de cada loja e se compram no dropdown dela. Saíram do menu principal. Substitui a decisão de que a skin vale para o jogo todo.
+- Decidido pelo Claude: a segunda moeda é azul, e o botão de loja nova também, porque é pago com ela.
+- Decidido pelo Claude: em Upgrades e Foods do menu principal, cada loja paga a sua parte, e só entram as que têm dinheiro. Não há mais ordem por nível, porque uma loja não tira dinheiro da outra.
+- Decidido pelo Claude: a skin comprada já começa a ser usada, como as comidas.
+- Decidido pelo Claude: num save antigo, o dinheiro fica com a primeira loja, cada loja fica com as skins que já usava, e a segunda moeda começa com tudo o que as lojas já faturaram.
+- Combinado: com o mouse no botão de compra de um upgrade, no menu principal, as lojas mostram quais vão receber.
+- Decidido pelo Claude: quem recebe fica com a etiqueta verde e o nível novo, como "8 > 9", e as outras ficam apagadas. Vale também para as comidas, com um "+".
+- Combinado: todos os upgrades vão até o nível 100. Substitui os máximos de 10 e de 30 níveis.
+- Decidido pelo Claude: os preços sobem 12% por nível em Mais clientes e Preço melhor, e 8% nos outros. O Atendente segue com 4%. Dobrando, o nível 100 seria impossível de comprar.
+- Decidido pelo Claude: cada nível soma menos em Gorjetas melhores, Fome grande, Cliente VIP, Gorjeta gorda, Mão de ouro, Sequência e Praça de alimentação. No nível 100, a chance de gorjeta é 52%, a de pedido completo é 100% e a de VIP é 20%. Mais clientes e Preço melhor continuam com 20% por nível, para as lojas de quem já joga não perderem renda neles.
 - Combinado: seis upgrades novos: Fome grande, Gorjeta gorda, Cliente VIP, Mão de ouro, Sequência e Praça de alimentação.
 - Combinado: uma barrinha fina separa os itens nas listas de melhorias e de comidas.
 - Decidido pelo Claude: os seis têm 10 níveis e dobram de preço a cada um. Preços e bônus são provisórios.

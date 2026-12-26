@@ -4,7 +4,7 @@ using System.Collections.Generic;
 // Estatísticas de uma barraca. O faturamento, as comidas vendidas e os clientes atendidos ficam salvos
 public class StoreStats
 {
-    private const string EarnedKey = "earned";
+    public const string EarnedKey = "earned";
     private const string FoodsKey = "foods_sold";
     private const string CustomersKey = "customers_served";
 

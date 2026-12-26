@@ -70,9 +70,6 @@ msgstr "Em uso"
 msgid "Use"
 msgstr "Usar"
 
-msgid "Owned"
-msgstr "Comprado"
-
 msgid "Max"
 msgstr "Máx"
 
@@ -174,8 +171,8 @@ msgstr "+20% por venda"
 msgid "Better tips"
 msgstr "Mais gorjetas"
 
-msgid "+2% tip chance"
-msgstr "+2% de gorjeta"
+msgid "+0.5% tip chance"
+msgstr "+0,5% de gorjeta"
 
 msgid "Attendant"
 msgstr "Atendente"
@@ -351,17 +348,23 @@ msgstr "Cada loja vende um acompanhamento por vez."
 msgid "Each store sells one drink at a time."
 msgstr "Cada loja vende uma bebida por vez."
 
-msgid "The stores that buy it start selling it right away."
-msgstr "As lojas que compram já começam a vender."
+msgid "Stores without it buy it and start selling it right away. The others go up one level."
+msgstr "As lojas sem ela compram e já começam a vender. As outras sobem um nível."
 
-msgid "Buy it once and use it in every store. To change it, open Skins in the list button of the store."
-msgstr "Compre uma vez e use em todas as lojas. Para trocar, abra Skins no botão de lista da loja."
+msgid "Each level adds {0}% to its value."
+msgstr "Cada nível aumenta o valor dela em {0}%."
 
-msgid "One more store to earn money. It has its own foods and upgrades."
-msgstr "Mais uma loja para ganhar dinheiro. Ela tem comidas e melhorias próprias."
+msgid "+{0}% value"
+msgstr "+{0}% no valor"
 
-msgid "Keeps the game in front of the other windows of the computer."
-msgstr "Deixa o jogo na frente das outras janelas do computador."
+msgid "Only for this store, which starts using it right away."
+msgstr "Só para esta loja, que já começa a usar."
+
+msgid "It has its own money and starts from zero. You pay with the blue money ◆, which adds up everything your stores earn."
+msgstr "Ela tem dinheiro próprio e começa do zero. Você paga com o dinheiro azul ◆, que soma tudo o que suas lojas ganham."
+
+msgid "Keeps the game in front of the other windows of the computer, even with Windows + D."
+msgstr "Deixa o jogo na frente das outras janelas do computador, até com Windows + D."
 
 msgid "Stores placed side by side form a group and move together."
 msgstr "Lojas encostadas formam um grupo e andam juntas."
@@ -374,8 +377,8 @@ msgstr "{0} por segundo"
 msgid "Big appetite"
 msgstr "Fome grande"
 
-msgid "+10% big orders"
-msgstr "+10% completos"
+msgid "+1% big orders"
+msgstr "+1% completos"
 
 msgid "Raises the chance of an order with one food of each category on sale."
 msgstr "Aumenta a chance de um pedido com uma comida de cada categoria à venda."
@@ -383,8 +386,8 @@ msgstr "Aumenta a chance de um pedido com uma comida de cada categoria à venda.
 msgid "Bigger tips"
 msgstr "Gorjeta gorda"
 
-msgid "+25% tip size"
-msgstr "+25% na gorjeta"
+msgid "+5% tip size"
+msgstr "+5% na gorjeta"
 
 msgid "Each tip is worth more. Without this upgrade, it is worth the same as the order."
 msgstr "Cada gorjeta vale mais. Sem este upgrade, ela vale o mesmo que o pedido."
@@ -392,8 +395,8 @@ msgstr "Cada gorjeta vale mais. Sem este upgrade, ela vale o mesmo que o pedido.
 msgid "VIP customer"
 msgstr "Cliente VIP"
 
-msgid "+1% VIP chance"
-msgstr "+1% de VIP"
+msgid "+0.2% VIP chance"
+msgstr "+0,2% de VIP"
 
 msgid "Sometimes a golden customer comes in and pays 5 times more."
 msgstr "Às vezes chega um cliente dourado, que paga 5 vezes mais."
@@ -401,8 +404,8 @@ msgstr "Às vezes chega um cliente dourado, que paga 5 vezes mais."
 msgid "Golden hand"
 msgstr "Mão de ouro"
 
-msgid "+50% by hand"
-msgstr "+50% na mão"
+msgid "+10% by hand"
+msgstr "+10% na mão"
 
 msgid "The foods you deliver yourself pay more. It does not count for the Attendant."
 msgstr "As comidas que você mesmo entrega rendem mais. Não vale para o Atendente."
@@ -410,8 +413,8 @@ msgstr "As comidas que você mesmo entrega rendem mais. Não vale para o Atenden
 msgid "Streak"
 msgstr "Sequência"
 
-msgid "+2% in a row"
-msgstr "+2% por entrega"
+msgid "+0.5% in a row"
+msgstr "+0,5% por entrega"
 
 msgid "Each food you deliver in a row pays more than the last, up to 10. It ends if you leave a customer waiting for 8 seconds."
 msgstr "Cada comida que você entrega em seguida rende mais que a anterior, até 10. Acaba se um cliente ficar esperando por 8 segundos."
@@ -419,8 +422,8 @@ msgstr "Cada comida que você entrega em seguida rende mais que a anterior, até
 msgid "Food court"
 msgstr "Praça de\nalimentação"
 
-msgid "+2% per store"
-msgstr "+2% por loja"
+msgid "+0.5% per store"
+msgstr "+0,5% por loja"
 
 msgid "This store earns more for each other store in the same group."
 msgstr "Esta loja rende mais para cada outra loja do mesmo grupo."

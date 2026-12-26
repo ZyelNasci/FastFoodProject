@@ -1,54 +1,65 @@
 using Godot;
+using System.Linq;
 
-// Autoload. Guarda o dinheiro do jogador, somado de todas as barracas
+// Autoload. Guarda a segunda moeda, a do menu principal, que soma tudo que entra em todas as barracas.
+// O dinheiro de cada barraca fica nela mesma
 public partial class MoneyManager : Node
 {
     private const string Section = "player";
-    private const string TotalKey = "money";
+    private const string CoinsKey = "coins";
 
-    // Avisa que o total mudou
-    [Signal] public delegate void TotalChangedEventHandler(double total);
-
-    public double Total { get; private set; }
-
-    private SaveManager _save;
+    // Segunda moeda. Gastar o dinheiro de uma barraca não mexe nela
+    public Wallet Coins { get; private set; }
 
     // Carrega o total salvo e passa a participar do save
     public override void _Ready()
     {
-        _save = GetNode<SaveManager>("/root/SaveManager");
-        Total = _save.Data.GetValue(Section, TotalKey, 0.0).AsDouble();
-        _save.Saving += data => data.SetValue(Section, TotalKey, Total);
-        _save.ProgressReset += () => SetTotal(0);
+        var save = GetNode<SaveManager>("/root/SaveManager");
+        Coins = new Wallet(Load(save.Data));
+        Coins.Changed += _ => save.RequestSave();
+        save.Saving += data => data.SetValue(Section, CoinsKey, Coins.Total);
+        save.ProgressReset += Coins.Clear;
     }
 
-    // Soma um valor ao total e salva
-    public void Add(double value)
+    // Escreve um valor da segunda moeda, com o símbolo dela. As fontes do jogo desenham ele como uma pedra preciosa
+    public static string FormatCoins(double value, int decimals = 0)
     {
-        SetTotal(Total + value);
-        _save.RequestSave();
+        return "◆ " + LanguageManager.FormatNumber(decimals == 0 ? DropCents(value) : value, decimals);
     }
 
-    // Gasta um valor e salva. Devolve falso, sem gastar nada, se o dinheiro não dá
-    public bool TrySpend(double value)
+    // Escreve um valor do dinheiro das barracas com os centavos, se houver
+    public static string FormatExact(double value)
     {
-        if (Total < value) return false;
-
-        SetTotal(Total - value);
-        _save.RequestSave();
-        return true;
+        double rounded = System.Math.Round(value, 2);
+        return "$ " + LanguageManager.FormatNumber(rounded, rounded % 1.0 == 0.0 ? 0 : 2);
     }
 
-    // Escreve um valor do jeito que ele aparece no jogo
+    // Escreve um preço para caber num botão. A partir de um milhão fica curto, como "$ 2,55M", e arredonda para cima, para não
+    // parecer mais barato do que é
+    public static string FormatPrice(double value)
+    {
+        const double million = 1000000.0;
+        return value < million ? Format(value) : $"$ {LanguageManager.FormatNumber(System.Math.Ceiling(value / million * 100.0) / 100.0, 2)}M";
+    }
+
+    // Tira os centavos. Arredondar para cima mostraria um dinheiro que ainda não dá para a compra
+    private static double DropCents(double value)
+    {
+        const double tolerance = 0.001;
+        return System.Math.Floor(value + tolerance);
+    }
+
+    // Escreve um valor do dinheiro das barracas, sem os centavos
     public static string Format(double value)
     {
-        return "$ " + LanguageManager.FormatNumber(value);
+        return "$ " + LanguageManager.FormatNumber(DropCents(value));
     }
 
-    // Muda o total e avisa
-    private void SetTotal(double total)
+    // Lê o total do save. Num save de antes da segunda moeda, começa com o que as barracas já faturaram
+    private static double Load(ConfigFile data)
     {
-        Total = total;
-        EmitSignal(SignalName.TotalChanged, Total);
+        if (data.HasSectionKey(Section, CoinsKey)) return data.GetValue(Section, CoinsKey).AsDouble();
+
+        return data.GetSections().Sum(section => data.GetValue(section, StoreStats.EarnedKey, 0.0).AsDouble());
     }
 }

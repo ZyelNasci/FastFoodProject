@@ -13,15 +13,16 @@ public partial class ShopBadge : OfferBadge
     {
         _store = store;
         _store.ShopChanged += Refresh;
+        _store.Money.Changed += _ => Refresh();
         _store.OpenSectionChanged += Refresh;
 
-        // O Shop pode ficar pronto depois da barraca
+        // O Shop da barraca fica pronto depois dela
         Callable.From(Refresh).CallDeferred();
     }
 
     // Ofertas desta parte do Shop para a barraca
     protected override IEnumerable<ShopOffer> GetOffers()
     {
-        return _store == null ? null : ShopWindow.Find(GetTree())?.CreateOffers(_store, Section);
+        return _store?.Shop?.CreateOffers(Section);
     }
 }

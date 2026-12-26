@@ -8,6 +8,7 @@ Nada disto precisa de código. Os caminhos são a partir da pasta `fastfood`.
 3. No Inspector, preencha `DisplayName`, `Category`, `Texture`, `Price` (quanto rende) e `UnlockPrice` (quanto custa no Shop). A área de clique e de colisão usa o tamanho da imagem, então corte as bordas vazias.
 4. Pronto: ela aparece no Shop e na janela Foods do menu principal sozinha. Com `UnlockPrice` 0, toda barraca já começa com ela.
 5. Não renomeie o arquivo depois de lançar o jogo: o save usa o nome dele.
+6. Os níveis funcionam sozinhos em qualquer comida. O bônus, o máximo e os preços deles ficam em `_Data/Settings/StoreSettings.tres`, nos campos que começam com `FoodLevel` e em `MaxFoodLevel`.
 
 ## Upgrade novo
 1. Em `_Data/Upgrades`, crie um Resource do tipo `UpgradeData`. Ele aparece sozinho no Shop e na janela Upgrades do menu principal.
@@ -20,9 +21,9 @@ Nada disto precisa de código. Os caminhos são a partir da pasta `fastfood`.
 ## Skin nova
 1. Faça um PNG de 148 x 211, do tamanho da janela:
    - **Moldura:** copie `_Sprites/Skins/Frames/Wood.png` e mude o desenho, sem mudar as áreas transparentes.
-   - Toda moldura pede também a versão para as janelas de compras, de 148 x 210. Copie `_Sprites/Skins/Menus/Wood.png` e ponha em `MenuTexture`. Sem ela, a janela fica de madeira.
+
    - **Background:** copie `_Sprites/Skins/Backgrounds/Diner.png`. Deixe o centro calmo, porque o cliente fica ali.
-2. Em `_Data/Skins`, crie um Resource do tipo `SkinData` com nome, `Category`, imagem e preço. Ela aparece sozinha na janela de skins do menu principal.
+2. Em `_Data/Skins`, crie um Resource do tipo `SkinData` com nome, `Category`, imagem e preço. Ela aparece sozinha em Skins, no dropdown de cada loja.
 3. Com `UnlockPrice` 0, ela já vem com o jogo. Não renomeie o arquivo depois de lançar: o save usa o nome dele.
 
 ## Aparência dos clientes
@@ -58,6 +59,7 @@ Ficam em `_Data/Settings/WindowSettings.tres`, do menor para o maior. No mesmo a
 ## Textos e fontes
 - `Pixel.fnt` (tamanho 10) é a dos textos, `PixelOutline.fnt` (10) tem contorno, e `PixelDigital.fnt` (15) é a dos valores no visor.
 - Use sempre esses tamanhos, senão o texto embaça.
+- O símbolo da segunda moeda é a letra `◆`, desenhada como um diamante em `Pixel` e `PixelDigital`. No código, use `MoneyManager.FormatCoins`.
 - As letras com acento do português e do espanhol, o hiragana e o katakana já estão na fonte. Kanji e outros alfabetos precisam ser desenhados, nas duas: `Pixel` e `PixelOutline`.
 - **Traduções:** ficam em `_Localization/`, um arquivo `.po` por idioma. O `msgid` é o texto em inglês, igual ao da cena, do `.tres` ou do código, e o `msgstr` é a tradução. Um texto sem tradução aparece em inglês.
 - Todo texto novo do jogo, como o nome de uma comida, skin ou upgrade, precisa entrar nos três arquivos `.po`. Nas linhas de compra cabem cerca de 15 letras. Um nome maior pode ter `\n` na tradução, que quebra a linha.
@@ -82,12 +84,13 @@ Ficam em `_Data/Settings/WindowSettings.tres`, do menor para o maior. No mesmo a
 - Para ele cair, adicione um nó filho com o script `FallBehaviour`.
 
 ## Janela nova (precisa de código)
-- Herde de `PopupWindow` se ela abre e fecha, de `AttachedWindow` se abre colada em outra, ou de `FloatingWindow` se fica sempre aberta, e ponha a barra `WindowTopBar`. Use `_Prefabs/MainMenuWindow.tscn` como modelo.
-- Para uma janela com abas e lista, herde de `OfferWindow` e use `_Prefabs/SkinShopWindow.tscn` como modelo.
+- Herde de `PopupWindow` se ela abre e fecha, de `AttachedWindow` se abre no lugar ou dentro de outra, ou de `FloatingWindow` se fica sempre aberta, e ponha a barra `WindowTopBar`. Use `_Prefabs/MainMenuWindow.tscn` como modelo.
+- Para uma janela com abas e lista, herde de `OfferWindow` e use `_Prefabs/BulkShopWindow.tscn` como modelo.
 - Para uma `AttachedWindow` aparecer no lugar da outra, como as telas do menu principal, ligue `ReplacesHost` e ponha a barra com `BackButton`. Use `_Prefabs/SettingsWindow.tscn` como modelo.
 - **Balão de informação:** chame `InfoBalloon.Attach(controle, () => new InfoText(nome, explicação, valores))`, com os textos já traduzidos. Para ele abrir só em algumas partes do controle, passe elas no fim. Numa oferta do Shop, preencha o `Details` dela.
 - Preencha o `SaveId` com um nome que nenhuma outra janela usa. As coladas não precisam.
-- Uma `AttachedWindow` abre com `AttachTo`. Colada ao lado, ela não usa a barra `WindowTopBar`. Use `_Prefabs/StatsWindow.tscn` como modelo.
+- Uma `AttachedWindow` abre com `AttachTo`. Sem `ReplacesHost`, ela é um painel que cai da barra da outra, como os menus das lojas. Use `_Prefabs/StatsWindow.tscn` como modelo.
+- Um menu de loja existe uma vez para cada loja. Quem cria é o `StoreManager`, e a imagem do painel, com a transparência, é a `_Sprites/UI/StoreMenuPanel.png`.
 - Para salvar algo a mais, sobrescreva o `WriteSave` e chame `SaveManager.RequestSave()` quando o valor mudar.
 
 ## Camadas de física

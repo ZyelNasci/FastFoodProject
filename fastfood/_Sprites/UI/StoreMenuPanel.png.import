@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://v72ijrker8j3"
-path="res://.godot/imported/Sakura.png-474fe4f53584e7c67e14b3dd6385ef5a.ctex"
+uid="uid://cbjrlxk6sckrq"
+path="res://.godot/imported/StoreMenuPanel.png-846ca1d4f7ec89a0864c680688e7443a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://_Sprites/Skins/Menus/Sakura.png"
-dest_files=["res://.godot/imported/Sakura.png-474fe4f53584e7c67e14b3dd6385ef5a.ctex"]
+source_file="res://_Sprites/UI/StoreMenuPanel.png"
+dest_files=["res://.godot/imported/StoreMenuPanel.png-846ca1d4f7ec89a0864c680688e7443a.ctex"]
 
 [params]
 

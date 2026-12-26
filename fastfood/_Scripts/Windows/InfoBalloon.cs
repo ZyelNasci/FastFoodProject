@@ -22,6 +22,9 @@ public partial class InfoBalloon : PanelContainer
     // Controles com balão, de onde vem o texto de cada um e as partes em que o mouse abre o balão
     private static readonly Dictionary<Control, (Func<InfoText> GetInfo, Control[] Areas)> Sources = new();
 
+    // Botão de compra de cada controle, para quem tem um
+    private static readonly Dictionary<Control, Button> BuyButtons = new();
+
     private ClickThroughManager _mouse;
     private Label _title;
     private Label _body;
@@ -38,6 +41,13 @@ public partial class InfoBalloon : PanelContainer
     {
         Sources[source] = (getInfo, areas.Length > 0 ? areas : new[] { source });
         source.TreeExiting += () => Sources.Remove(source);
+    }
+
+    // Diz qual é o botão de compra de um controle com balão. Com o mouse nele, as etiquetas mostram quais lojas recebem a compra
+    public static void SetBuyButton(Control source, Button button)
+    {
+        BuyButtons[source] = button;
+        source.TreeExiting += () => BuyButtons.Remove(source);
     }
 
     // Começa escondido
@@ -72,7 +82,7 @@ public partial class InfoBalloon : PanelContainer
         _wait -= delta;
         if (_wait > 0f) return;
 
-        ShowStoreTags(_current);
+        ShowStoreTags(_current, position);
         if (Sources[_current].Areas.Any(area => area.GetGlobalRect().HasPoint(position)))
             ShowFor(_current);
         else
@@ -135,15 +145,19 @@ public partial class InfoBalloon : PanelContainer
         }
     }
 
-    // Mostra em cada loja a etiqueta do item, se ele tiver uma
-    public void ShowStoreTags(Control source)
+    // Mostra em cada loja a etiqueta do item, se ele tiver uma. No botão de compra ligado, mostra a etiqueta da compra
+    public void ShowStoreTags(Control source, Vector2 position)
     {
         InfoText info = Sources[source].GetInfo();
         if (info?.GetStoreNote == null) return;
 
+        bool isBuying = info.GetBuyNote != null && BuyButtons.TryGetValue(source, out Button button)
+            && !button.Disabled && button.GetGlobalRect().HasPoint(position);
+        Func<FoodStore, StoreNote> getNote = isBuying ? info.GetBuyNote : info.GetStoreNote;
+
         _hasStoreTags = true;
         foreach (FoodStore store in GetStores())
-            store.Tag.Display(info.GetStoreNote(store));
+            store.Tag.Display(getNote(store));
     }
 
     // Todas as lojas do jogador
