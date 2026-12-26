@@ -16,7 +16,7 @@ public class BulkUpgradeOffer : BulkOffer
     public override string PurchaseId => $"{_upgrade.Id} {Stores.Select(store => store.Upgrades.GetLevel(_upgrade)).DefaultIfEmpty().Min()}";
 
     // Explica o upgrade no balão e mostra o nível em cada loja
-    public override InfoText Details => new(LanguageManager.Translate(Title), LanguageManager.Translate(_upgrade.Details), GetStoreNote: GetLevel);
+    public override InfoText Details => new(LanguageManager.TranslateInline(Title), LanguageManager.Translate(_upgrade.Details), GetStoreNote: GetLevel);
 
     // Guarda o upgrade
     public BulkUpgradeOffer(Func<IEnumerable<FoodStore>> getStores, MoneyManager money, UpgradeData upgrade) : base(getStores, money)

@@ -336,8 +336,8 @@ msgstr "おきゃくが はやく くる. みせに はいれるのは 3にん�
 msgid "Customers pay more for all the foods of the store."
 msgstr "みせの たべものが ぜんぶ たかく うれる."
 
-msgid "Raises the chance of a tip. A tip is worth the same as the order."
-msgstr "チップを もらいやすくなる. チップは ちゅうもんと おなじ がく."
+msgid "Raises the chance of a tip."
+msgstr "チップを もらいやすくなる."
 
 msgid "A hand delivers the orders for you while the game is open. The next levels make it faster."
 msgstr "ゲームちゅう てが かわりに たべものを わたす. レベルが あがると はやくなる."
@@ -369,3 +369,58 @@ msgstr "となりどうしの みせが グループになって いっしょに
 # Ganho por segundo no menu principal
 msgid "{0} per second"
 msgstr "まいびょう {0}"
+
+# Upgrades de pedidos, de entrega na mão e de grupo
+msgid "Big appetite"
+msgstr "おおぐい"
+
+msgid "+10% big orders"
+msgstr "+10% フルオーダー"
+
+msgid "Raises the chance of an order with one food of each category on sale."
+msgstr "うっている しゅるいを ぜんぶ たのむ おきゃくが ふえる."
+
+msgid "Bigger tips"
+msgstr "おおきな チップ"
+
+msgid "+25% tip size"
+msgstr "+25% チップ"
+
+msgid "Each tip is worth more. Without this upgrade, it is worth the same as the order."
+msgstr "チップの がくが ふえる. この アップグレードが ないと ちゅうもんと おなじ がく."
+
+msgid "VIP customer"
+msgstr "VIP きゃく"
+
+msgid "+1% VIP chance"
+msgstr "+1% VIPりつ"
+
+msgid "Sometimes a golden customer comes in and pays 5 times more."
+msgstr "ときどき きんいろの おきゃくが きて 5ばい はらう."
+
+msgid "Golden hand"
+msgstr "おうごんの て"
+
+msgid "+50% by hand"
+msgstr "+50% てわたし"
+
+msgid "The foods you deliver yourself pay more. It does not count for the Attendant."
+msgstr "じぶんで わたした たべものが たかく うれる. てんいんには きかない."
+
+msgid "Streak"
+msgstr "れんぞく"
+
+msgid "+2% in a row"
+msgstr "+2% れんぞく"
+
+msgid "Each food you deliver in a row pays more than the last, up to 10. It ends if you leave a customer waiting for 8 seconds."
+msgstr "つづけて わたすと だんだん たかく うれる. 10かいまで. おきゃくを 8びょう またせると おわる."
+
+msgid "Food court"
+msgstr "フードコート"
+
+msgid "+2% per store"
+msgstr "+2% みせごと"
+
+msgid "This store earns more for each other store in the same group."
+msgstr "おなじ グループの ほかの みせの かずだけ たかく うれる."

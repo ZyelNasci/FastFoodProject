@@ -23,6 +23,12 @@ public partial class CustomerSpawner : Node2D
     // Multiplica o tempo de espera pelo próximo cliente: 0,5 é a metade
     public float DelayMultiplier { get; set; } = 1f;
 
+    // Chance de o cliente pedir um produto de cada categoria à venda, de 0 a 1
+    public float FullOrderChance { get; set; }
+
+    // Chance de o cliente ser VIP, de 0 a 1
+    public float VipChance { get; set; }
+
     // Volume dos sons dos clientes, em decibéis
     public float SoundVolume { get; set; }
 
@@ -88,6 +94,7 @@ public partial class CustomerSpawner : Node2D
 
         var customer = CustomerScene.Instantiate<Customer>();
         customer.SoundVolume = SoundVolume;
+        customer.IsVip = GD.Randf() < VipChance;
         customer.Place = new Vector2(slot, 0f);
         customer.OrderCompleted += () => OnOrderCompleted(customer);
         customer.Left += () => _freeSlots.Add(slot);
@@ -117,7 +124,8 @@ public partial class CustomerSpawner : Node2D
     // Sorteia quantos e quais produtos entram no pedido, sem repetir
     private IEnumerable<FoodData> CreateOrder()
     {
-        int size = GD.RandRange(1, Mathf.Min(_settings.MaxOrderSize, _menu.Count));
+        int max = Mathf.Min(_settings.MaxOrderSize, _menu.Count);
+        int size = GD.Randf() < FullOrderChance ? max : GD.RandRange(1, max);
         return _menu.OrderBy(_ => GD.Randi()).Take(size);
     }
 }

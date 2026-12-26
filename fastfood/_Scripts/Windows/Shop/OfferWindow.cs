@@ -12,7 +12,11 @@ public abstract partial class OfferWindow : AttachedWindow
     protected SkinManager Skins { get; private set; }
     protected IReadOnlyList<ShopTab> Tabs { get; private set; }
 
+    // Barrinha entre um item e outro
+    private static readonly Color DividerColor = new(1f, 0.9f, 0.75f, 0.22f);
+
     private readonly List<ShopItem> _items = new();
+    private readonly List<Control> _dividers = new();
     private MoneyManager _money;
     private ShopTab _tab;
     private Control _tabBar;
@@ -108,9 +112,19 @@ public abstract partial class OfferWindow : AttachedWindow
             item.QueueFree();
         }
 
+        foreach (Control divider in _dividers)
+        {
+            _list.RemoveChild(divider);
+            divider.QueueFree();
+        }
+
         _items.Clear();
+        _dividers.Clear();
         foreach (ShopOffer offer in GetOffers(_tab))
         {
+            if (_items.Count > 0)
+                AddDivider();
+
             var item = ItemScene.Instantiate<ShopItem>();
             _list.AddChild(item);
             item.Setup(offer, this);
@@ -118,6 +132,14 @@ public abstract partial class OfferWindow : AttachedWindow
         }
 
         RefreshItems();
+    }
+
+    // Põe uma barrinha fina no fim da lista, para separar o próximo item
+    private void AddDivider()
+    {
+        var divider = new ColorRect { Color = DividerColor, CustomMinimumSize = new Vector2(0f, 1f), MouseFilter = Control.MouseFilterEnum.Ignore };
+        _list.AddChild(divider);
+        _dividers.Add(divider);
     }
 
     // Atualiza as linhas quando o dinheiro muda
