@@ -2,6 +2,14 @@
 
 Registro de decisões e combinados. Mais recente no topo.
 
+## 2026-12-25
+- Combinado: o menu principal estica pelas beiradas e pelos cantos, como uma janela do Windows. A janela ganha espaço, e as letras ficam do mesmo tamanho. Os botões de diminuir e aumentar mudam as letras.
+- Combinado: as telas do menu principal usam o mesmo tamanho dele. Substitui a decisão de telas com lista mais altas que o menu.
+- Combinado: o menu principal encaixa nas lojas e entra no Group. Substitui a decisão de que ele não encaixa.
+- Combinado: ao fechar, o menu principal sai do grupo, mas o lugar dele fica guardado, até no save. Ao abrir, ele volta para lá, ou para o espaço livre mais perto.
+- Decidido pelo Claude: o tamanho mínimo do menu principal é o das telas mais altas, então a lista ficou 20 pixels mais alta em 2x e 30 em 3x.
+- Decidido pelo Claude: a loja nova não aparece encaixada no menu principal solto, e desvia dele quando há espaço.
+
 ## 2026-12-24
 - Combinado: compras têm um botão verde, que chama mais atenção. "Use", "In use", "Owned" e "Max" continuam discretos.
 - Combinado: um balão de informação aparece com o mouse em cima de algumas coisas, principalmente dos upgrades.

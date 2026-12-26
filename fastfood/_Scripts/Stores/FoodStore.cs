@@ -60,11 +60,8 @@ public partial class FoodStore : FloatingWindow
     // Comidas desta barraca que ainda não foram entregues
     public IReadOnlyCollection<Food> CounterFoods => _foods.Values;
 
-    // Área usada no encaixe: só a parte visível da janela, com metade do espaço entre lojas em volta
-    public Rect2 SnapRect => VisibleRect.Grow(WindowSettings.SnapGap / 2f);
-
-    // Diz se está na mão do jogador, ou acabou de ser solta e ainda não achou o lugar dela
-    public bool IsHeld => IsBeingMoved || _needsPlace;
+    // Encaixa nas outras barracas e entra nos grupos
+    public override bool CanGroup => true;
 
     private readonly HashSet<FoodData> _owned = new();
     private readonly Dictionary<FoodCategory, FoodData> _equipped = new();
@@ -72,8 +69,6 @@ public partial class FoodStore : FloatingWindow
     private MoneyManager _money;
     private CustomerSpawner _spawner;
     private MoneyCounter _moneyCounter;
-    private bool _isSnapped;
-    private bool _needsPlace;
 
     // Parte de dentro da janela, onde ficam os clientes e o balcão
     private static readonly Rect2 InnerArea = new(-70f, -83f, 139f, 162f);
@@ -108,44 +103,6 @@ public partial class FoodStore : FloatingWindow
         SoundManager.Play(Sfx.Fanfare);
         Juice.PopIn(0f, 0.2f);
         PixelBurst.Play(GetParent(), BurstType.Confetti, GlobalPosition, scale: Scale.X);
-    }
-
-    // Esquece o encaixe anterior ao pegar, para o som tocar só ao encaixar de novo
-    public override void StartDragging()
-    {
-        base.StartDragging();
-        _isSnapped = true;
-    }
-
-    // Ao ser arrastada, encaixa nas barracas próximas e por fora dos grupos, e entra ou sai dos grupos pelo caminho
-    public override void DragTo(Vector2 target)
-    {
-        if (IsBeingMoved)
-        {
-            _needsPlace = true;
-            var groups = StoreGroupManager.Find(GetTree());
-            groups.TryEnter(this, target - GlobalPosition);
-
-            List<Rect2> others = groups.GetSnapTargets(this);
-            var window = new Rect2(SnapRect.Position + target - GlobalPosition, SnapRect.Size);
-            Vector2 snapped = WindowSnapper.Snap(window, others, WindowSettings.SnapDistance);
-            target += snapped - window.Position;
-
-            groups.TryLeave(this, target - GlobalPosition);
-            UpdateSnapped(others.Any(other => StoreSnapper.AreJoined(other, new Rect2(snapped, window.Size))));
-        }
-
-        base.DragTo(target);
-    }
-
-    // Ao ser solta, por ela ou pela janela colada nela, se arruma no grupo em que estiver
-    public override void _Process(double delta)
-    {
-        base._Process(delta);
-        if (!_needsPlace || IsBeingMoved) return;
-
-        _needsPlace = false;
-        StoreGroupManager.Find(GetTree()).Drop(this);
     }
 
     // Diz se a comida já foi comprada para esta barraca
@@ -266,18 +223,6 @@ public partial class FoodStore : FloatingWindow
     {
         foreach (Food food in _foods.Values)
             food.MatchWindowScale(Scale);
-    }
-
-    // Faz um clique e um tranco quando a barraca encosta em outra
-    private void UpdateSnapped(bool isSnapped)
-    {
-        if (isSnapped && !_isSnapped)
-        {
-            SoundManager.Play(Sfx.Snap);
-            Juice.Punch(0.03f);
-        }
-
-        _isSnapped = isSnapped;
     }
 
     // Lê do save as comidas compradas e as que estão à venda. As de preço 0 toda barraca já tem

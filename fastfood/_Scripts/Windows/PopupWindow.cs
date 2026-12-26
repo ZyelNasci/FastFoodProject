@@ -77,7 +77,7 @@ public partial class PopupWindow : FloatingWindow
         _closing = null;
         Show();
         Modulate = Colors.White;
-        Juice.Pivot = null;
+        Juice.Pivot = Middle;
         Juice.HoldScale(Vector2.One);
         if (IsSwapping) return;
 

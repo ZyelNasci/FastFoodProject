@@ -12,4 +12,7 @@ public partial class WindowSettings : Resource
 
     /// <summary>Espaço, em pixels da tela, que fica entre duas lojas encaixadas. É igual nas laterais, em cima e embaixo, e os tamanhos maiores se ajustam a ele.</summary>
     [Export(PropertyHint.Range, "0,50,1")] public float SnapGap { get; private set; } = 4f;
+
+    /// <summary>Menor tamanho do menu principal ao puxar as beiradas, em pixels da imagem. Também é o tamanho em que ele começa.</summary>
+    [Export] public Vector2 MinStretchSize { get; private set; } = new(148f, 210f);
 }

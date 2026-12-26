@@ -81,13 +81,15 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
   - botão de lista, que abre o dropdown da loja;
   - botão de casinha, que abre o menu principal.
 - No canto direito do visor de dinheiro ficam os botões de Upgrades (seta) e de Foods (hambúrguer), para não cobrir o enfeite da moldura.
-- São 3 tamanhos de janela: 1x, 2x e 3x. Toda loja começa em 2x, a primeira e as compradas. O menu principal tem tamanho próprio, só em 2x e 3x, e começa em 3x.
+- São 3 tamanhos de janela: 1x, 2x e 3x. Toda loja começa em 2x, a primeira e as compradas. O menu principal tem tamanho próprio, só em 2x e 3x, e começa em 3x. Nele, esses botões mudam as letras, e a janela muda junto.
+- O menu principal também estica pelas beiradas e pelos cantos, como uma janela do Windows, e o lado oposto fica parado. As letras continuam do mesmo tamanho, e as listas mostram mais itens. O mínimo é o tamanho inicial, e o máximo é a tela. A beirada encaixa nas janelas vizinhas e, dentro de um grupo, para ao encostar em outra. O tamanho fica salvo.
 - Os tamanhos se completam: uma loja 2x tem o tamanho exato de 2 lojas 1x mais o espaço entre elas, e uma 3x o de 3 lojas mais os 2 espaços. Vale na largura e na altura.
 - As janelas ficam dentro de uma tela transparente única.
 - Ao arrastar uma loja para perto de outra, ela encaixa: encosta pelas laterais, por cima ou por baixo, e alinha as pontas. O espaço entre elas é igual em todos os lados. Puxar mais solta.
 - A loja nova aparece encaixada num espaço livre ao lado das outras.
 - Duas lojas soltas que se encaixam formam um grupo, com uma moldura em volta, de fundo bem transparente, e uma barra "Group" em cima. Arrastar a barra move todas juntas, e arrastar uma loja separa só ela. As outras continuam no mesmo grupo, a não ser que sobre só uma.
 - Um grupo encaixa em outro pela moldura, e os dois continuam separados, cada um com a sua barra. Uma loja solta também encaixa por fora de um grupo sem entrar nele. Para entrar, ela precisa ser puxada para dentro da área do grupo, e ao soltar vai para o lugar livre mais perto. A moldura se ajusta durante o arrasto, quando uma loja entra, sai ou anda dentro dele. O grupo para inteiro na borda da tela.
+- O menu principal encaixa e entra nos grupos como uma loja. Ao fechar, sai do grupo, e a moldura se ajusta às lojas que sobraram. Ao abrir, volta para o mesmo lugar no grupo, mesmo que ele tenha andado, ou para o espaço livre mais perto.
 - A loja tem uma moldura e um fundo atrás do cliente, que mudam com as skins.
 
 ## Menus da loja e menu principal
@@ -100,7 +102,7 @@ A loja tem quatro botões de menu. Os três primeiros abrem uma janela colada ne
   - Só uma loja fica com essa janela aberta por vez.
 - **Casinha:** abre o menu principal, com a compra de lojas, Upgrades, Foods, Skins, Statistics, Settings, Events e fechar o jogo. Embaixo do dinheiro, mostra quanto todas as lojas juntas fazem por segundo, na média do último minuto. Tudo entre Upgrades e Events aparece no lugar dele, na mesma janela, com um botão de voltar em cima. Upgrades e Foods compram para todas as lojas de uma vez e têm a mesma bolinha dos botões da loja.
 
-No menu principal, o X e o Esc fecham tudo, e a casinha volta para a lista do menu. As telas de Upgrades, Foods, Skins e Statistics são mais altas, para caber mais itens. Statistics mostra os mesmos números da loja, somando todas.
+No menu principal, o X e o Esc fecham tudo, e a casinha volta para a lista do menu. Todas as telas têm o mesmo tamanho do menu. Statistics mostra os mesmos números da loja, somando todas.
 
 Janelas coladas, só nas lojas:
 - Andam e mudam de tamanho junto com a janela principal, arrastando qualquer uma das duas.

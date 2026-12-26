@@ -6,6 +6,12 @@ public partial class MainMenuWindow : PopupWindow
 {
     private const string GroupName = "MainMenuWindow";
 
+    // Estica pelas beiradas
+    public override bool CanStretch => true;
+
+    // Encaixa nas barracas e entra nos grupos
+    public override bool CanGroup => true;
+
     private MoneyManager _money;
     private StoreManager _stores;
     private Button _newStoreButton;
@@ -57,11 +63,24 @@ public partial class MainMenuWindow : PopupWindow
             UpdateNewStoreButton();
     }
 
-    // Abre sempre na lista do menu, mesmo com outra tela no lugar dele
+    // Abre sempre na lista do menu, mesmo com outra tela no lugar dele. Volta para o grupo em que estava
     public override void Open()
     {
         Attached?.Close();
+        if (!IsOpen)
+            FitToScreen();
+
         base.Open();
+        StoreGroupManager.Find(GetTree()).Return(this);
+    }
+
+    // Ao fechar, sai do grupo, mas o lugar dele fica guardado
+    public override void Close()
+    {
+        if (IsOpen)
+            StoreGroupManager.Find(GetTree()).Park(this);
+
+        base.Close();
     }
 
     // Abre se estiver fechada, e fecha se estiver aberta

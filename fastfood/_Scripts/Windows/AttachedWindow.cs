@@ -14,6 +14,9 @@ public abstract partial class AttachedWindow : PopupWindow
     // A inclinação separaria as duas janelas
     protected override float MaxLean => ReplacesHost ? base.MaxLean : 0f;
 
+    // No lugar do host, estica junto com ele
+    public override bool CanStretch => ReplacesHost;
+
     protected override bool IsSwapping => ReplacesHost && Host is { IsOpen: true };
 
     // O lugar e o tamanho são sempre os do host
@@ -75,15 +78,29 @@ public abstract partial class AttachedWindow : PopupWindow
             base.StepSize(direction, anchor);
     }
 
+    // Puxar uma beirada desta janela puxa a do host, que leva esta junto
+    public override void StartStretching()
+    {
+        Host?.StartStretching();
+    }
+
+    // Repassa o movimento da beirada para o host
+    public override void Stretch(Vector2I edges, Vector2 offset)
+    {
+        Host?.Stretch(edges, offset);
+    }
+
+    // Avisa o host que acabou
+    public override void StopStretching()
+    {
+        Host?.StopStretching();
+    }
+
     // Ajusta o destino do host para esta janela caber em um dos lados
     public Vector2 MakeRoom(Vector2 hostTarget)
     {
-        // No lugar do host, os topos ficam juntos e só a altura pode não caber
-        if (ReplacesHost)
-        {
-            float bottom = GetPlace(false).Y + HalfSize.Y - Host.GlobalPosition.Y;
-            return new Vector2(hostTarget.X, Mathf.Min(hostTarget.Y, GetViewportRect().Size.Y - bottom));
-        }
+        // No lugar do host, as duas têm o mesmo tamanho
+        if (ReplacesHost) return hostTarget;
 
         // Durante o arrasto por esta janela, ela não troca de lado, para não fugir do mouse
         if (IsDragging)
