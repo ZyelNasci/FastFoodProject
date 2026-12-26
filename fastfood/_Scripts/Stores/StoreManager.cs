@@ -97,7 +97,17 @@ public partial class StoreManager : Node
         var screen = new Rect2(Vector2.Zero, newStore.GetViewportRect().Size);
         List<Rect2> others = StoreGroupManager.Find(GetTree()).GetSnapTargets(newStore);
 
-        foreach (Rect2 other in others)
+        // O menu principal solto não serve de vizinho, mas a barraca desvia dele se der
+        var menu = MainMenuWindow.Find(GetTree());
+        List<Rect2> anchors = others.Where(rect => rect != menu.SnapRect).ToList();
+        Vector2? place = FindFreeCorner(window, anchors, others, screen) ?? FindFreeCorner(window, anchors, anchors, screen);
+        return newStore.GlobalPosition + (place - window.Position ?? Vector2.Zero);
+    }
+
+    // Procura o canto livre encostado em uma das áreas, sem cobrir nenhum obstáculo. Nulo se não houver
+    private static Vector2? FindFreeCorner(Rect2 window, List<Rect2> anchors, List<Rect2> obstacles, Rect2 screen)
+    {
+        foreach (Rect2 other in anchors)
         {
             Vector2[] corners =
             {
@@ -110,12 +120,11 @@ public partial class StoreManager : Node
             foreach (Vector2 corner in corners)
             {
                 var area = new Rect2(corner, window.Size);
-                if (screen.Encloses(area) && !others.Any(rect => rect.Intersects(area)))
-                    return newStore.GlobalPosition + corner - window.Position;
+                if (screen.Encloses(area) && !obstacles.Any(rect => rect.Intersects(area))) return corner;
             }
         }
 
-        return newStore.GlobalPosition;
+        return null;
     }
 
     // Guarda quantas barracas o jogador tem

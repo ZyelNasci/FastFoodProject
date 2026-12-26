@@ -28,6 +28,9 @@ public partial class Draggable : Area2D
 
     protected internal Sprite2D Sprite { get; private set; }
 
+    // Desenho do mouse quando está em cima
+    public virtual Input.CursorShape CursorShape => Input.CursorShape.Arrow;
+
     // Metade do tamanho da imagem na tela, já com a escala
     public virtual Vector2 HalfSize => Sprite.Texture == null ? Vector2.Zero : Sprite.Texture.GetSize() * Sprite.GlobalScale.Abs() * 0.5f;
 

@@ -2,7 +2,7 @@ using Godot;
 using System.Collections.Generic;
 using System.Linq;
 
-// Grupo de barracas que estão juntas, com uma moldura em volta e uma barra em cima que move todas.
+// Grupo de barracas que estão juntas, com o menu principal ou não, com uma moldura em volta e uma barra em cima que move todas.
 // Quem cria, atualiza e remove é o StoreGroupManager
 public partial class StoreGroup : Draggable
 {
@@ -24,7 +24,7 @@ public partial class StoreGroup : Draggable
     private static readonly Color TitleColor = new("f4e8d8");
 
     // Barracas que fazem parte do grupo
-    public IReadOnlyList<FoodStore> Members => _members;
+    public IReadOnlyList<FloatingWindow> Members => _members;
 
     public override Vector2 HalfSize => _size / 2f;
 
@@ -43,7 +43,7 @@ public partial class StoreGroup : Draggable
     // Área usada no encaixe com outros grupos: a moldura, com metade do espaço entre janelas em volta
     public Rect2 SnapRect => Frame.Grow(_members[0].WindowSettings.SnapGap / 2f);
 
-    private readonly List<FoodStore> _members = new();
+    private readonly List<FloatingWindow> _members = new();
     private readonly RectangleShape2D _barShape = new();
     private CollisionShape2D _collision;
     private Font _font;
@@ -88,7 +88,7 @@ public partial class StoreGroup : Draggable
     }
 
     // Troca as barracas do grupo
-    public void SetMembers(IEnumerable<FoodStore> members)
+    public void SetMembers(IEnumerable<FloatingWindow> members)
     {
         _members.Clear();
         _members.AddRange(members);
@@ -127,16 +127,16 @@ public partial class StoreGroup : Draggable
     {
         base.StartDragging();
         _isSnapped = true;
-        foreach (FoodStore store in _members.OrderBy(store => store.GetIndex()).ToList())
+        foreach (FloatingWindow store in _members.OrderBy(store => store.GetIndex()).ToList())
         {
             store.MoveToFront();
-            Juice juice = Juice.Of(store);
-            juice.Pivot = null;
+            Juice juice = Juice.Of(store.Front);
+            juice.Pivot = store.Front.Middle;
             juice.Punch(0.02f);
         }
 
         // Só depois de todas, para nenhuma barraca cobrir a janela de compras de outra
-        foreach (FoodStore store in _members)
+        foreach (FloatingWindow store in _members)
             store.Attached?.MoveToFront();
 
         SoundManager.Play(Sfx.Grab, 0.65f, -6f);
@@ -167,7 +167,7 @@ public partial class StoreGroup : Draggable
     // Move todas a mesma distância, parando o grupo inteiro na borda da tela. Devolve verdadeiro se saiu do lugar
     private bool MoveBy(Vector2 offset)
     {
-        Rect2 stores = _members.Select(store => new Rect2(store.GlobalPosition - store.HalfSize, store.HalfSize * 2f))
+        Rect2 stores = _members.Select(store => store.OuterRect)
             .Aggregate((a, b) => a.Merge(b));
         Rect2 area = Frame.Merge(stores);
         Vector2 screen = GetViewportRect().Size;
@@ -176,7 +176,7 @@ public partial class StoreGroup : Draggable
             LimitOffset(offset.Y, area.Position.Y, area.End.Y, stores.Position.Y, stores.End.Y, screen.Y)).Round();
         if (offset == Vector2.Zero) return false;
 
-        foreach (FoodStore store in _members)
+        foreach (FloatingWindow store in _members)
             store.DragTo(store.GlobalPosition + offset);
 
         Arrange();
@@ -196,7 +196,7 @@ public partial class StoreGroup : Draggable
     public Rect2 Frame => GetFrame(_members);
 
     // Área da moldura se o grupo tivesse só estas barracas: todas elas, a margem e a barra em cima
-    public Rect2 GetFrame(IEnumerable<FoodStore> stores)
+    public Rect2 GetFrame(IEnumerable<FloatingWindow> stores)
     {
         return stores.Select(store => store.VisibleRect).Aggregate((a, b) => a.Merge(b))
             .GrowIndividual(Margin, BarSpace, Margin, Margin);

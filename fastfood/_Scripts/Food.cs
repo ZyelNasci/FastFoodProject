@@ -30,6 +30,9 @@ public partial class Food : Draggable
     // Volume do que o Atendente faz, mais baixo, porque acontece sem parar
     private const float QuietVolume = -12f;
 
+    // A mãozinha mostra que dá para pegar
+    public override Input.CursorShape CursorShape => Input.CursorShape.PointingHand;
+
     // Diz se ela não está na mão do jogador nem sendo levada pelo Atendente
     public bool IsFree => !IsDragging && !_isCarried;
 

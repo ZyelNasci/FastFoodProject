@@ -45,6 +45,23 @@ public static class WindowSnapper
             Mathf.Abs(bestY) <= distance ? bestY : 0f);
     }
 
+    // Quanto falta para uma beirada vertical da janela, a da direita (isEnd) ou a da esquerda, encaixar numa vizinha. Zero se não houver perto
+    public static float GetEdgeSnap(Rect2 window, float edge, bool isEnd, IEnumerable<Rect2> others, float distance)
+    {
+        float best = distance + 1f;
+        foreach (Rect2 other in others)
+        {
+            // Encosta em quem está ao lado, e alinha com quem está encostado em cima ou embaixo
+            if (IsNear(window.Position.Y, window.End.Y, other.Position.Y, other.End.Y, distance))
+                TakeCloser(ref best, (isEnd ? other.Position.X : other.End.X) - edge);
+
+            if (IsTouching(window.Position.Y, window.End.Y, other.Position.Y, other.End.Y, distance))
+                TakeCloser(ref best, (isEnd ? other.End.X : other.Position.X) - edge);
+        }
+
+        return Mathf.Abs(best) <= distance ? best : 0f;
+    }
+
     // Diz se dois intervalos se cruzam ou quase
     private static bool IsNear(float startA, float endA, float startB, float endB, float distance)
     {

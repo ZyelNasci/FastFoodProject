@@ -88,7 +88,7 @@ public partial class DragManager : Node2D
 
         _hovered = target;
         _hovered?.SetHovered(true);
-        Input.SetDefaultCursorShape(target is Food ? Input.CursorShape.PointingHand : Input.CursorShape.Arrow);
+        Input.SetDefaultCursorShape(target?.CursorShape ?? Input.CursorShape.Arrow);
     }
 
     // Solta o objeto que está sendo arrastado
