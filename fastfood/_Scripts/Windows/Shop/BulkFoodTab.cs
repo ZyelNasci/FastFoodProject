@@ -12,8 +12,8 @@ public partial class BulkFoodTab : BulkTab
     public override ShopSection Section => ShopSection.Foods;
 
     // Cria uma oferta por comida da categoria
-    public override IEnumerable<ShopOffer> CreateOffers(Func<IEnumerable<FoodStore>> getStores, MoneyManager money, ContentCatalog catalog)
+    public override IEnumerable<ShopOffer> CreateOffers(Func<IEnumerable<FoodStore>> getStores, ContentCatalog catalog)
     {
-        return catalog.Foods.Where(food => food.Category == Category).Select(food => new BulkFoodOffer(getStores, money, food));
+        return catalog.Foods.Where(food => food.Category == Category).Select(food => new BulkFoodOffer(getStores, food));
     }
 }

@@ -12,6 +12,9 @@ public partial class PopupWindow : FloatingWindow
     // Diz se esta janela está trocando de lugar com outra que continua aberta. A troca é na hora, sem animação de abrir ou fechar
     protected virtual bool IsSwapping => false;
 
+    // Tamanho para onde a janela vai ao fechar, enquanto some
+    protected virtual Vector2 ClosedScale => Vector2.One * 0.8f;
+
     private bool _isOpen;
     private bool _isCovered;
     private Tween _closing;
@@ -70,17 +73,22 @@ public partial class PopupWindow : FloatingWindow
             Hide();
     }
 
-    // Aparece crescendo. Se já estava aberta, só dá um pulinho
+    // Mostra a janela, com a animação dela
     private void ShowOpening(bool wasOpen)
     {
         _closing?.Kill();
         _closing = null;
         Show();
         Modulate = Colors.White;
-        Juice.Pivot = Middle;
         Juice.HoldScale(Vector2.One);
-        if (IsSwapping) return;
+        if (!IsSwapping)
+            AnimateOpening(wasOpen);
+    }
 
+    // Cresce até o tamanho normal. Se já estava aberta, só dá um pulinho
+    protected virtual void AnimateOpening(bool wasOpen)
+    {
+        Juice.Pivot = Middle;
         if (wasOpen)
         {
             Juice.Punch(0.03f);
@@ -95,7 +103,7 @@ public partial class PopupWindow : FloatingWindow
     private void ShowClosing()
     {
         SoundManager.Play(Sfx.Close);
-        Juice.HoldScale(Vector2.One * 0.8f);
+        Juice.HoldScale(ClosedScale);
 
         // O processamento da janela já está desligado, então a animação precisa rodar mesmo assim
         _closing = CreateTween().SetPauseMode(Tween.TweenPauseMode.Process);

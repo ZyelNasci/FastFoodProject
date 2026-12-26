@@ -23,7 +23,7 @@ public partial class UpgradeData : Resource
     [Export] public UpgradeType Type { get; private set; }
 
     /// <summary>Quanto cada nível soma: 0,1 é 10%. No Atendente, o primeiro nível liga ele, e os outros somam velocidade.</summary>
-    [Export(PropertyHint.Range, "0,1,0.01,or_greater")] public float BonusPerLevel { get; private set; } = 0.1f;
+    [Export(PropertyHint.Range, "0,1,0.001,or_greater")] public float BonusPerLevel { get; private set; } = 0.1f;
 
     /// <summary>Nível máximo.</summary>
     [Export(PropertyHint.Range, "1,100,1,or_greater")] public int MaxLevel { get; private set; } = 1;

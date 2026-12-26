@@ -33,10 +33,19 @@ public static class PointerPicker
     public static bool IsCovered(Control control, Vector2 position)
     {
         Area2D top = FindTop(control, position);
-        FloatingWindow window = FindWindow(control);
+        Area2D window = FindOwner(control);
         if (top == null || window == null || top == window || window.IsAncestorOf(top)) return false;
 
         return top.IsGreaterThan(window);
+    }
+
+    // Procura a janela onde o controle está, ou o grupo, que também tem botões na barra dele
+    private static Area2D FindOwner(Node node)
+    {
+        while (node != null && node is not FloatingWindow and not StoreGroup)
+            node = node.GetParent();
+
+        return node as Area2D;
     }
 
     // Procura a janela onde o nó está

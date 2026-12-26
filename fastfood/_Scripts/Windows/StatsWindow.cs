@@ -1,26 +1,20 @@
-using Godot;
-
-// Janela de estatísticas colada em uma barraca: faturamento, média por segundo, comidas vendidas e clientes atendidos
+// Menu de estatísticas de uma barraca, que cai da barra dela como um dropdown: faturamento, média por segundo, comidas vendidas e clientes atendidos.
+// Cada barraca tem o seu
 public partial class StatsWindow : AttachedWindow
 {
-    private const string GroupName = "StatsWindow";
-
     private FoodStore _store;
-    private Texture2D _defaultFrame;
     private StatsPanel _panel;
 
-    // Procura a janela de estatísticas na cena
-    public static StatsWindow Find(SceneTree tree)
+    // Diz de qual barraca é este menu. Chamado antes de entrar na cena
+    public void Setup(FoodStore store)
     {
-        return tree.GetFirstNodeInGroup(GroupName) as StatsWindow;
+        _store = store;
     }
 
-    // Guarda o painel e a moldura padrão
+    // Guarda o painel
     public override void _Ready()
     {
         base._Ready();
-        AddToGroup(GroupName);
-        _defaultFrame = Sprite.Texture;
         _panel = GetNode<StatsPanel>("Items");
     }
 
@@ -28,17 +22,13 @@ public partial class StatsWindow : AttachedWindow
     public override void _Process(double delta)
     {
         base._Process(delta);
-        if (_store != null)
-            _panel.Display(new[] { _store.Stats }, true);
+        _panel.Display(new[] { _store.Stats }, true);
     }
 
-    // Abre colada na barraca. Fecha o Shop, porque só uma barraca fica com janela aberta por vez
-    public void OpenFor(FoodStore store)
+    // Abre com os valores do momento
+    public void OpenOver()
     {
-        ShopWindow.Find(GetTree())?.Close();
-        _store = store;
-        Sprite.Texture = store.MenuFrame ?? _defaultFrame;
         _panel.Display(new[] { _store.Stats }, false);
-        AttachTo(store);
+        AttachTo(_store);
     }
 }

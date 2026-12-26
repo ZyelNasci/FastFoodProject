@@ -50,7 +50,7 @@ public partial class SettingsWindow : AttachedWindow
         GetNode<Button>("Pages/ConfirmReset/CancelButton").Pressed += () => AskReset(false);
         InfoBalloon.Attach(_alwaysOnTopButton, () => new InfoText(
             LanguageManager.Translate("Always on top"),
-            LanguageManager.Translate("Keeps the game in front of the other windows of the computer.")));
+            LanguageManager.Translate("Keeps the game in front of the other windows of the computer, even with Windows + D.")));
         InfoBalloon.Attach(_groupsButton, () => new InfoText(
             LanguageManager.Translate("Store groups"),
             LanguageManager.Translate("Stores placed side by side form a group and move together.")));

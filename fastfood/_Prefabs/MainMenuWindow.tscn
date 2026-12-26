@@ -33,7 +33,7 @@ anti_aliasing = false
 [sub_resource type="LabelSettings" id="MoneyLabel"]
 font = ExtResource("11_font")
 font_size = 15
-font_color = Color(0, 1, 0, 1)
+font_color = Color(0.35, 0.8, 1, 1)
 
 [node name="MainMenuWindow" type="Area2D"]
 texture_filter = 1
@@ -129,19 +129,22 @@ theme_override_constants/separation = 0
 
 [node name="Label" type="Label" parent="Items/Money/Rows"]
 layout_mode = 2
-text = "$ 0"
+text = "◆ 0"
 label_settings = SubResource("MoneyLabel")
 script = ExtResource("12_counter")
+GainColor = Color(0.85, 0.97, 1, 1)
 
 [node name="PerSecond" type="Label" parent="Items/Money/Rows"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.35, 0.8, 0.35, 1)
-text = "$ 0 per second"
+theme_override_colors/font_color = Color(0.32, 0.62, 0.8, 1)
+text = "◆ 0 per second"
 script = ExtResource("15_rate")
 
 [node name="NewStoreButton" type="Button" parent="Items"]
 layout_mode = 2
 focus_mode = 0
+theme_override_colors/font_color = Color(0.55, 0.87, 1, 1)
+theme_override_colors/font_hover_color = Color(0.75, 0.94, 1, 1)
 text = "New store"
 alignment = 0
 script = ExtResource("6_text")
@@ -181,13 +184,6 @@ mouse_filter = 2
 texture = ExtResource("13_badge")
 script = ExtResource("14_bulk")
 Section = 0
-
-[node name="SkinsButton" type="Button" parent="Items"]
-layout_mode = 2
-focus_mode = 0
-text = "Skins"
-alignment = 0
-script = ExtResource("6_text")
 
 [node name="StatisticsButton" type="Button" parent="Items"]
 layout_mode = 2

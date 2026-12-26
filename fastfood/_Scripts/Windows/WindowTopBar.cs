@@ -19,7 +19,6 @@ public partial class WindowTopBar : Control
         _increase.Pressed += () => Window.StepSize(1, _increase.GetGlobalRect().GetCenter());
 
         Window.Resized += UpdateButtons;
-        Window.AttachedChanged += UpdateButtons;
         Window.Ready += UpdateButtons;
     }
 

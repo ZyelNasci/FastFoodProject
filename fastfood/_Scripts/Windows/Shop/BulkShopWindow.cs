@@ -62,7 +62,7 @@ public partial class BulkShopWindow : OfferWindow
     // Mostra as ofertas da aba
     protected override IEnumerable<ShopOffer> GetOffers(ShopTab tab)
     {
-        return ((BulkTab)tab).CreateOffers(() => Stores, GetNode<MoneyManager>("/root/MoneyManager"), Catalog);
+        return ((BulkTab)tab).CreateOffers(() => Stores, Catalog);
     }
 
     // Abas de uma parte
@@ -71,13 +71,15 @@ public partial class BulkShopWindow : OfferWindow
         return Tabs.Cast<BulkTab>().Where(tab => tab.Section == section);
     }
 
-    // Passa a acompanhar as lojas novas, porque uma compra feita numa loja muda os valores daqui
+    // Passa a acompanhar as lojas novas, porque o dinheiro e as compras de cada uma mudam os valores daqui
     private void WatchStores()
     {
         foreach (FoodStore store in Stores)
         {
-            if (_watched.Add(store))
-                store.ShopChanged += OnStoresChanged;
+            if (!_watched.Add(store)) continue;
+
+            store.ShopChanged += OnStoresChanged;
+            store.Money.Changed += _ => OnStoresChanged();
         }
 
         OnStoresChanged();

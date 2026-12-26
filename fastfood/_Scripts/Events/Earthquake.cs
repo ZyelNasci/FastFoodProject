@@ -59,10 +59,13 @@ public class Earthquake
     private static void Shake(FoodStore store, float strength)
     {
         var offset = new Vector2((float)GD.RandRange(-1.0, 1.0), (float)GD.RandRange(-1.0, 1.0)) * ShakeStrength * strength;
+        float twist = (float)GD.RandRange(-1.0, 1.0) * TwistStrength * strength;
         Juice.Of(store).Shake(offset);
-        Juice.Of(store).Twist((float)GD.RandRange(-1.0, 1.0) * TwistStrength * strength);
-        if (store.Attached != null)
-            Juice.Of(store.Attached).Shake(offset);
+        Juice.Of(store).Twist(twist);
+        if (store.Attached == null) return;
+
+        Juice.Of(store.Attached).Shake(offset);
+        Juice.Of(store.Attached).Twist(twist);
     }
 
     // Conta o tempo e diz se chegou a hora, começando de novo

@@ -2,11 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-// Base das ofertas do menu principal, que compram a mesma coisa para todas as lojas, ou para quantas o dinheiro der
+// Base das ofertas do menu principal, que compram a mesma coisa para todas as lojas que têm dinheiro. Cada uma paga a sua parte
 public abstract class BulkOffer : ShopOffer
 {
     private readonly Func<IEnumerable<FoodStore>> _getStores;
-    private readonly MoneyManager _money;
 
     // Todas as lojas do jogador
     protected IEnumerable<FoodStore> Stores => _getStores();
@@ -33,24 +32,29 @@ public abstract class BulkOffer : ShopOffer
     // Quantas lojas entram na compra, entre as que ainda podem comprar
     public override string Info => HasPending ? $"{GetPurchase().Count}/{Stores.Count(CanBuy)}" : "";
 
-    // Guarda como achar as lojas e o dinheiro
-    protected BulkOffer(Func<IEnumerable<FoodStore>> getStores, MoneyManager money)
+    // Guarda como achar as lojas
+    protected BulkOffer(Func<IEnumerable<FoodStore>> getStores)
     {
         _getStores = getStores;
-        _money = money;
     }
 
-    // Só não pode sem dinheiro para nenhuma loja, ou sem loja para comprar
-    public override bool CanPress(double money)
+    // Só não pode se nenhuma loja tem dinheiro, ou sem loja para comprar
+    public override bool CanPress()
     {
-        return HasPending && money >= Price;
+        return Stores.Any(WillBuy);
     }
 
-    // Compra para cada loja que o dinheiro alcança
+    // Compra em cada loja que tem dinheiro
     public override void Press()
     {
         foreach (FoodStore store in GetPurchase())
             Buy(store);
+    }
+
+    // Diz se a loja recebe a compra se o botão for apertado agora
+    protected bool WillBuy(FoodStore store)
+    {
+        return CanBuy(store) && GetPrice(store) <= store.Money.Total;
     }
 
     // Diz se a loja ainda pode comprar
@@ -65,27 +69,10 @@ public abstract class BulkOffer : ShopOffer
     // Explicação curta, conforme as lojas em que a compra entra
     protected abstract string GetEffect(IReadOnlyCollection<FoodStore> targets);
 
-    // Prioridade da loja. As de número menor compram primeiro
-    protected virtual int GetOrder(FoodStore store)
-    {
-        return 0;
-    }
-
-    // Lojas que o dinheiro alcança. Se não der para nenhuma, fica só a mais barata, para mostrar quanto falta juntar
+    // Lojas que têm dinheiro para a compra. Se nenhuma tiver, fica só a que está mais perto, para mostrar o preço dela
     private List<FoodStore> GetPurchase()
     {
-        List<FoodStore> pending = Stores.Where(CanBuy).OrderBy(GetOrder).ToList();
-        var purchase = new List<FoodStore>();
-        double left = _money.Total;
-        foreach (FoodStore store in pending)
-        {
-            double price = GetPrice(store);
-            if (price > left) continue;
-
-            left -= price;
-            purchase.Add(store);
-        }
-
-        return purchase.Count > 0 ? purchase : pending.OrderBy(GetPrice).Take(1).ToList();
+        List<FoodStore> purchase = Stores.Where(WillBuy).ToList();
+        return purchase.Count > 0 ? purchase : Stores.Where(CanBuy).OrderBy(store => GetPrice(store) - store.Money.Total).Take(1).ToList();
     }
 }

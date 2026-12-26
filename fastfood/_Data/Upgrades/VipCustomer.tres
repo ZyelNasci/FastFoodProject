@@ -6,11 +6,11 @@
 [resource]
 script = ExtResource("1_script")
 DisplayName = "VIP customer"
-Description = "+1% VIP chance"
+Description = "+0.2% VIP chance"
 Details = "Sometimes a golden customer comes in and pays 5 times more."
 Icon = ExtResource("2_icon")
 Type = 6
-BonusPerLevel = 0.01
-MaxLevel = 10
+BonusPerLevel = 0.002
+MaxLevel = 100
 BasePrice = 800
-PriceMultiplier = 2.0
+PriceMultiplier = 1.08

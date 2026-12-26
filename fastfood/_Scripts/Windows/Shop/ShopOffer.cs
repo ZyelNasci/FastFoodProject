@@ -21,12 +21,32 @@ public abstract class ShopOffer
     // Quanto custa agora
     public abstract double Price { get; }
 
+    // O que a compra melhora, como "+5%", mostrado no botão antes do preço. Vazio quando não é uma melhoria
+    public virtual string Gain => "";
+
     // Identifica esta compra, para saber se o jogador já viu ela
     public virtual string PurchaseId => Title;
 
-    // Diz se o botão pode ser apertado com este dinheiro
-    public abstract bool CanPress(double money);
+    // Diz se poder fazer esta compra acende a bolinha
+    public virtual bool IsNews => true;
+
+    // Texto do segundo botão, que escolhe o que já foi comprado, ou nulo se não há um
+    public virtual string SelectText => null;
+
+    // Texto verde ao lado do segundo botão
+    public virtual string SelectInfo => "";
+
+    // Diz se o segundo botão pode ser apertado agora
+    public virtual bool CanSelect => false;
+
+    // Diz se o botão pode ser apertado agora
+    public abstract bool CanPress();
 
     // Compra ou usa
     public abstract void Press();
+
+    // O que o segundo botão faz
+    public virtual void Select()
+    {
+    }
 }

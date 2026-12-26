@@ -37,6 +37,18 @@ public partial class StoreSettings : Resource
     /// <summary>Quantas entregas seguidas contam, no máximo, para o bônus da sequência.</summary>
     [Export(PropertyHint.Range, "1,50,1,or_greater")] public int StreakLimit { get; private set; } = 10;
 
+    /// <summary>Quanto cada nível de uma comida aumenta o valor dela: 0,05 é 5%.</summary>
+    [Export(PropertyHint.Range, "0,1,0.01,or_greater")] public float FoodLevelBonus { get; private set; } = 0.05f;
+
+    /// <summary>Nível máximo de uma comida.</summary>
+    [Export(PropertyHint.Range, "1,100,1,or_greater")] public int MaxFoodLevel { get; private set; } = 100;
+
+    /// <summary>Preço do primeiro nível de uma comida, em quantas vezes o valor dela.</summary>
+    [Export(PropertyHint.Range, "1,100,1,or_greater")] public float FoodLevelPriceRate { get; private set; } = 10f;
+
+    /// <summary>Quantas vezes mais caro fica cada nível seguinte de uma comida.</summary>
+    [Export(PropertyHint.Range, "1,10,0.01,or_greater")] public float FoodLevelPriceMultiplier { get; private set; } = 1.08f;
+
     /// <summary>Quantos clientes chegam rápido quando o jogador abre o jogo pela primeira vez.</summary>
     [Export(PropertyHint.Range, "0,10,1,or_greater")] public int QuickCustomers { get; private set; } = 3;
 

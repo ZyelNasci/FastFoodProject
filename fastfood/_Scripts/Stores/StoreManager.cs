@@ -14,6 +14,12 @@ public partial class StoreManager : Node
     /// <summary>Cena usada para criar cada barraca.</summary>
     [Export] public PackedScene StoreScene { get; private set; }
 
+    /// <summary>Cena do menu de compras que cada barraca tem.</summary>
+    [Export] public PackedScene ShopScene { get; private set; }
+
+    /// <summary>Cena do menu de estatísticas que cada barraca tem.</summary>
+    [Export] public PackedScene StatsScene { get; private set; }
+
     /// <summary>Preços e limite de barracas.</summary>
     [Export] public ExpansionSettings Settings { get; private set; }
 
@@ -58,10 +64,10 @@ public partial class StoreManager : Node
         _save.Saving -= WriteSave;
     }
 
-    // Compra mais uma barraca, se houver dinheiro e espaço
+    // Compra mais uma barraca, com a segunda moeda, se houver o bastante e espaço
     public void TryBuyStore()
     {
-        if (!CanAddStore || !_money.TrySpend(NextPrice)) return;
+        if (!CanAddStore || !_money.Coins.TrySpend(NextPrice)) return;
 
         FoodStore store = CreateStore(Count);
         store.DragTo(FindFreePosition(store));
@@ -86,7 +92,24 @@ public partial class StoreManager : Node
         store.Position = FirstPosition;
         store.IsNewGame = isNewGame;
         GetParent().AddChild(store);
+        AddMenus(store);
         return store;
+    }
+
+    // Cria os menus de uma barraca, fechados. Cada uma tem os seus, para vários ficarem abertos ao mesmo tempo
+    private void AddMenus(FoodStore store)
+    {
+        var shop = ShopScene.Instantiate<ShopWindow>();
+        shop.Name = store.Name + "Shop";
+        shop.Setup(store);
+        GetParent().AddChild(shop);
+
+        var stats = StatsScene.Instantiate<StatsWindow>();
+        stats.Name = store.Name + "Stats";
+        stats.Setup(store);
+        GetParent().AddChild(stats);
+
+        store.SetMenus(shop, stats);
     }
 
     // Procura um espaço livre encostado em uma barraca solta ou por fora de um grupo: à direita, à esquerda, embaixo e em cima.

@@ -2,17 +2,14 @@
 
 [ext_resource type="Script" path="res://_Scripts/Windows/StatsWindow.cs" id="1_window"]
 [ext_resource type="Resource" path="res://_Data/Settings/WindowSettings.tres" id="2_settings"]
-[ext_resource type="Texture2D" path="res://_Sprites/Skins/Menus/Wood.png" id="3_sprite"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/StoreMenuPanel.png" id="3_sprite"]
 [ext_resource type="Script" path="res://_Scripts/Windows/PixelButton.cs" id="5_button"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonClose.png" id="9_close"]
 [ext_resource type="Theme" path="res://_Themes/WindowTheme.tres" id="10_theme"]
 [ext_resource type="PackedScene" path="res://_Prefabs/StatsPanel.tscn" id="11_panel"]
 
-[sub_resource type="RectangleShape2D" id="BarShape"]
-size = Vector2(144, 21)
-
 [sub_resource type="RectangleShape2D" id="BodyShape"]
-size = Vector2(145, 189)
+size = Vector2(139, 163)
 
 [node name="StatsWindow" type="Area2D"]
 texture_filter = 1
@@ -23,12 +20,8 @@ WindowSettings = ExtResource("2_settings")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("3_sprite")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -94)
-shape = SubResource("BarShape")
-
 [node name="MouseBlocker" type="Area2D" parent="."]
-position = Vector2(0, 10.5)
+position = Vector2(-0.5, -3)
 collision_layer = 4
 collision_mask = 0
 
@@ -36,10 +29,10 @@ collision_mask = 0
 shape = SubResource("BodyShape")
 
 [node name="Title" type="Label" parent="."]
-offset_left = -68.0
-offset_top = -102.0
-offset_right = 20.0
-offset_bottom = -86.0
+offset_left = -65.0
+offset_top = -80.5
+offset_right = 48.0
+offset_bottom = -66.5
 theme = ExtResource("10_theme")
 text = "Statistics"
 vertical_alignment = 1
@@ -47,10 +40,10 @@ vertical_alignment = 1
 [node name="TopBar" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 69.0
-offset_top = -102.0
-offset_right = 69.0
-offset_bottom = -102.0
+offset_left = 70.0
+offset_top = -83.5
+offset_right = 70.0
+offset_bottom = -83.5
 mouse_filter = 2
 
 [node name="CloseButton" type="TextureButton" parent="TopBar"]
@@ -65,6 +58,7 @@ script = ExtResource("5_button")
 
 [node name="Items" parent="." instance=ExtResource("11_panel")]
 offset_left = -64.0
-offset_top = -78.0
+offset_top = -64.5
 offset_right = 64.0
-offset_bottom = 98.0
+offset_bottom = 75.5
+theme_override_constants/separation = 2

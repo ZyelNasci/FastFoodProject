@@ -64,13 +64,17 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 | Chocolate quente | Bebida | 20 | 8.500 |
 | Milkshake | Bebida | 25 | 14.000 |
 
-- **PENDENTE:** preços finais das comidas.
+Depois de comprada, a comida sobe de nível:
+- Cada nível soma 5% do valor dela, até o nível 100, em que ela vale 6 vezes mais.
+- O primeiro nível custa 10 vezes o valor da comida, e cada um dos seguintes sobe 8%.
+- O nível é de cada comida em cada loja. Trocar de comida não perde os níveis da outra.
+- **PENDENTE:** preços finais das comidas e dos níveis.
 - A arte das comidas é provisória.
 
 ## Dinheiro
-- É um só, somado de todas as janelas.
-- Todas as barracas e o menu principal mostram o mesmo valor: o dinheiro total.
-- Serve para desbloquear comidas, upgrades e janelas adicionais.
+- **Dinheiro da loja (verde):** cada loja tem o seu, que vem só das vendas e gorjetas dela. Paga as comidas, os upgrades e as skins daquela loja.
+- **Segunda moeda (azul):** aparece no menu principal, com um diamante no lugar do cifrão. Todo dinheiro que entra em qualquer loja soma o mesmo valor nela. Gastar numa loja não diminui a segunda moeda. Compra lojas novas.
+- **PENDENTE:** outros usos da segunda moeda, como o prestígio, que vai zerar tudo.
 - Cada item paga quando some atrás do balcão, com o valor subindo dali.
 
 ## Janelas
@@ -85,39 +89,44 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 - O menu principal também estica pelas beiradas e pelos cantos, como uma janela do Windows, e o lado oposto fica parado. As letras continuam do mesmo tamanho, e as listas mostram mais itens. O mínimo é o tamanho inicial, e o máximo é a tela. A beirada encaixa nas janelas vizinhas e, dentro de um grupo, para ao encostar em outra. O tamanho fica salvo.
 - Os tamanhos se completam: uma loja 2x tem o tamanho exato de 2 lojas 1x mais o espaço entre elas, e uma 3x o de 3 lojas mais os 2 espaços. Vale na largura e na altura.
 - As janelas ficam dentro de uma tela transparente única.
+- Com "Always on top" ligado, o jogo continua na tela com o Windows + D e não pode ser minimizado. Desligado, ele minimiza como qualquer programa.
 - Ao arrastar uma loja para perto de outra, ela encaixa: encosta pelas laterais, por cima ou por baixo, e alinha as pontas. O espaço entre elas é igual em todos os lados. Puxar mais solta.
 - A loja nova aparece encaixada num espaço livre ao lado das outras.
 - Duas lojas soltas que se encaixam formam um grupo, com uma moldura em volta, de fundo bem transparente, e uma barra "Group" em cima. Arrastar a barra move todas juntas, e arrastar uma loja separa só ela. As outras continuam no mesmo grupo, a não ser que sobre só uma.
 - Um grupo encaixa em outro pela moldura, e os dois continuam separados, cada um com a sua barra. Uma loja solta também encaixa por fora de um grupo sem entrar nele. Para entrar, ela precisa ser puxada para dentro da área do grupo, e ao soltar vai para o lugar livre mais perto. A moldura se ajusta durante o arrasto, quando uma loja entra, sai ou anda dentro dele. O grupo para inteiro na borda da tela.
+- A barra do grupo tem botões de diminuir e aumentar, que mudam todas as lojas dele um tamanho de cada vez e já arrumam os lugares. O desenho do grupo se mantém, e se não couber na tela as lojas se arrumam em fileiras. As que já estão no limite ficam como estão, e o menu principal não muda de tamanho. O botão apaga quando não há para onde ir.
 - O menu principal encaixa e entra nos grupos como uma loja. Ao fechar, sai do grupo, e a moldura se ajusta às lojas que sobraram. Ao abrir, volta para o mesmo lugar no grupo, mesmo que ele tenha andado, ou para o espaço livre mais perto.
 - A loja tem uma moldura e um fundo atrás do cliente, que mudam com as skins.
 
 ## Menus da loja e menu principal
-A loja tem quatro botões de menu. Os três primeiros abrem uma janela colada nela, só com o que é daquela loja:
-- **Upgrades** e **Foods:** abrem com um clique e fecham com outro. Foods tem uma aba por categoria, para caber muitas comidas.
-  - Uma bolinha amarela aparece no botão quando o dinheiro dá para uma compra que o jogador ainda não viu naquela loja. Ela some ao abrir a janela e só volta com uma compra nova. O próximo nível de um upgrade conta como compra nova.
+A loja tem quatro botões de menu. Os três primeiros abrem um menu dentro dela, só com o que é daquela loja:
+- **Upgrades** e **Foods:** abrem com um clique e fecham com outro. Foods tem uma aba por categoria, para caber muitas comidas. Uma comida comprada tem dois botões: um para usar, e um verde para subir de nível, com o ganho e o preço, como "+5%  $ 252".
+  - Uma bolinha amarela aparece no botão quando o dinheiro dá para uma compra que o jogador ainda não viu naquela loja. Ela some ao abrir a janela e só volta com uma compra nova. O próximo nível de um upgrade, ou da comida em uso, conta como compra nova.
 - **Lista:** abre um dropdown com Skins e Statistics.
-  - Skins só escolhe quais a loja usa, entre as já compradas.
+  - Skins vende as skins e escolhe quais a loja usa.
   - Statistics mostra o total que a loja já faturou, a média por segundo do último minuto, quantas comidas vendeu e quantos clientes atendeu.
-  - Só uma loja fica com essa janela aberta por vez.
-- **Casinha:** abre o menu principal, com a compra de lojas, Upgrades, Foods, Skins, Statistics, Settings, Events e fechar o jogo. Embaixo do dinheiro, mostra quanto todas as lojas juntas fazem por segundo, na média do último minuto. Tudo entre Upgrades e Events aparece no lugar dele, na mesma janela, com um botão de voltar em cima. Upgrades e Foods compram para todas as lojas de uma vez e têm a mesma bolinha dos botões da loja.
+- **Casinha:** abre o menu principal, com a segunda moeda, a compra de lojas, Upgrades, Foods, Statistics, Settings, Events e fechar o jogo. Embaixo do dinheiro, mostra quanto todas as lojas juntas fazem por segundo, na média do último minuto. Tudo entre Upgrades e Events aparece no lugar dele, na mesma janela, com um botão de voltar em cima. Upgrades e Foods compram para todas as lojas de uma vez, cada uma com o dinheiro dela, e têm a mesma bolinha dos botões da loja.
 
 No menu principal, o X e o Esc fecham tudo, e a casinha volta para a lista do menu. Todas as telas têm o mesmo tamanho do menu. Statistics mostra os mesmos números da loja, somando todas.
 
-Janelas coladas, só nas lojas:
-- Andam e mudam de tamanho junto com a janela principal, arrastando qualquer uma das duas.
-- Ficam à direita, ou à esquerda se não couber ou se só a direita tiver outra janela. Trocam de lado sozinhas na borda e nunca saem da tela.
-- Têm só o botão de fechar.
-- As da loja usam as cores da moldura que a loja está usando. O menu principal e as telas dele têm uma moldura própria, de letreiro de lanchonete.
+Menus das lojas:
+- Caem da barra de cima da loja, como o dropdown, e preenchem toda a área de vendas e clientes, até o visor de dinheiro. O fundo é um pouco transparente, e a loja continua funcionando atrás.
+- A barra da loja fica livre, com todos os botões dela. O de lista fecha o menu e abre o dropdown no lugar.
+- Deixam livre o visor de dinheiro, com os botões de Upgrades e Foods.
+- Cada loja tem o seu, e vários podem ficar abertos ao mesmo tempo. Na mesma loja, abrir um troca o outro.
+- Andam e mudam de tamanho junto com a loja. Têm só o botão de fechar.
+- Com um menu aberto, não dá para pegar as comidas que estão atrás dele.
+- São iguais em todas as skins. O menu principal e as telas dele têm uma moldura própria, de letreiro de lanchonete.
 
 Compras:
-- O botão de compra é verde. Sem dinheiro, fica apagado.
+- O botão de compra é verde. Sem dinheiro, fica apagado. A partir de 1 milhão, o preço fica curto, como "$ 2,55M", arredondado para cima.
 - Com o mouse em cima do nome ou da foto, um balão ao lado da janela explica o item. Têm balão os upgrades, as comidas, as skins à venda, "New store" e, em Settings, "Always on top" e "Store groups".
 - Nos upgrades da loja, o balão mostra o efeito de agora e o do próximo nível. Nos do menu principal, tem só a explicação.
-- Com o mouse em qualquer parte de um upgrade do menu principal, cada loja mostra o nível dela numa etiqueta amarela no topo. Numa comida, a etiqueta tem um ✔ em quem já tem ela, e fica apagada com um ✖ em quem não tem.
+- Com o mouse em qualquer parte de um upgrade do menu principal, cada loja mostra o nível dela numa etiqueta amarela no topo. Numa comida, a etiqueta mostra o nível em quem já tem ela, e fica apagada com um ✖ em quem não tem.
+- Com o mouse no botão de compra do menu principal, a etiqueta fica verde nas lojas que vão receber, e apagada nas outras. Num upgrade, a verde mostra o nível de agora e o próximo, como "8 > 9". Numa comida, mostra também os níveis, ou um "+" em quem vai comprar ela. Sem dinheiro para nenhuma loja, a etiqueta não muda.
 
 - **PENDENTE:** preços finais de upgrades e skins.
-- Barraca nova se compra no menu principal. Preço provisório: a segunda custa 500, e cada próxima custa o dobro. O limite é 10.
+- Barraca nova se compra no menu principal, com a segunda moeda. Começa zerada: sem dinheiro, sem upgrades e só com o hambúrguer. Preço provisório: a segunda custa 500, e cada próxima custa o dobro. O limite é 10.
 - Settings tem idioma (português do Brasil, espanhol, inglês e japonês), volume, "sempre no topo", ligar ou desligar os grupos de lojas (ligados por padrão) e apagar o progresso, com confirmação.
 - O Esc abre e fecha o menu principal.
 
@@ -125,35 +134,35 @@ Compras:
 Comprados no Shop, valem só para a barraca que comprou. Preços provisórios.
 
 A janela Upgrades do menu principal tem os mesmos upgrades, mas compra para várias lojas de uma vez:
-- Cada clique compra um nível em cada loja, pelo preço que cada uma pagaria sozinha. O botão mostra a soma.
-- Se o dinheiro não der para todas, compra para quantas der e mostra a quantidade, como "For 3 stores" e "3/7".
-- As lojas de nível menor vêm primeiro. No Atendente, quem ainda não tem ganha um antes de as outras subirem de nível.
-- Lojas no nível máximo ficam de fora da conta. Sem dinheiro para nenhuma, o botão fica apagado, com o preço da mais barata.
+- Cada clique compra um nível em cada loja, e cada loja paga o dela. O botão mostra a soma.
+- Só entram as lojas que têm dinheiro para o próprio nível. A linha mostra quantas são, como "For 3 stores" e "3/7".
+- Lojas no nível máximo ficam de fora da conta. Se nenhuma tem dinheiro, o botão fica apagado, com o preço da que está mais perto de conseguir.
 
 A janela Foods do menu principal segue as mesmas regras:
-- Compra a comida para as lojas que ainda não têm, e elas já começam a vender ela.
-- Só compra. Quando todas têm, aparece "Owned", e a troca de comida continua sendo feita em cada loja.
-- "Earns" é quanto a comida rende sem os upgrades, que mudam de loja para loja.
+- Um botão só: as lojas que não têm a comida compram e já começam a vender ela, e as que têm sobem um nível.
+- A troca de comida continua sendo feita em cada loja.
+- "Earns" é quanto a comida rende sem os níveis e os upgrades, que mudam de loja para loja.
 
 | Item | O que faz | Preço |
 |---|---|---|
-| Mais clientes | 20% mais clientes por nível, até o nível 30 | 100, sobe 20% a cada nível |
-| Preço melhor | Cada venda rende 20% a mais por nível, até o nível 10 | 150, dobra a cada nível |
-| Gorjetas melhores | A chance de gorjeta sobe 2 pontos por nível, até o nível 10 | 200, dobra a cada nível |
-| Fome grande | A chance de um pedido completo, com uma comida de cada categoria à venda, sobe 10 pontos por nível, até o nível 10 | 250, dobra a cada nível |
-| Gorjeta gorda | A gorjeta cresce 25% do valor do pedido por nível, até o nível 10 | 300, dobra a cada nível |
-| Mão de ouro | O que o jogador entrega na mão rende 50% a mais por nível, até o nível 10 | 400, dobra a cada nível |
-| Praça de alimentação | A loja rende 2% a mais por nível para cada outra loja do mesmo grupo, até o nível 10 | 500, dobra a cada nível |
-| Sequência | Cada entrega seguida na mão rende 2% a mais por nível que a anterior, até 10 entregas. Vai até o nível 10 | 600, dobra a cada nível |
-| Cliente VIP | A chance de vir um cliente dourado, que paga 5 vezes mais, sobe 1 ponto por nível, até o nível 10 | 800, dobra a cada nível |
-| Atendente | Entrega os pedidos sozinho, só com o jogo aberto. Depois do primeiro nível, cada um soma 5% de velocidade, até o nível 100 | 1.000 o primeiro, 100 o segundo, e sobe 4% a cada nível |
+| Mais clientes | 20% mais clientes por nível | 100, sobe 12% a cada nível |
+| Preço melhor | Cada venda rende 20% a mais por nível | 150, sobe 12% a cada nível |
+| Gorjetas melhores | A chance de gorjeta sobe 0,5 ponto por nível | 200, sobe 8% a cada nível |
+| Fome grande | A chance de um pedido completo, com uma comida de cada categoria à venda, sobe 1 ponto por nível | 250, sobe 8% a cada nível |
+| Gorjeta gorda | A gorjeta cresce 5% do valor do pedido por nível | 300, sobe 8% a cada nível |
+| Mão de ouro | O que o jogador entrega na mão rende 10% a mais por nível | 400, sobe 8% a cada nível |
+| Praça de alimentação | A loja rende 0,5% a mais por nível para cada outra loja do mesmo grupo | 500, sobe 8% a cada nível |
+| Sequência | Cada entrega seguida na mão rende 0,5% a mais por nível que a anterior, até 10 entregas | 600, sobe 8% a cada nível |
+| Cliente VIP | A chance de vir um cliente dourado, que paga 5 vezes mais, sobe 0,2 ponto por nível | 800, sobe 8% a cada nível |
+| Atendente | Entrega os pedidos sozinho, só com o jogo aberto. Depois do primeiro nível, cada um soma 5% de velocidade | 1.000 o primeiro, 100 o segundo, e sobe 4% a cada nível |
 
+- Todos os upgrades vão até o nível 100.
 - O Atendente leva um produto a cada 2,5 segundos no primeiro nível. O tempo é provisório.
 - Ele aparece como uma mão de luva branca e manga vermelha, que descansa no balcão. Quando uma comida cai fora da janela, o braço se estica até ela e traz de volta, no dobro do tempo.
 - A sequência é de cada loja e acaba depois de 8 segundos com cliente esperando sem entrega na mão. Sem cliente esperando, o tempo não passa. O valor que sobe mostra quantas entregas ela tem, como "x3".
 - Mão de ouro e Sequência se somam, e não valem para o Atendente. O menu principal não conta como loja na Praça de alimentação.
 - A gorjeta do cliente VIP também é maior, porque segue o valor que ele pagou.
-- O preço de venda com bônus é arredondado para um número inteiro.
+- As vendas contam até os centavos, para todo nível fazer diferença, mas a tela mostra números inteiros. Os centavos aparecem só no balão da comida e no ganho por segundo.
 
 ## Eventos
 A cada 10 a 20 minutos, com o jogo aberto, um dos dois eventos acontece em todas as lojas. O nome dele aparece no alto da tela.
@@ -163,7 +172,7 @@ A cada 10 a 20 minutos, com o jogo aberto, um dos dois eventos acontece em todas
 - **PENDENTE:** tempos finais.
 
 ## Skins
-Só visuais. Compradas no menu principal, valem para o jogo todo: a skin comprada pode ser usada em qualquer loja, e em várias ao mesmo tempo. Cada loja escolhe as suas no Shop, de graça.
+Só visuais. Cada loja compra as suas em Skins, no dropdown, com o dinheiro dela, e já começa a usar. A skin comprada só vale para aquela loja, e trocar entre as já compradas é de graça.
 
 São 2 categorias, e a loja usa uma de cada. Preços provisórios.
 
@@ -189,5 +198,5 @@ Só mudam o que se vê e se ouve, nunca as regras.
 
 ## Progressão
 - Infinita: ganhar mais dinheiro e melhorar as lojas.
-- O progresso é salvo sozinho a cada pagamento, ao mover ou mudar o tamanho de uma janela e ao fechar: dinheiro total, estatísticas de cada loja, skins compradas, barracas, grupos, comidas, upgrades e skins em uso de cada uma, e lugar e tamanho das janelas.
+- O progresso é salvo sozinho a cada pagamento, ao mover ou mudar o tamanho de uma janela e ao fechar: segunda moeda, barracas, grupos, e de cada loja o dinheiro, as estatísticas, as comidas, os upgrades e as skins, e lugar e tamanho das janelas.
 - A parte idle é o Atendente, que entrega os pedidos sozinho.

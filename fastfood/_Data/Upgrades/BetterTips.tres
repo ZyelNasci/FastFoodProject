@@ -6,11 +6,11 @@
 [resource]
 script = ExtResource("1_script")
 DisplayName = "Better tips"
-Description = "+2% tip chance"
+Description = "+0.5% tip chance"
 Details = "Raises the chance of a tip."
 Icon = ExtResource("2_icon")
 Type = 3
-BonusPerLevel = 0.02
-MaxLevel = 10
+BonusPerLevel = 0.005
+MaxLevel = 100
 BasePrice = 200
-PriceMultiplier = 2.0
+PriceMultiplier = 1.08

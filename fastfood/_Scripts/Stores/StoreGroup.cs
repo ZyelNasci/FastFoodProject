@@ -2,7 +2,8 @@ using Godot;
 using System.Collections.Generic;
 using System.Linq;
 
-// Grupo de barracas que estão juntas, com o menu principal ou não, com uma moldura em volta e uma barra em cima que move todas.
+// Grupo de barracas que estão juntas, com o menu principal ou não, com uma moldura em volta e uma barra em cima que move todas
+// e muda o tamanho de todas as barracas de uma vez.
 // Quem cria, atualiza e remove é o StoreGroupManager
 public partial class StoreGroup : Draggable
 {
@@ -17,6 +18,12 @@ public partial class StoreGroup : Draggable
 
     private const string Title = "Group";
     private const string FontPath = "res://_Fonts/Pixel.fnt";
+    private const string DecreasePath = "res://_Sprites/UI/ButtonDecrease.png";
+    private const string IncreasePath = "res://_Sprites/UI/ButtonIncrease.png";
+
+    // Lugar dos botões de tamanho a partir da ponta direita da barra, na escala 1x
+    private static readonly Vector2 DecreasePlace = new(-32f, 1f);
+    private static readonly Vector2 IncreasePlace = new(-17f, 1f);
 
     private static readonly Color FillColor = new(0.1f, 0.08f, 0.12f, 0.35f);
     private static readonly Color BarColor = new("4a3a56");
@@ -50,6 +57,16 @@ public partial class StoreGroup : Draggable
     private Vector2 _size;
     private float _barScale = 1f;
     private bool _isSnapped;
+    private PixelButton _decrease;
+    private PixelButton _increase;
+
+    // Como o grupo fica ao diminuir e ao aumentar, ou nulo se não dá, e a situação em que as contas foram feitas
+    private Plan _smaller;
+    private Plan _bigger;
+    private int _planKey;
+
+    // Tamanho e lugar novos de cada janela do grupo, na mesma ordem delas
+    private record Plan(List<int> Sizes, List<Rect2> Areas);
 
     // Monta a área de clique, que é só a barra. No resto do grupo o clique atravessa
     public override void _Ready()
@@ -62,6 +79,8 @@ public partial class StoreGroup : Draggable
         _font = GD.Load<Font>(FontPath);
         _collision = new CollisionShape2D { Shape = _barShape };
         AddChild(_collision);
+        _decrease = AddButton("DecreaseButton", DecreasePath, -1);
+        _increase = AddButton("IncreaseButton", IncreasePath, 1);
         Juice.PopIn(0f, 0.95f);
     }
 
@@ -106,9 +125,12 @@ public partial class StoreGroup : Draggable
             _size = area.Size;
             _barShape.Size = new Vector2(_size.X, ScaledBarHeight);
             _collision.Position = new Vector2(0f, (ScaledBarHeight - _size.Y) / 2f);
+            PlaceButton(_decrease, DecreasePlace);
+            PlaceButton(_increase, IncreasePlace);
             QueueRedraw();
         }
 
+        UpdatePlans();
         int index = GetIndex();
         int lowest = _members.Min(store => store.GetIndex());
         int desired = index < lowest ? lowest - 1 : lowest;
@@ -127,17 +149,9 @@ public partial class StoreGroup : Draggable
     {
         base.StartDragging();
         _isSnapped = true;
-        foreach (FloatingWindow store in _members.OrderBy(store => store.GetIndex()).ToList())
-        {
-            store.MoveToFront();
-            Juice juice = Juice.Of(store.Front);
-            juice.Pivot = store.Front.Middle;
-            juice.Punch(0.02f);
-        }
-
-        // Só depois de todas, para nenhuma barraca cobrir a janela de compras de outra
+        BringToFront();
         foreach (FloatingWindow store in _members)
-            store.Attached?.MoveToFront();
+            store.Bounce(0.02f);
 
         SoundManager.Play(Sfx.Grab, 0.65f, -6f);
     }
@@ -162,6 +176,107 @@ public partial class StoreGroup : Draggable
         if (snap != null && !_isSnapped)
             SoundManager.Play(Sfx.Snap);
         _isSnapped = snap != null;
+    }
+
+    // Muda o tamanho de todas as barracas (-1 = menor, 1 = maior) e arruma o grupo. O botão clicado continua embaixo do mouse,
+    // a não ser que o grupo precise andar para caber na tela
+    private void StepSize(int direction)
+    {
+        Plan plan = direction < 0 ? _smaller : _bigger;
+        if (plan == null) return;
+
+        PixelButton button = direction < 0 ? _decrease : _increase;
+        Vector2 center = button.GetGlobalRect().GetCenter();
+        Vector2 place = (direction < 0 ? DecreasePlace : IncreasePlace) + button.Size / 2f;
+
+        float scale = GetBarScale(plan.Sizes);
+        Rect2 bounds = StoreArranger.GetBounds(plan.Areas);
+        Vector2 size = bounds.Size + new Vector2(0f, BarHeight * scale);
+        Vector2 corner = center - place * scale - new Vector2(size.X, 0f);
+        corner = corner.Clamp(Vector2.Zero, (GetViewportRect().Size - size).Max(Vector2.Zero)).Round();
+
+        BringToFront();
+        Vector2 offset = corner + new Vector2(0f, BarHeight * scale) - bounds.Position;
+        for (int i = 0; i < _members.Count; i++)
+            _members[i].PlaceAt(plan.Sizes[i], plan.Areas[i].Position + offset);
+
+        Arrange();
+        SoundManager.Play(Sfx.Resize, direction > 0 ? 1.2f : 0.85f);
+        GetNode<SaveManager>("/root/SaveManager").RequestSave();
+    }
+
+    // Refaz as contas dos dois tamanhos quando algo no grupo ou na tela muda, e desliga o botão que não tem para onde ir
+    private void UpdatePlans()
+    {
+        var key = new System.HashCode();
+        key.Add(GetViewportRect().Size);
+        foreach (FloatingWindow member in _members)
+        {
+            key.Add(member.GetInstanceId());
+            key.Add(member.SizeIndex);
+            key.Add((member.SnapRect.Position - _members[0].SnapRect.Position).Round());
+            key.Add(member.SnapRect.Size);
+        }
+
+        int newKey = key.ToHashCode();
+        if (newKey == _planKey) return;
+
+        _planKey = newKey;
+        _smaller = MakePlan(-1);
+        _bigger = MakePlan(1);
+        _decrease.SetEnabled(_smaller != null);
+        _increase.SetEnabled(_bigger != null);
+    }
+
+    // Calcula o grupo com todas as barracas um tamanho menores ou maiores. As que já estão no limite ficam como estão, e o menu
+    // principal também. Nulo se nenhuma muda ou se não cabe na tela
+    private Plan MakePlan(int direction)
+    {
+        List<int> sizes = _members.Select(member => member is FoodStore ? StepIndex(member, direction) : member.SizeIndex).ToList();
+        if (!_members.Where((member, i) => member.SizeIndex != sizes[i]).Any()) return null;
+
+        Vector2 space = GetViewportRect().Size - new Vector2(0f, BarHeight * GetBarScale(sizes));
+        List<Rect2> areas = StoreArranger.Arrange(_members.Select(member => member.SnapRect).ToList(),
+            _members.Select((member, i) => member.GetSnapSize(sizes[i])).ToList(), space);
+        return areas == null ? null : new Plan(sizes, areas);
+    }
+
+    // Tamanho vizinho de uma barraca, sem passar do menor nem do maior
+    private static int StepIndex(FloatingWindow store, int direction)
+    {
+        return Mathf.Clamp(store.SizeIndex + direction, store.MinSizeIndex, store.WindowSettings.Scales.Length - 1);
+    }
+
+    // Escala da barra quando as janelas têm estes tamanhos: a da menor
+    private float GetBarScale(IEnumerable<int> sizes)
+    {
+        return _members[0].WindowSettings.Scales[sizes.Min()];
+    }
+
+    // Cria um botão de tamanho na barra
+    private PixelButton AddButton(string name, string texture, int direction)
+    {
+        var button = new PixelButton { Name = name, TextureNormal = GD.Load<Texture2D>(texture), FocusMode = Control.FocusModeEnum.None };
+        button.Pressed += () => StepSize(direction);
+        AddChild(button);
+        return button;
+    }
+
+    // Põe um botão no lugar dele na barra, na escala dela
+    private void PlaceButton(PixelButton button, Vector2 place)
+    {
+        button.Scale = Vector2.One * _barScale;
+        button.Position = new Vector2(HalfSize.X, -HalfSize.Y) + place * _barScale;
+    }
+
+    // Traz as barracas para a frente, na mesma ordem em que estavam, cada uma com o menu dela logo em cima
+    private void BringToFront()
+    {
+        foreach (FloatingWindow store in _members.OrderBy(store => store.GetIndex()).ToList())
+        {
+            store.MoveToFront();
+            store.Attached?.MoveToFront();
+        }
     }
 
     // Move todas a mesma distância, parando o grupo inteiro na borda da tela. Devolve verdadeiro se saiu do lugar

@@ -9,15 +9,16 @@ public abstract partial class OfferWindow : AttachedWindow
     [Export] public PackedScene ItemScene { get; private set; }
 
     protected ContentCatalog Catalog { get; private set; }
-    protected SkinManager Skins { get; private set; }
     protected IReadOnlyList<ShopTab> Tabs { get; private set; }
 
     // Barrinha entre um item e outro
     private static readonly Color DividerColor = new(1f, 0.9f, 0.75f, 0.22f);
 
+    // Onde a lista começa quando não há abas para escolher
+    protected virtual float TopWithoutTabs => _tabBar.OffsetTop;
+
     private readonly List<ShopItem> _items = new();
     private readonly List<Control> _dividers = new();
-    private MoneyManager _money;
     private ShopTab _tab;
     private Control _tabBar;
     private Label _tabTitle;
@@ -30,10 +31,6 @@ public abstract partial class OfferWindow : AttachedWindow
     {
         base._Ready();
         Catalog = GetNode<ContentCatalog>("/root/ContentCatalog");
-        Skins = GetNode<SkinManager>("/root/SkinManager");
-        Skins.OwnedChanged += OnSkinsChanged;
-        _money = GetNode<MoneyManager>("/root/MoneyManager");
-        _money.TotalChanged += OnMoneyChanged;
         _tabBar = GetNode<Control>("Tabs");
         _tabTitle = GetNode<Label>("CategoryTitle");
         _scroll = GetNode<ScrollContainer>("Scroll");
@@ -43,14 +40,6 @@ public abstract partial class OfferWindow : AttachedWindow
         Tabs = _tabBar.GetChildren().OfType<ShopTab>().ToList();
         foreach (ShopTab tab in Tabs)
             tab.Pressed += () => ShowTab(tab);
-    }
-
-    // Deixa de acompanhar o dinheiro e as skins ao sair da cena
-    public override void _ExitTree()
-    {
-        base._ExitTree();
-        _money.TotalChanged -= OnMoneyChanged;
-        Skins.OwnedChanged -= OnSkinsChanged;
     }
 
     // Refaz as linhas ao trocar o idioma, porque algumas são montadas no código
@@ -64,7 +53,7 @@ public abstract partial class OfferWindow : AttachedWindow
     // Diz quais ofertas aparecem numa aba
     protected abstract IEnumerable<ShopOffer> GetOffers(ShopTab tab);
 
-    // Mostra só estas abas, na última usada entre elas. Com uma só, a lista ocupa o lugar das abas
+    // Mostra só estas abas, na última usada entre elas. Com uma só, a lista sobe para o lugar das abas
     protected void ShowTabs(IReadOnlyList<ShopTab> tabs)
     {
         foreach (ShopTab tab in Tabs)
@@ -73,7 +62,7 @@ public abstract partial class OfferWindow : AttachedWindow
         bool hasChoice = tabs.Count > 1;
         _tabBar.Visible = hasChoice;
         _tabTitle.Visible = hasChoice;
-        _scroll.OffsetTop = hasChoice ? _listTop : _tabBar.OffsetTop;
+        _scroll.OffsetTop = hasChoice ? _listTop : TopWithoutTabs;
         ShowTab(tabs.Contains(_tab) ? _tab : tabs[0]);
     }
 
@@ -81,7 +70,7 @@ public abstract partial class OfferWindow : AttachedWindow
     protected void RefreshItems()
     {
         foreach (ShopItem item in _items)
-            item.Refresh(_money.Total);
+            item.Refresh();
     }
 
     // Mostra as ofertas de uma aba, a partir do começo da lista
@@ -140,18 +129,5 @@ public abstract partial class OfferWindow : AttachedWindow
         var divider = new ColorRect { Color = DividerColor, CustomMinimumSize = new Vector2(0f, 1f), MouseFilter = Control.MouseFilterEnum.Ignore };
         _list.AddChild(divider);
         _dividers.Add(divider);
-    }
-
-    // Atualiza as linhas quando o dinheiro muda
-    private void OnMoneyChanged(double total)
-    {
-        RefreshItems();
-    }
-
-    // Uma skin comprada pode mudar o que aparece na lista
-    private void OnSkinsChanged()
-    {
-        if (IsOpen)
-            FillList();
     }
 }

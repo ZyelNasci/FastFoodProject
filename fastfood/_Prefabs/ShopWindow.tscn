@@ -14,15 +14,54 @@
 [ext_resource type="Texture2D" path="res://_Sprites/UI/TabFrames.png" id="icon_Frames"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/TabBackgrounds.png" id="icon_Backgrounds"]
 
+[ext_resource type="Texture2D" path="res://_Sprites/UI/StoreMenuPanel.png" id="panel"]
+
 [sub_resource type="ButtonGroup" id="TabGroup"]
+
+[sub_resource type="RectangleShape2D" id="ShortBodyShape"]
+size = Vector2(139, 163)
 
 [node name="ShopWindow" instance=ExtResource("1_base")]
 script = ExtResource("2_window")
 ItemScene = ExtResource("4_item")
 WindowSettings = ExtResource("3_settings")
 
+[node name="Sprite2D" parent="."]
+texture = ExtResource("panel")
+
+[node name="CollisionShape2D" parent="."]
+disabled = true
+
+[node name="MouseBlocker" parent="."]
+position = Vector2(-0.5, -3)
+
+[node name="CollisionShape2D" parent="MouseBlocker"]
+shape = SubResource("ShortBodyShape")
+
 [node name="Title" parent="."]
+offset_left = -65.0
+offset_top = -80.5
+offset_right = 48.0
+offset_bottom = -66.5
 text = "Shop"
+
+[node name="TopBar" parent="."]
+offset_left = 70.0
+offset_top = -83.5
+offset_right = 70.0
+offset_bottom = -83.5
+
+[node name="Tabs" parent="."]
+offset_top = -80.5
+offset_bottom = -63.5
+
+[node name="CategoryTitle" parent="."]
+offset_top = -61.5
+offset_bottom = -50.5
+
+[node name="Scroll" parent="."]
+offset_top = -48.5
+offset_bottom = 75.5
 
 [node name="MainDish" type="Button" parent="Tabs"]
 custom_minimum_size = Vector2(24, 17)

@@ -2,12 +2,10 @@
 
 [ext_resource type="Script" path="res://_Scripts/Data/SkinData.cs" id="1_script"]
 [ext_resource type="Texture2D" path="res://_Sprites/Skins/Frames/Midnight.png" id="2_texture"]
-[ext_resource type="Texture2D" path="res://_Sprites/Skins/Menus/Midnight.png" id="3_menu"]
 
 [resource]
 script = ExtResource("1_script")
 DisplayName = "Midnight"
 Category = 0
 Texture = ExtResource("2_texture")
-MenuTexture = ExtResource("3_menu")
 UnlockPrice = 2000

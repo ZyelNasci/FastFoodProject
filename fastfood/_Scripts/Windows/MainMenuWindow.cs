@@ -1,6 +1,6 @@
 using Godot;
 
-// Janela do menu principal: dinheiro total, ganho por segundo, compra de barraca, fechar o jogo e as telas de upgrades, de comidas, de skins, de estatísticas, de settings e de eventos,
+// Janela do menu principal: segunda moeda, ganho por segundo, compra de barraca, fechar o jogo e as telas de upgrades, de comidas, de estatísticas, de settings e de eventos,
 // que aparecem no lugar dela
 public partial class MainMenuWindow : PopupWindow
 {
@@ -34,25 +34,25 @@ public partial class MainMenuWindow : PopupWindow
         _newStoreButton.Pressed += _stores.TryBuyStore;
         InfoBalloon.Attach(_newStoreButton, () => new InfoText(
             LanguageManager.Translate("New store"),
-            LanguageManager.Translate("One more store to earn money. It has its own foods and upgrades.")));
+            LanguageManager.Translate("It has its own money and starts from zero. You pay with the blue money ◆, which adds up everything your stores earn.")));
         GetNode<Button>("Items/UpgradesButton").Pressed += () => BulkShopWindow.Find(GetTree()).OpenFor(this, ShopSection.Upgrades);
         GetNode<Button>("Items/FoodsButton").Pressed += () => BulkShopWindow.Find(GetTree()).OpenFor(this, ShopSection.Foods);
-        GetNode<Button>("Items/SkinsButton").Pressed += () => SkinShopWindow.Find(GetTree()).OpenFor(this);
         GetNode<Button>("Items/StatisticsButton").Pressed += () => GeneralStatsWindow.Find(GetTree()).OpenFor(this);
         GetNode<Button>("Items/SettingsButton").Pressed += () => SettingsWindow.Find(GetTree()).OpenFor(this);
         GetNode<Button>("Items/EventsButton").Pressed += () => EventsWindow.Find(GetTree()).OpenFor(this);
         GetNode<Button>("Items/QuitButton").Pressed += SaveManager.SaveAndQuit;
 
-        _money.TotalChanged += UpdateMoney;
+        GetNode<MoneyCounter>("Items/Money/Rows/Label").Follow(_money.Coins, value => MoneyManager.FormatCoins(value));
+        _money.Coins.Changed += UpdateMoney;
         _stores.CountChanged += UpdateNewStoreButton;
-        UpdateMoney(_money.Total);
+        UpdateMoney(_money.Coins.Total);
     }
 
-    // Deixa de acompanhar o dinheiro ao sair da cena
+    // Deixa de acompanhar a segunda moeda ao sair da cena
     public override void _ExitTree()
     {
         base._ExitTree();
-        _money.TotalChanged -= UpdateMoney;
+        _money.Coins.Changed -= UpdateMoney;
     }
 
     // Refaz o texto com o preço ao trocar o idioma
@@ -101,9 +101,9 @@ public partial class MainMenuWindow : PopupWindow
     // Mostra o preço da próxima barraca. Fica desligado sem dinheiro ou no limite de barracas
     private void UpdateNewStoreButton()
     {
-        _newStoreButton.Text = _stores.CanAddStore ? LanguageManager.Translate("New store {0}", MoneyManager.Format(_stores.NextPrice)) : "Max stores";
+        _newStoreButton.Text = _stores.CanAddStore ? LanguageManager.Translate("New store {0}", MoneyManager.FormatCoins(_stores.NextPrice)) : "Max stores";
         bool wasDisabled = _newStoreButton.Disabled;
-        _newStoreButton.Disabled = !_stores.CanAddStore || _money.Total < _stores.NextPrice;
+        _newStoreButton.Disabled = !_stores.CanAddStore || _money.Coins.Total < _stores.NextPrice;
 
         // Chama a atenção quando o dinheiro passa a dar
         if (wasDisabled && !_newStoreButton.Disabled)

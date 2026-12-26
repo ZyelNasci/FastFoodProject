@@ -10,6 +10,7 @@ public partial class FoodStore : FloatingWindow
 
     private const string OwnedKey = "owned_foods";
     private const string EquippedKey = "equipped_foods";
+    private const string MoneyKey = "money";
 
     // Volume dos clientes de uma barraca com Atendente, que funciona sozinha
     private const float AutomaticVolume = -12f;
@@ -38,6 +39,12 @@ public partial class FoodStore : FloatingWindow
     // Etiqueta que mostra algo sobre esta barraca, como o nível de um upgrade
     public StoreTag Tag { get; private set; }
 
+    // Dinheiro só desta barraca, que paga as compras dela
+    public Wallet Money { get; private set; }
+
+    // Níveis das comidas desta barraca
+    public StoreFoodLevels FoodLevels { get; private set; }
+
     // Upgrades e skins desta barraca
     public StoreUpgrades Upgrades { get; private set; }
     public StoreSkins Skins { get; private set; }
@@ -45,8 +52,10 @@ public partial class FoodStore : FloatingWindow
     // Faturamento, vendas e clientes desta barraca
     public StoreStats Stats { get; } = new();
 
-    // Moldura das janelas coladas nesta barraca, ou nulo se a skin em uso não tem uma
-    public Texture2D MenuFrame => Skins.GetEquipped(SkinCategory.Frame)?.MenuTexture;
+    // Menus só desta barraca, que abrem por cima dela
+    public ShopWindow Shop { get; private set; }
+    public StatsWindow StatsMenu { get; private set; }
+
 
     // Diz se é a barraca de um jogo que está começando agora. Os primeiros clientes chegam mais rápido
     public bool IsNewGame { get; set; }
@@ -86,7 +95,10 @@ public partial class FoodStore : FloatingWindow
         base._Ready();
         AddToGroup(GroupName);
         _money = GetNode<MoneyManager>("/root/MoneyManager");
+        Money = new Wallet(LoadMoney());
+        Money.Changed += _ => SaveManager.RequestSave();
         _moneyCounter = GetNode<MoneyCounter>("MoneyLabel");
+        _moneyCounter.Follow(Money, MoneyManager.Format);
         _spawner = GetNode<CustomerSpawner>("CustomerSpawner");
         FoodContainer = GetNode<Node2D>("Foods");
         Tag = GetNode<StoreTag>("Tag");
@@ -120,6 +132,13 @@ public partial class FoodStore : FloatingWindow
         PixelBurst.Play(GetParent(), BurstType.Confetti, GlobalPosition, scale: Scale.X);
     }
 
+    // Soma um valor no dinheiro desta barraca, e o mesmo valor na segunda moeda
+    public void AddMoney(double value)
+    {
+        Money.Add(value);
+        _money.Coins.Add(value);
+    }
+
     // Diz se a comida já foi comprada para esta barraca
     public bool IsOwned(FoodData food)
     {
@@ -135,11 +154,18 @@ public partial class FoodStore : FloatingWindow
     // Compra a comida e já começa a vender. Devolve falso se o dinheiro não dá
     public bool TryBuy(FoodData food)
     {
-        if (IsOwned(food) || !_money.TrySpend(food.UnlockPrice)) return false;
+        if (IsOwned(food) || !Money.TrySpend(food.UnlockPrice)) return false;
 
         _owned.Add(food);
         Equip(food);
         return true;
+    }
+
+    // Sobe um nível da comida, se ela já foi comprada e o dinheiro dá
+    public void TryLevelUp(FoodData food)
+    {
+        if (IsOwned(food))
+            FoodLevels.TryBuy(food);
     }
 
     // Passa a vender a comida no lugar da outra da mesma categoria
@@ -155,6 +181,13 @@ public partial class FoodStore : FloatingWindow
             StockSlot(food.Category);
 
         OnShopChanged();
+    }
+
+    // Recebe os menus desta barraca. Quem cria é o StoreManager
+    public void SetMenus(ShopWindow shop, StatsWindow stats)
+    {
+        Shop = shop;
+        StatsMenu = stats;
     }
 
     // Troca a parte do Shop aberta nesta barraca. Só o ShopWindow deve usar
@@ -216,11 +249,13 @@ public partial class FoodStore : FloatingWindow
         return x;
     }
 
-    // Preço de venda de uma comida, já com os upgrades que valem para toda venda. O multiplier é o que muda de uma entrega para outra
-    public double GetSalePrice(FoodData food, double multiplier = 1.0)
+    // Preço de venda de uma comida, até os centavos, já com o nível dela e os upgrades que valem para toda venda.
+    // O multiplier é o que muda de uma entrega para outra. O extraLevels mostra o preço de um nível que ainda não foi comprado
+    public double GetSalePrice(FoodData food, double multiplier = 1.0, int extraLevels = 0)
     {
-        double price = food.Price * (1.0 + Upgrades.GetBonus(UpgradeType.SalePrice)) * (1.0 + GetFoodCourtBonus()) * multiplier;
-        return System.Math.Round(price, System.MidpointRounding.AwayFromZero);
+        double value = food.Price * (1.0 + FoodLevels.GetBonus(food) + Settings.FoodLevelBonus * extraLevels);
+        double price = value * (1.0 + Upgrades.GetBonus(UpgradeType.SalePrice)) * (1.0 + GetFoodCourtBonus()) * multiplier;
+        return System.Math.Round(price, 2, System.MidpointRounding.AwayFromZero);
     }
 
     // Bônus da praça de alimentação: soma o nível dela para cada outra barraca do mesmo grupo
@@ -234,8 +269,10 @@ public partial class FoodStore : FloatingWindow
     protected override void WriteSave(ConfigFile data)
     {
         base.WriteSave(data);
+        data.SetValue(SaveSection, MoneyKey, Money.Total);
         data.SetValue(SaveSection, OwnedKey, _owned.Select(food => food.Id).ToArray());
         data.SetValue(SaveSection, EquippedKey, _equipped.Values.Select(food => food.Id).ToArray());
+        FoodLevels.Save(data, SaveSection);
         Upgrades.Save(data, SaveSection);
         Skins.Save(data, SaveSection);
         Stats.Save(data, SaveSection);
@@ -248,9 +285,22 @@ public partial class FoodStore : FloatingWindow
             food.MatchWindowScale(Scale);
     }
 
-    // Lê do save as comidas compradas e as que estão à venda. As de preço 0 toda barraca já tem
-    private void LoadFoods(IEnumerable<FoodData> foods)
+    // Lê do save o dinheiro desta barraca. Num save de quando ele era um só para todas, a primeira barraca fica com ele
+    private double LoadMoney()
     {
+        const string firstStoreId = "store_1";
+        double shared = SaveId == firstStoreId ? SaveManager.Data.GetValue("player", MoneyKey, 0.0).AsDouble() : 0.0;
+        return SaveManager.Data.GetValue(SaveSection, MoneyKey, shared).AsDouble();
+    }
+
+    // Lê do save as comidas compradas, os níveis delas e as que estão à venda. As de preço 0 toda barraca já tem
+    private void LoadFoods(IReadOnlyList<FoodData> foods)
+    {
+        FoodLevels = new StoreFoodLevels(Money, Settings);
+        FoodLevels.Load(SaveManager.Data, SaveSection, foods);
+        FoodLevels.Changed += OnShopChanged;
+        FoodLevels.Changed += ShowImprovement;
+
         string[] owned = SaveManager.Data.GetValue(SaveSection, OwnedKey, System.Array.Empty<string>()).AsStringArray();
         string[] equipped = SaveManager.Data.GetValue(SaveSection, EquippedKey, System.Array.Empty<string>()).AsStringArray();
 
@@ -267,14 +317,14 @@ public partial class FoodStore : FloatingWindow
     // Lê do save os upgrades e as skins, e aplica
     private void LoadUpgradesAndSkins(ContentCatalog catalog)
     {
-        Upgrades = new StoreUpgrades(_money);
+        Upgrades = new StoreUpgrades(Money);
         Upgrades.Load(SaveManager.Data, SaveSection, catalog.Upgrades);
         Upgrades.Changed += ApplyUpgrades;
         Upgrades.Changed += OnShopChanged;
         Upgrades.Changed += ShowImprovement;
         ApplyUpgrades();
 
-        Skins = new StoreSkins(GetNode<SkinManager>("/root/SkinManager"));
+        Skins = new StoreSkins(Money);
         Skins.Load(SaveManager.Data, SaveSection, catalog.Skins);
         Skins.Changed += ApplySkins;
         Skins.Changed += OnShopChanged;
@@ -282,7 +332,7 @@ public partial class FoodStore : FloatingWindow
         ApplySkins();
     }
 
-    // Brilha quando ganha um upgrade ou troca de skin
+    // Brilha quando ganha um upgrade ou uma skin, ou troca de skin
     private void ShowImprovement()
     {
         Juice.Flash();
@@ -403,10 +453,10 @@ public partial class FoodStore : FloatingWindow
         Earn(tip, customer.HeadPosition, customer.SoundVolume, true);
     }
 
-    // Soma um valor no dinheiro do jogador, mostra ele subindo do lugar de onde saiu e joga moedas até o visor
+    // Recebe um valor, mostra ele subindo do lugar de onde saiu e joga moedas até o visor
     private void Earn(double value, Vector2 start, float volume, bool isTip = false, bool isGolden = false, int streak = 0)
     {
-        _money.Add(value);
+        AddMoney(value);
         SoundManager.Play(Sfx.Cash, volumeDb: volume);
 
         Vector2 end = _moneyCounter.Position + new Vector2(8f, _moneyCounter.Size.Y / 2f);

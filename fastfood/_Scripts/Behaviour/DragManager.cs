@@ -54,8 +54,9 @@ public partial class DragManager : Node2D
     // Solta o objeto se a janela perder o foco, para ele não ficar preso ao mouse
     public override void _Notification(int what)
     {
+        // O aviso passa por todos os nós de uma vez, e durante ele nenhum pode trocar de pai. Por isso, solta logo depois
         if (what == NotificationApplicationFocusOut)
-            Release();
+            Callable.From(Release).CallDeferred();
     }
 
     // Converte uma posição da tela para o mundo do jogo

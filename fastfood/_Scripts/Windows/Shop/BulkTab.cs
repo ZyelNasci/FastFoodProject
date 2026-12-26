@@ -8,5 +8,5 @@ public abstract partial class BulkTab : ShopTab
     public abstract ShopSection Section { get; }
 
     // Cria as ofertas desta aba
-    public abstract IEnumerable<ShopOffer> CreateOffers(Func<IEnumerable<FoodStore>> getStores, MoneyManager money, ContentCatalog catalog);
+    public abstract IEnumerable<ShopOffer> CreateOffers(Func<IEnumerable<FoodStore>> getStores, ContentCatalog catalog);
 }

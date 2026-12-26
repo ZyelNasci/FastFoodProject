@@ -9,7 +9,4 @@ public partial class SkinData : UnlockableData
 
     /// <summary>Imagem da skin, de 148 x 211. A moldura precisa ter as mesmas partes da Wood.</summary>
     [Export] public Texture2D Texture { get; private set; }
-
-    /// <summary>Só para molduras: imagem das janelas de compras da loja, de 148 x 210. Vazia, elas ficam com a de madeira.</summary>
-    [Export] public Texture2D MenuTexture { get; private set; }
 }

@@ -17,9 +17,6 @@ public partial class FloatingWindow : Draggable
     // Avisa que o tamanho mudou
     [Signal] public delegate void ResizedEventHandler();
 
-    // Avisa que uma janela foi colada nesta, ou saiu
-    [Signal] public delegate void AttachedChangedEventHandler();
-
     /// <summary>Tamanhos que a janela pode ter.</summary>
     [Export] public WindowSettings WindowSettings { get; private set; }
 
@@ -59,9 +56,6 @@ public partial class FloatingWindow : Draggable
     // Diz se está na mão do jogador, ou acabou de ser solta e ainda não achou o lugar dela
     public bool IsHeld => IsBeingMoved || _isStretching || _needsPlace;
 
-    // A janela que o jogador vê: esta, ou a que está no lugar dela
-    public FloatingWindow Front => Attached is { ReplacesHost: true } page ? page : this;
-
     // Meio da janela, dentro dela. Uma janela esticada cresce para a direita e para baixo do centro original
     public Vector2 Middle => Extra / 2f;
 
@@ -72,6 +66,12 @@ public partial class FloatingWindow : Draggable
 
     // Diz se o lugar e o tamanho ficam salvos
     protected virtual bool RemembersPlace => true;
+
+    // Diz se a janela desenha o contorno extra dos tamanhos maiores
+    protected virtual bool HasRim => true;
+
+    // Altura em que a parte visível da imagem começa, dentro da janela
+    protected float VisibleTop => ImageOrigin.Y + _visibleArea.Position.Y;
 
     // Diz se o jogador está arrastando esta janela, ou a que está colada nela
     protected bool IsBeingMoved => IsDragging || Attached is { IsDragging: true };
@@ -140,12 +140,23 @@ public partial class FloatingWindow : Draggable
     public override void _Draw()
     {
         float rim = GetRim(Scale.X) / Scale.X;
-        if (rim <= 0f) return;
+        if (rim <= 0f || !HasRim) return;
 
+        // O meio fica vazio, porque o fundo de algumas janelas é um pouco transparente
         Rect2 area = new(_visibleArea.Position + ImageOrigin, _visibleArea.Size + Extra + _slack / Scale);
-        DrawRect(area.GrowIndividual(-3f, 0f, -3f, 0f).Grow(rim), RimColor);
-        DrawRect(area.Grow(-1f).Grow(rim), RimColor);
-        DrawRect(area.GrowIndividual(0f, -3f, 0f, -3f).Grow(rim), RimColor);
+        Rect2 hole = area.Grow(-3f);
+        DrawAround(area.GrowIndividual(-3f, 0f, -3f, 0f).Grow(rim), hole);
+        DrawAround(area.Grow(-1f).Grow(rim), hole);
+        DrawAround(area.GrowIndividual(0f, -3f, 0f, -3f).Grow(rim), hole);
+    }
+
+    // Pinta uma área com a cor do contorno, menos o buraco no meio dela
+    private void DrawAround(Rect2 area, Rect2 hole)
+    {
+        DrawRect(new Rect2(area.Position, area.Size.X, hole.Position.Y - area.Position.Y), RimColor);
+        DrawRect(new Rect2(area.Position.X, hole.End.Y, area.Size.X, area.End.Y - hole.End.Y), RimColor);
+        DrawRect(new Rect2(area.Position.X, hole.Position.Y, hole.Position.X - area.Position.X, hole.Size.Y), RimColor);
+        DrawRect(new Rect2(hole.End.X, hole.Position.Y, area.End.X - hole.End.X, hole.Size.Y), RimColor);
     }
 
     // Passa a participar do save
@@ -167,8 +178,7 @@ public partial class FloatingWindow : Draggable
         base.StartDragging();
         Attached?.MoveToFront();
         SoundManager.Play(Sfx.Grab, 0.75f, -6f);
-        Juice.Pivot = Middle;
-        Juice.Punch(0.02f);
+        Bounce(0.02f);
     }
 
     // Salva o lugar novo ao terminar o arrasto
@@ -186,8 +196,6 @@ public partial class FloatingWindow : Draggable
         if (CanGroup && IsBeingMoved)
             target = SnapToOthers(target);
 
-        target = Attached?.MakeRoom(target) ?? target;
-
         // O canto fica sempre num pixel inteiro, para os espaços entre as janelas saírem iguais
         Rect2 area = OuterRect;
         Vector2 limit = (GetViewportRect().Size - area.Size).Max(Vector2.Zero);
@@ -204,8 +212,42 @@ public partial class FloatingWindow : Draggable
         // Se a janela colada fechou com a beirada na mão, ela não avisa que soltou
         if (window == null)
             _isStretching = false;
+    }
 
-        EmitSignal(SignalName.AttachedChanged);
+    // Dá um pulinho. A janela colada pula junto, no mesmo ponto, para as duas parecerem uma só
+    public void Bounce(float strength)
+    {
+        Juice.IsCalm = false;
+        Juice.Pivot = Middle;
+        Juice.Punch(strength);
+        Attached?.Bounce(strength);
+    }
+
+    // Área que esta janela ocuparia no encaixe se tivesse outro tamanho da lista
+    public Vector2 GetSnapSize(int sizeIndex)
+    {
+        float scale = WindowSettings.Scales[sizeIndex];
+        return (_visibleArea.Size + Extra) * scale + _slack + Vector2.One * (GetRim(scale) * 2f + WindowSettings.SnapGap);
+    }
+
+    // Vai para um tamanho e um lugar de uma vez, ao ser arrumada pelo grupo. O canto é o da área de encaixe
+    public void PlaceAt(int sizeIndex, Vector2 snapCorner)
+    {
+        float oldScale = Scale.X;
+        bool isResizing = sizeIndex != SizeIndex;
+        if (isResizing)
+        {
+            SetSizeIndex(sizeIndex);
+            Attached?.MatchSize(this);
+        }
+
+        DragTo(GlobalPosition + snapCorner - SnapRect.Position);
+        if (!isResizing) return;
+
+        AnimateResize(ToGlobal(Middle), oldScale);
+        Attached?.AnimateResize(ToGlobal(Middle), oldScale);
+        OnResized();
+        EmitSignal(SignalName.Resized);
     }
 
     // Depois de solta, se arruma no grupo em que estiver. Quem chama é o StoreGroupManager
@@ -218,7 +260,7 @@ public partial class FloatingWindow : Draggable
         groups.Drop(this);
     }
 
-    // Diz se dá para ir para o tamanho vizinho (-1 = menor, 1 = maior) sem passar da tela, contando a janela colada
+    // Diz se dá para ir para o tamanho vizinho (-1 = menor, 1 = maior) sem passar da tela
     public virtual bool CanStepSize(int direction)
     {
         int index = SizeIndex + direction;
@@ -227,14 +269,7 @@ public partial class FloatingWindow : Draggable
 
         // Uma janela esticada encolhe o que precisar para caber
         float scale = WindowSettings.Scales[index];
-        Vector2 rims = Vector2.One * GetRim(scale) * 2f;
-        Vector2 size = (CanStretch ? WindowSettings.MinStretchSize : BaseSize) * scale + rims;
-        if (Attached is { ReplacesHost: false })
-        {
-            Vector2 other = Attached.BaseSize * scale + rims;
-            size = new Vector2(size.X + WindowSettings.SnapGap + other.X, Mathf.Max(size.Y, other.Y));
-        }
-
+        Vector2 size = (CanStretch ? WindowSettings.MinStretchSize : BaseSize) * scale + Vector2.One * GetRim(scale) * 2f;
         Vector2 screen = GetViewportRect().Size;
         return size.X <= screen.X && size.Y <= screen.Y;
     }
@@ -371,7 +406,7 @@ public partial class FloatingWindow : Draggable
         if (isSnapped && !_isSnapped)
         {
             SoundManager.Play(Sfx.Snap);
-            Front.Juice.Punch(0.03f);
+            Bounce(0.03f);
         }
 
         _isSnapped = isSnapped;
@@ -381,6 +416,7 @@ public partial class FloatingWindow : Draggable
     // Anima o desenho do tamanho antigo até o atual, com um ponto da tela parado
     private void AnimateResize(Vector2 center, float oldScale)
     {
+        Juice.IsCalm = false;
         Juice.Pivot = ToLocal(center);
         Juice.PopIn(0f, oldScale / Scale.X);
     }

@@ -40,9 +40,9 @@ public class UpgradeOffer : ShopOffer
     }
 
     // Só não pode no nível máximo ou sem dinheiro
-    public override bool CanPress(double money)
+    public override bool CanPress()
     {
-        return !_store.Upgrades.IsMaxed(_upgrade) && money >= Price;
+        return !_store.Upgrades.IsMaxed(_upgrade) && _store.Money.Total >= Price;
     }
 
     // Efeito total de um nível. Quando o primeiro nível liga algo, os outros contam a partir dele
@@ -60,7 +60,9 @@ public class UpgradeOffer : ShopOffer
             UpgradeType.TipSize => _store.Settings.TipRate,
             _ => null
         };
-        return $"{(start == null ? "+" : "")}{Mathf.RoundToInt(((start ?? 0f) + bonus) * 100f)}%";
+        double percent = System.Math.Round(((start ?? 0f) + bonus) * 100.0, 1);
+        int decimals = percent % 1.0 == 0.0 ? 0 : 1;
+        return $"{(start == null ? "+" : "")}{LanguageManager.FormatNumber(percent, decimals)}%";
     }
 
     // Compra o próximo nível

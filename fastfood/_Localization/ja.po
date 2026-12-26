@@ -65,13 +65,10 @@ msgstr "ぜんぶの みせ"
 # Compras
 
 msgid "In use"
-msgstr "しようちゅう"
+msgstr "そうび"
 
 msgid "Use"
 msgstr "つかう"
-
-msgid "Owned"
-msgstr "もっている"
 
 msgid "Max"
 msgstr "さいだい"
@@ -174,8 +171,8 @@ msgstr "+20% うりあげ"
 msgid "Better tips"
 msgstr "チップ アップ"
 
-msgid "+2% tip chance"
-msgstr "+2% チップりつ"
+msgid "+0.5% tip chance"
+msgstr "+0.5% チップりつ"
 
 msgid "Attendant"
 msgstr "てんいん"
@@ -351,17 +348,23 @@ msgstr "サイドは みせに ひとつだけ."
 msgid "Each store sells one drink at a time."
 msgstr "ドリンクは みせに ひとつだけ."
 
-msgid "The stores that buy it start selling it right away."
-msgstr "かった みせは すぐに うりはじめる."
+msgid "Stores without it buy it and start selling it right away. The others go up one level."
+msgstr "もっていない みせは かって すぐに うりはじめる. ほかの みせは レベルが 1 あがる."
 
-msgid "Buy it once and use it in every store. To change it, open Skins in the list button of the store."
-msgstr "いちど かえば どの みせでも つかえる. みせの リストボタンの スキンで かえる."
+msgid "Each level adds {0}% to its value."
+msgstr "レベルが あがるたびに ねだんが {0}% あがる."
 
-msgid "One more store to earn money. It has its own foods and upgrades."
-msgstr "みせが ひとつ ふえる. たべものと きょうかは みせごとに べつ."
+msgid "+{0}% value"
+msgstr "ねだん +{0}%"
 
-msgid "Keeps the game in front of the other windows of the computer."
-msgstr "ゲームを ほかの ウィンドウの まえに だす."
+msgid "Only for this store, which starts using it right away."
+msgstr "この みせだけで つかえる. すぐに つかいはじめる."
+
+msgid "It has its own money and starts from zero. You pay with the blue money ◆, which adds up everything your stores earn."
+msgstr "おかねは みせごとに べつで ゼロから はじまる. あおい おかね ◆ で はらう. あおい おかねは ぜんぶの みせの うりあげの ごうけい."
+
+msgid "Keeps the game in front of the other windows of the computer, even with Windows + D."
+msgstr "ゲームを ほかの ウィンドウの まえに だす. Windows + D でも きえない."
 
 msgid "Stores placed side by side form a group and move together."
 msgstr "となりどうしの みせが グループになって いっしょに うごく."
@@ -374,8 +377,8 @@ msgstr "まいびょう {0}"
 msgid "Big appetite"
 msgstr "おおぐい"
 
-msgid "+10% big orders"
-msgstr "+10% フルオーダー"
+msgid "+1% big orders"
+msgstr "+1% フルオーダー"
 
 msgid "Raises the chance of an order with one food of each category on sale."
 msgstr "うっている しゅるいを ぜんぶ たのむ おきゃくが ふえる."
@@ -383,8 +386,8 @@ msgstr "うっている しゅるいを ぜんぶ たのむ おきゃくが ふ�
 msgid "Bigger tips"
 msgstr "おおきな チップ"
 
-msgid "+25% tip size"
-msgstr "+25% チップ"
+msgid "+5% tip size"
+msgstr "+5% チップ"
 
 msgid "Each tip is worth more. Without this upgrade, it is worth the same as the order."
 msgstr "チップの がくが ふえる. この アップグレードが ないと ちゅうもんと おなじ がく."
@@ -392,8 +395,8 @@ msgstr "チップの がくが ふえる. この アップグレードが ない
 msgid "VIP customer"
 msgstr "VIP きゃく"
 
-msgid "+1% VIP chance"
-msgstr "+1% VIPりつ"
+msgid "+0.2% VIP chance"
+msgstr "+0.2% VIPりつ"
 
 msgid "Sometimes a golden customer comes in and pays 5 times more."
 msgstr "ときどき きんいろの おきゃくが きて 5ばい はらう."
@@ -401,8 +404,8 @@ msgstr "ときどき きんいろの おきゃくが きて 5ばい はらう."
 msgid "Golden hand"
 msgstr "おうごんの て"
 
-msgid "+50% by hand"
-msgstr "+50% てわたし"
+msgid "+10% by hand"
+msgstr "+10% てわたし"
 
 msgid "The foods you deliver yourself pay more. It does not count for the Attendant."
 msgstr "じぶんで わたした たべものが たかく うれる. てんいんには きかない."
@@ -410,8 +413,8 @@ msgstr "じぶんで わたした たべものが たかく うれる. てんい
 msgid "Streak"
 msgstr "れんぞく"
 
-msgid "+2% in a row"
-msgstr "+2% れんぞく"
+msgid "+0.5% in a row"
+msgstr "+0.5% れんぞく"
 
 msgid "Each food you deliver in a row pays more than the last, up to 10. It ends if you leave a customer waiting for 8 seconds."
 msgstr "つづけて わたすと だんだん たかく うれる. 10かいまで. おきゃくを 8びょう またせると おわる."
@@ -419,8 +422,8 @@ msgstr "つづけて わたすと だんだん たかく うれる. 10かいま�
 msgid "Food court"
 msgstr "フードコート"
 
-msgid "+2% per store"
-msgstr "+2% みせごと"
+msgid "+0.5% per store"
+msgstr "+0.5% みせごと"
 
 msgid "This store earns more for each other store in the same group."
 msgstr "おなじ グループの ほかの みせの かずだけ たかく うれる."

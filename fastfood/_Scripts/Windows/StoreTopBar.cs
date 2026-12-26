@@ -11,20 +11,25 @@ public partial class StoreTopBar : WindowTopBar
     {
         base._Ready();
         var list = GetNode<PixelButton>("ListButton");
-        list.Pressed += () => GetNode<WindowMenu>("Menu").Toggle(list);
+        list.Pressed += () =>
+        {
+            // O dropdown cai no mesmo lugar do menu que estiver aberto, então toma a vez dele
+            Store.Attached?.Close();
+            GetNode<WindowMenu>("Menu").Toggle(list);
+        };
         GetNode<PixelButton>("MainMenuButton").Pressed += () => MainMenuWindow.Find(GetTree())?.Open();
 
         ConnectSection("UpgradesButton", ShopSection.Upgrades);
         ConnectSection("FoodsButton", ShopSection.Foods);
-        ConnectOption("SkinsButton", () => ShopWindow.Find(GetTree())?.OpenFor(Store, ShopSection.Skins));
-        ConnectOption("StatsButton", () => StatsWindow.Find(GetTree())?.OpenFor(Store));
+        ConnectOption("SkinsButton", () => Store.Shop.OpenOver(ShopSection.Skins));
+        ConnectOption("StatsButton", () => Store.StatsMenu.OpenOver());
     }
 
     // Faz um botão do visor abrir e fechar uma parte do Shop, e liga a bolinha dele
     private void ConnectSection(string name, ShopSection section)
     {
         var button = GetNode<PixelButton>(name);
-        button.Pressed += () => ShopWindow.Find(GetTree())?.Toggle(Store, section);
+        button.Pressed += () => Store.Shop.Toggle(section);
         Store.OpenSectionChanged += () => button.SetActive(Store.OpenSection == section);
         Store.Ready += () => button.GetNode<ShopBadge>("Badge").Setup(Store);
     }
