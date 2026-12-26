@@ -25,6 +25,7 @@ public abstract partial class OfferWindow : AttachedWindow
     private ScrollContainer _scroll;
     private Control _list;
     private float _listTop;
+    private bool _hasChoice;
 
     // Liga as abas
     public override void _Ready()
@@ -59,11 +60,24 @@ public abstract partial class OfferWindow : AttachedWindow
         foreach (ShopTab tab in Tabs)
             tab.Visible = tabs.Contains(tab);
 
-        bool hasChoice = tabs.Count > 1;
-        _tabBar.Visible = hasChoice;
-        _tabTitle.Visible = hasChoice;
-        _scroll.OffsetTop = hasChoice ? _listTop : TopWithoutTabs;
+        _hasChoice = tabs.Count > 1;
+        _tabBar.Visible = _hasChoice;
+        _tabTitle.Visible = _hasChoice;
+        PlaceList();
         ShowTab(tabs.Contains(_tab) ? _tab : tabs[0]);
+    }
+
+    // O lugar novo muda onde a lista começa
+    protected override void OnPlaceChanged()
+    {
+        _listTop = _scroll.OffsetTop;
+        PlaceList();
+    }
+
+    // Põe o começo da lista embaixo das abas, ou no lugar delas quando só há uma
+    private void PlaceList()
+    {
+        _scroll.OffsetTop = _hasChoice ? _listTop : TopWithoutTabs;
     }
 
     // Atualiza o estado de todas as linhas

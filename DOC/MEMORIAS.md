@@ -3,6 +3,18 @@
 Registro de decisões e combinados. Mais recente no topo.
 
 ## 2026-12-26
+- Combinado: o menu da loja volta a abrir numa segunda janela ao lado dela, e ela nunca fica na frente de outra loja. Quando os dois lados estão ocupados ou acabou a tela, usa o menu por cima da loja. Substitui o combinado de abrir sempre por cima.
+- Decidido pelo Claude: a segunda janela também desvia do menu principal e do menu de outras lojas, e troca de lugar sozinha com o menu aberto.
+- Decidido pelo Claude: as molduras de menu de cada skin voltaram, porque a segunda janela fica igual era antes. Substitui a decisão de tirar elas do projeto.
+- Combinado: o Atendente custa 1.000 e é o primeiro da lista de upgrades.
+- Combinado: os itens dos menus das lojas ficam mais juntos.
+- Combinado: a segunda moeda se chama Royalties, por enquanto. Ela recebe 50% do que cada loja ganha, sem descontar da loja, e um balão no visor explica. Substitui o combinado de somar o valor inteiro.
+- Combinado: o prestígio vai aumentar a porcentagem dos Royalties, para 60% ou outro valor a definir.
+- Combinado: o jogador começa comprando rápido, e as compras ficam mais lentas com o tempo. Vale também para as lojas novas.
+- Descoberto: com os preços antigos era o contrário. Numa simulação, a primeira compra levava 1 minuto e 22, e quase tudo chegava ao máximo em pouco mais de 1 hora.
+- Descoberto: com um prato caro, vender acompanhamento e bebida baratos diminuía o ganho da loja, porque tomavam o lugar do prato no pedido.
+- Decidido pelo Claude: todos os preços foram refeitos com essa simulação. O acompanhamento e a bebida rendem mais que antes, a costela caiu de 100.000 para 60.000 e rende 200, e cada loja nova custa 5 vezes a anterior.
+- Decidido pelo Claude: valores a partir de 1 bilhão ficam curtos, com "B", nos preços e nos visores, para não passar por cima dos botões. O preço da loja nova também fica curto.
 - Combinado: a build principal fica solta em `Builds/`, e as de teste em `Builds/TestesBuild/`, uma pasta para cada.
 - Descoberto: o brilho na abertura era o `default_clear_color` cinza com transparência total. O Windows soma essa cor na tela, então numa janela transparente ela precisa ser preta.
 - Descoberto: no segundo Windows + D, outro programa que também fica sempre na frente, como o app do Claude, voltava por cima do jogo.

@@ -9,4 +9,4 @@ DisplayName = "Esfiha"
 Category = 0
 Texture = ExtResource("2_texture")
 Price = 20
-UnlockPrice = 700
+UnlockPrice = 300

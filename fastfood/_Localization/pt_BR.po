@@ -360,8 +360,14 @@ msgstr "+{0}% no valor"
 msgid "Only for this store, which starts using it right away."
 msgstr "Só para esta loja, que já começa a usar."
 
-msgid "It has its own money and starts from zero. You pay with the blue money ◆, which adds up everything your stores earn."
-msgstr "Ela tem dinheiro próprio e começa do zero. Você paga com o dinheiro azul ◆, que soma tudo o que suas lojas ganham."
+msgid "It has its own money and starts from zero. You pay with Royalties ◆, the blue money of this menu."
+msgstr "Ela tem dinheiro próprio e começa do zero. Você paga com Royalties ◆, o dinheiro azul deste menu."
+
+msgid "Royalties"
+msgstr "Royalties"
+
+msgid "You receive {0}% of everything your stores earn, and they lose nothing. Use it to open new stores."
+msgstr "Você recebe {0}% de tudo que suas lojas ganham, e elas não perdem nada. Use para abrir lojas novas."
 
 msgid "Keeps the game in front of the other windows of the computer, even with Windows + D."
 msgstr "Deixa o jogo na frente das outras janelas do computador, até com Windows + D."

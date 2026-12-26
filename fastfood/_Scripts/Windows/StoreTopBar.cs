@@ -13,16 +13,17 @@ public partial class StoreTopBar : WindowTopBar
         var list = GetNode<PixelButton>("ListButton");
         list.Pressed += () =>
         {
-            // O dropdown cai no mesmo lugar do menu que estiver aberto, então toma a vez dele
-            Store.Attached?.Close();
+            // O dropdown cai no mesmo lugar do menu que estiver por cima da barraca, então toma a vez dele
+            if (Store.Attached is { IsOver: true })
+                Store.Attached.Close();
             GetNode<WindowMenu>("Menu").Toggle(list);
         };
         GetNode<PixelButton>("MainMenuButton").Pressed += () => MainMenuWindow.Find(GetTree())?.Open();
 
         ConnectSection("UpgradesButton", ShopSection.Upgrades);
         ConnectSection("FoodsButton", ShopSection.Foods);
-        ConnectOption("SkinsButton", () => Store.Shop.OpenOver(ShopSection.Skins));
-        ConnectOption("StatsButton", () => Store.StatsMenu.OpenOver());
+        ConnectOption("SkinsButton", () => Store.Shop.OpenSection(ShopSection.Skins));
+        ConnectOption("StatsButton", () => Store.StatsMenu.OpenBeside());
     }
 
     // Faz um botão do visor abrir e fechar uma parte do Shop, e liga a bolinha dele

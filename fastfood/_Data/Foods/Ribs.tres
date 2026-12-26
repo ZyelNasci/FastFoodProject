@@ -8,5 +8,5 @@ script = ExtResource("1_script")
 DisplayName = "BBQ ribs"
 Category = 0
 Texture = ExtResource("2_texture")
-Price = 125
-UnlockPrice = 100000
+Price = 200
+UnlockPrice = 60000

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_script")
-FirstPrice = 500
-PriceMultiplier = 2.0
+RoyaltyRate = 0.5
+FirstPrice = 1000
+PriceMultiplier = 5.0
 MaxStores = 10

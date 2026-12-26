@@ -1,6 +1,6 @@
 using System;
 
-// Uma quantia de dinheiro que entra e sai, contada até os centavos. Cada barraca tem a dela, e o menu principal tem a segunda moeda
+// Uma quantia de dinheiro que entra e sai, contada até os centavos. Cada barraca tem a dela, e o menu principal tem os Royalties
 public class Wallet
 {
     // Avisa que o total mudou

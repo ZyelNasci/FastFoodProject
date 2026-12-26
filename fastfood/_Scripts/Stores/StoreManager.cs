@@ -33,7 +33,7 @@ public partial class StoreManager : Node
     public bool CanAddStore => Count < Settings.MaxStores;
 
     // Preço da próxima barraca. A primeira é de graça
-    public double NextPrice => Settings.FirstPrice * Mathf.Pow(Settings.PriceMultiplier, Count - 1);
+    public double NextPrice => Settings.FirstPrice * System.Math.Pow(Settings.PriceMultiplier, Count - 1);
 
     private SaveManager _save;
     private MoneyManager _money;
@@ -64,10 +64,10 @@ public partial class StoreManager : Node
         _save.Saving -= WriteSave;
     }
 
-    // Compra mais uma barraca, com a segunda moeda, se houver o bastante e espaço
+    // Compra mais uma barraca, com os Royalties, se houver o bastante e espaço
     public void TryBuyStore()
     {
-        if (!CanAddStore || !_money.Coins.TrySpend(NextPrice)) return;
+        if (!CanAddStore || !_money.Royalties.TrySpend(NextPrice)) return;
 
         FoodStore store = CreateStore(Count);
         store.DragTo(FindFreePosition(store));

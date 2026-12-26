@@ -8,5 +8,5 @@ script = ExtResource("1_script")
 DisplayName = "Onion rings"
 Category = 1
 Texture = ExtResource("2_texture")
-Price = 31
-UnlockPrice = 15000
+Price = 160
+UnlockPrice = 48000

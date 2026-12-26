@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" path="res://_Scripts/Data/SkinData.cs" id="1_script"]
 [ext_resource type="Texture2D" path="res://_Sprites/Skins/Frames/Royal.png" id="2_texture"]
+[ext_resource type="Texture2D" path="res://_Sprites/Skins/Menus/Royal.png" id="3_menu"]
 
 [resource]
 script = ExtResource("1_script")
 DisplayName = "Royal"
 Category = 0
 Texture = ExtResource("2_texture")
+MenuTexture = ExtResource("3_menu")
 UnlockPrice = 5000
