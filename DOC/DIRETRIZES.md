@@ -28,3 +28,4 @@
 - `MEMORIAS.md` — decisões e combinados, com data.
 - `COMO_ADICIONAR_CONTEUDO.md` — passo a passo para comida e cliente novos.
 - `GDD.md` — documento de design do jogo.
+- `IDEIAS.md` — ideias para o futuro, ainda não combinadas.
