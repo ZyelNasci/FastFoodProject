@@ -1,6 +1,6 @@
 using Godot;
 
-// Janela do menu principal: Royalties, ganho por segundo, compra de barraca, fechar o jogo e as telas de upgrades, de comidas, de estatísticas, de settings e de eventos,
+// Janela do menu principal: Royalties, ganho por segundo, compra de barraca, fechar o jogo e as telas de upgrades, de comidas, de prestígio, de estatísticas, de settings e de eventos,
 // que aparecem no lugar dela
 public partial class MainMenuWindow : PopupWindow
 {
@@ -40,6 +40,7 @@ public partial class MainMenuWindow : PopupWindow
             LanguageManager.Translate("You receive {0}% of everything your stores earn, and they lose nothing. Use it to open new stores.", Mathf.RoundToInt(_money.RoyaltyRate * 100.0))));
         GetNode<Button>("Items/UpgradesButton").Pressed += () => BulkShopWindow.Find(GetTree()).OpenFor(this, ShopSection.Upgrades);
         GetNode<Button>("Items/FoodsButton").Pressed += () => BulkShopWindow.Find(GetTree()).OpenFor(this, ShopSection.Foods);
+        GetNode<Button>("Items/PrestigeButton").Pressed += () => PrestigeWindow.Find(GetTree()).OpenFor(this);
         GetNode<Button>("Items/StatisticsButton").Pressed += () => GeneralStatsWindow.Find(GetTree()).OpenFor(this);
         GetNode<Button>("Items/SettingsButton").Pressed += () => SettingsWindow.Find(GetTree()).OpenFor(this);
         GetNode<Button>("Items/EventsButton").Pressed += () => EventsWindow.Find(GetTree()).OpenFor(this);

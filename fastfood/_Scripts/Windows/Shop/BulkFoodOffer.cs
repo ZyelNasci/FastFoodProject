@@ -21,7 +21,7 @@ public class BulkFoodOffer : BulkOffer
     // Explica a compra e mostra em cada loja o nível que ela tem
     public override InfoText Details => new(
         LanguageManager.Translate(Title),
-        $"{FoodOffer.GetCategoryRule(_food.Category)}\n{LanguageManager.Translate("Stores without it buy it and start selling it right away. The others go up one level.")}",
+        $"{FoodOffer.GetCategoryRule(_food.Category)}\n{LanguageManager.Translate("Stores without it buy it and start selling it right away. The others go up one level.")}{(Stores.FirstOrDefault() is { } store ? FoodOffer.GetComboLines(store, _food) : "")}",
         LanguageManager.Translate("Earns {0} per sale", MoneyManager.Format(_food.Price)),
         GetLevel, GetReceiver);
 

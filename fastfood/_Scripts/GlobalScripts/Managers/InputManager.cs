@@ -6,7 +6,7 @@ public partial class InputManager : Node
 {
     // Atalho de teste: dá dinheiro a cada barraca a cada aperto. Tirar antes de lançar o jogo
     private const Key TestMoneyKey = Key.F7;
-    private const double TestMoneyAmount = 200;
+    private const double TestMoneyAmount = 100000;
 
     // Trata o Esc, que abre ou fecha o menu principal, e o atalho de teste
     public override void _UnhandledInput(InputEvent @event)

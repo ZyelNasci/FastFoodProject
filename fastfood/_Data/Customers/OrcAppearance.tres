@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CustomerAppearanceData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/CustomerAppearanceData.cs" id="script"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Orc/Body.png" id="Orc_Body"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Orc/Faces/Tusks.png" id="Orc_Faces_Tusks"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Orc/Faces/BigTusks.png" id="Orc_Faces_BigTusks"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Clothes/Shirt.png" id="Clothes_Shirt"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Orc/Details/Straps.png" id="Orc_Details_Straps"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Orc/Details/Fur.png" id="Orc_Details_Fur"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Mohawk.png" id="Hair_Mohawk"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Bun.png" id="Hair_Bun"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Spiky.png" id="Hair_Spiky"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Orc/Extras/WarPaint.png" id="Orc_Extras_WarPaint"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Orc/Extras/NoseRing.png" id="Orc_Extras_NoseRing"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Orc/Extras/EyePatch.png" id="Orc_Extras_EyePatch"]
+
+[resource]
+script = ExtResource("script")
+Body = ExtResource("Orc_Body")
+Faces = Array[Texture2D]([ExtResource("Orc_Faces_Tusks"), ExtResource("Orc_Faces_BigTusks")])
+SkinTones = PackedColorArray(0.498, 0.6902, 0.3098, 1, 0.3686, 0.5608, 0.2902, 1, 0.5608, 0.6588, 0.3765, 1, 0.4353, 0.6235, 0.4784, 1, 0.6275, 0.6588, 0.3451, 1, 0.3098, 0.498, 0.3725, 1)
+HairColors = PackedColorArray(0.7608, 0.2314, 0.1804, 1, 0.2275, 0.1647, 0.1569, 1, 0.8784, 0.8784, 0.8784, 1, 0.4196, 0.2588, 0.149, 1, 0.8784, 0.4784, 0.1804, 1)
+ClothesColors = PackedColorArray(0.5412, 0.3529, 0.2353, 1, 0.4157, 0.4157, 0.4549, 1, 0.6275, 0.2275, 0.1882, 1, 0.2902, 0.3529, 0.4784, 1, 0.4784, 0.4157, 0.2275, 1, 0.3529, 0.2902, 0.4157, 1)
+Clothes = Array[Texture2D]([ExtResource("Clothes_Shirt")])
+ClothesDetails = Array[Texture2D]([ExtResource("Orc_Details_Straps"), ExtResource("Orc_Details_Fur")])
+Hairs = Array[Texture2D]([ExtResource("Hair_Mohawk"), ExtResource("Hair_Bun"), ExtResource("Hair_Spiky")])
+Beards = Array[Texture2D]([])
+Glasses = Array[Texture2D]([ExtResource("Orc_Extras_WarPaint"), ExtResource("Orc_Extras_NoseRing"), ExtResource("Orc_Extras_EyePatch")])
+GlassesChance = 0.55

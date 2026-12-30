@@ -23,8 +23,6 @@ public partial class StoreManager : Node
     /// <summary>Preços e limite de barracas.</summary>
     [Export] public ExpansionSettings Settings { get; private set; }
 
-    /// <summary>Onde a primeira barraca aparece. As novas procuram um espaço livre ao lado das outras.</summary>
-    [Export] public Vector2 FirstPosition { get; private set; } = new(823, 359);
 
     // Quantas barracas o jogador tem
     public int Count { get; private set; }
@@ -37,14 +35,18 @@ public partial class StoreManager : Node
 
     private SaveManager _save;
     private MoneyManager _money;
+    private PrestigeManager _prestige;
     private bool _isNewGame;
 
-    // Lê quantas barracas o jogador tem e cria todas
+    // Lê quantas barracas o jogador tem e cria todas. Um jogo novo começa com uma, mais as que as vantagens permanentes dão
     public override void _Ready()
     {
         _money = GetNode<MoneyManager>("/root/MoneyManager");
         _isNewGame = !_save.Data.HasSectionKey(Section, CountKey);
-        Count = Mathf.Clamp(_save.Data.GetValue(Section, CountKey, 1).AsInt32(), 1, Settings.MaxStores);
+        _prestige = GetNode<PrestigeManager>("/root/PrestigeManager");
+        _prestige.PerkBought += OnPerkBought;
+        int firstCount = 1 + Mathf.RoundToInt(_prestige.GetBonus(PerkType.ExtraStore));
+        Count = Mathf.Clamp(_save.Data.GetValue(Section, CountKey, firstCount).AsInt32(), 1, Settings.MaxStores);
 
         // A cena ainda está sendo montada, então as barracas entram logo depois
         for (int i = 0; i < Count; i++)
@@ -62,13 +64,26 @@ public partial class StoreManager : Node
     public override void _ExitTree()
     {
         _save.Saving -= WriteSave;
+        _prestige.PerkBought -= OnPerkBought;
+    }
+
+    // A vantagem de começar com mais uma barraca também dá uma na hora
+    private void OnPerkBought(PerkData perk)
+    {
+        if (perk.Type == PerkType.ExtraStore && CanAddStore)
+            AddStore();
     }
 
     // Compra mais uma barraca, com os Royalties, se houver o bastante e espaço
     public void TryBuyStore()
     {
-        if (!CanAddStore || !_money.Royalties.TrySpend(NextPrice)) return;
+        if (CanAddStore && _money.Royalties.TrySpend(NextPrice))
+            AddStore();
+    }
 
+    // Põe mais uma barraca na tela, em um espaço livre
+    private void AddStore()
+    {
         FoodStore store = CreateStore(Count);
         store.DragTo(FindFreePosition(store));
         Count++;
@@ -76,11 +91,16 @@ public partial class StoreManager : Node
         store.Celebrate();
     }
 
-    // Cria uma barraca que o jogador já tinha. Elas aparecem uma depois da outra
+    // Cria uma barraca que o jogador já tinha. Elas aparecem uma depois da outra.
+    // Num jogo novo, a primeira fica no meio da tela, e as que vêm a mais procuram um espaço livre ao lado dela
     private void LoadStore(int index)
     {
         const float interval = 0.08f;
-        Juice.Of(CreateStore(index, _isNewGame)).PopIn(index * interval);
+        FoodStore store = CreateStore(index, _isNewGame);
+        if (_isNewGame)
+            store.DragTo(index == 0 ? FindCenter(store) : FindFreePosition(store));
+
+        Juice.Of(store).PopIn(index * interval);
     }
 
     // Cria a barraca de número index, começando em 0
@@ -89,7 +109,7 @@ public partial class StoreManager : Node
         var store = StoreScene.Instantiate<FoodStore>();
         store.SaveId = $"store_{index + 1}";
         store.Name = $"Store{index + 1}";
-        store.Position = FirstPosition;
+        store.Position = GetViewport().GetVisibleRect().GetCenter();
         store.IsNewGame = isNewGame;
         GetParent().AddChild(store);
         AddMenus(store);
@@ -112,8 +132,14 @@ public partial class StoreManager : Node
         store.SetMenus(shop, stats);
     }
 
+    // Posição que deixa a parte visível da barraca bem no meio da tela
+    private static Vector2 FindCenter(FoodStore store)
+    {
+        return store.GlobalPosition + store.GetViewportRect().GetCenter() - store.VisibleRect.GetCenter();
+    }
+
     // Procura um espaço livre encostado em uma barraca solta ou por fora de um grupo: à direita, à esquerda, embaixo e em cima.
-    // Se não houver, ela fica na posição inicial
+    // Se não houver, ela fica no meio da tela
     private Vector2 FindFreePosition(FoodStore newStore)
     {
         Rect2 window = newStore.SnapRect;

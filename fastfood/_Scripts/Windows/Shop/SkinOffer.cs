@@ -12,9 +12,12 @@ public class SkinOffer : ShopOffer
     public override double Price => _skin.UnlockPrice;
     public override string PurchaseId => _skin.Id;
 
-    // Explica que a compra vale só para esta barraca. As já compradas não têm balão
-    public override InfoText Details => _store.Skins.IsOwned(_skin) ? null
-        : new InfoText(LanguageManager.Translate(Title), LanguageManager.Translate("Only for this store, which starts using it right away."));
+    // Explica que a compra vale só para esta barraca, e a sinergia, com quanto ela dá agora. As grátis não têm balão
+    public override InfoText Details => _skin.UnlockPrice == 0 ? null
+        : new InfoText(LanguageManager.Translate(Title),
+            (_store.Skins.IsOwned(_skin) ? "" : LanguageManager.Translate("Only for this store, which starts using it right away.") + "\n")
+            + LanguageManager.Translate("Synergy: +{0}% on sales for each other store in the group using it too.", Mathf.RoundToInt(_store.Settings.SkinSynergyBonus * 100f)),
+            LanguageManager.Translate("Synergy now: +{0}%", Mathf.RoundToInt(_store.GetSkinSynergy() * 100.0)));
 
     // Guarda a barraca e a skin
     public SkinOffer(FoodStore store, SkinData skin)

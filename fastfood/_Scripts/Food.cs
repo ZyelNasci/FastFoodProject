@@ -14,7 +14,7 @@ public partial class Food : Draggable
     /// <summary>Qual comida é esta. Quando ela sai de uma barraca, é a barraca que preenche.</summary>
     [Export] public FoodData Data { get; set; }
 
-    // Barraca dona desta comida. Só os clientes dela aceitam a entrega
+    // Barraca dona desta comida. Na mão do jogador, ela também serve para os clientes das outras
     public FoodStore Store { get; set; }
 
     /// <summary>Duração do caminho até o cliente quando o Atendente leva, em segundos.</summary>
@@ -42,8 +42,14 @@ public partial class Food : Draggable
     // Diz se ela foi arremessada e ainda não chegou no fim da tela
     public bool IsFlying => _fall.IsFlying;
 
-    // Clientes da barraca dona desta comida
-    private IEnumerable<Customer> StoreCustomers => Store?.Customers ?? System.Array.Empty<Customer>();
+    // Diz se a mão de um Atendente já está vindo buscar ela. Com várias mãos, só uma vai
+    public bool IsReserved { get; set; }
+
+    // Onde ela está na horizontal ou, no meio de um arremesso, onde vai cair
+    public float LandingX => IsFlying ? _landingX : GlobalPosition.X;
+
+    // Clientes de todas as barracas
+    private IEnumerable<Customer> AllCustomers => GetStores().SelectMany(store => store.Customers);
 
     // Diz se foi o jogador que entregou, e não o Atendente
     public bool IsHandDelivered { get; private set; }
@@ -53,6 +59,7 @@ public partial class Food : Draggable
     private Vector2 _baseScale;
     private bool _isCarried;
     private bool _isDelivered;
+    private float _landingX;
     private Sprite2D _shadow;
 
     // Base da imagem, que fica parada quando a comida amassa
@@ -78,7 +85,7 @@ public partial class Food : Draggable
         {
             Juice.HoldScale(Vector2.One * 1.15f);
             Customer near = FindCustomer();
-            foreach (Customer customer in StoreCustomers)
+            foreach (Customer customer in AllCustomers)
                 customer.ReactToNear(Data, customer == near);
             return;
         }
@@ -114,7 +121,7 @@ public partial class Food : Draggable
         Juice.Pivot = null;
         Juice.Squash(-0.25f);
         ShowShadow(true);
-        foreach (Customer customer in StoreCustomers)
+        foreach (Customer customer in AllCustomers)
             customer.Anticipate(Data);
     }
 
@@ -124,7 +131,7 @@ public partial class Food : Draggable
         Customer customer = FindCustomer();
         base.StopDragging();
         ShowShadow(false);
-        foreach (Customer other in StoreCustomers)
+        foreach (Customer other in AllCustomers)
             other.CalmDown();
 
         if (customer != null && customer.TryReceive(Data, 0f))
@@ -141,6 +148,7 @@ public partial class Food : Draggable
     {
         const float duration = 0.7f;
 
+        _landingX = targetX;
         AttachTo(GetTree().CurrentScene);
         MoveToFront();
         SoundManager.Play(Sfx.Drop, (float)GD.RandRange(0.8, 1.2), -6f);
@@ -208,7 +216,7 @@ public partial class Food : Draggable
     private void FinishCarrying(Customer customer)
     {
         SetCarried(false);
-        if (customer.TryReceive(Data, QuietVolume))
+        if (IsInstanceValid(customer) && customer.TryReceive(Data, QuietVolume))
             EmitSignal(SignalName.Delivered, customer);
         else
             _fall.StartFalling();
@@ -253,7 +261,20 @@ public partial class Food : Draggable
         _collision.Shape = new RectangleShape2D { Size = Data.Texture.GetSize() };
     }
 
-    // Procura um cliente da própria barraca com a cabeça encostada na comida. Entre vários, prefere quem pediu ela, e depois o mais perto
+    // Todas as barracas da cena
+    private IEnumerable<FoodStore> GetStores()
+    {
+        return GetTree().GetNodesInGroup(FoodStore.GroupName).OfType<FoodStore>();
+    }
+
+    // Diz se a cabeça de um cliente está escondida atrás de outra barraca
+    private bool IsHidden(Customer customer)
+    {
+        Vector2 head = customer.GetNode<Node2D>("HeadShape").GlobalPosition;
+        return GetStores().Any(store => store != customer.Store && store.VisibleRect.HasPoint(head) && store.IsGreaterThan(customer.Store));
+    }
+
+    // Procura um cliente, de qualquer barraca, com a cabeça encostada na comida. Entre vários, prefere quem pediu ela, e depois o mais perto
     private Customer FindCustomer()
     {
         // Roda a cada quadro do arrasto, então a consulta é liberada na hora
@@ -270,7 +291,7 @@ public partial class Food : Draggable
         var found = new List<Customer>();
         foreach (var hit in hits)
         {
-            if (hit["collider"].As<GodotObject>() is Customer customer && Store != null && Store.IsAncestorOf(customer))
+            if (hit["collider"].As<GodotObject>() is Customer customer && !IsHidden(customer))
                 found.Add(customer);
         }
 

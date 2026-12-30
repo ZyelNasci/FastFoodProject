@@ -10,12 +10,22 @@ public partial class ContentCatalog : Node
     public IReadOnlyList<SkinData> Skins { get; private set; }
     public IReadOnlyList<UpgradeData> Upgrades { get; private set; }
 
+    // Eventos, do mais barato para o mais caro
+    public IReadOnlyList<GameEventData> Events { get; private set; }
+
+    // Vantagens permanentes, na ordem do Order de cada uma, e os combos de comidas
+    public IReadOnlyList<PerkData> Perks { get; private set; }
+    public IReadOnlyList<ComboData> Combos { get; private set; }
+
     // Carrega tudo
     public override void _Ready()
     {
         Foods = Load<FoodData>("res://_Data/Foods/").OrderBy(food => food.UnlockPrice).ToList();
         Skins = Load<SkinData>("res://_Data/Skins/").OrderBy(skin => skin.UnlockPrice).ToList();
         Upgrades = Load<UpgradeData>("res://_Data/Upgrades/").OrderBy(upgrade => upgrade.Order).ThenBy(upgrade => upgrade.BasePrice).ToList();
+        Events = Load<GameEventData>("res://_Data/Events/").OrderBy(gameEvent => gameEvent.BasePrice).ToList();
+        Perks = Load<PerkData>("res://_Data/Perks/").OrderBy(perk => perk.Order).ToList();
+        Combos = Load<ComboData>("res://_Data/Combos/").OrderBy(combo => combo.Bonus).ToList();
     }
 
     // Carrega os arquivos de um tipo que estão numa pasta

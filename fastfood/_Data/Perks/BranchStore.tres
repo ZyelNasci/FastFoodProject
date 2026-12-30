@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PerkData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/PerkData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/PerkStores.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Branch store"
+Description = "+1 store at start"
+Details = "You start each universe with one more store. You also receive it now, if there is room."
+Icon = ExtResource("2_icon")
+Type = 2
+BonusPerLevel = 1.0
+Costs = PackedInt32Array(2, 3)
+Order = 2

@@ -1,5 +1,6 @@
 using Godot;
 using System.Collections.Generic;
+using System.Linq;
 
 // Estatísticas de uma barraca. O faturamento, as comidas vendidas e os clientes atendidos ficam salvos
 public class StoreStats
@@ -29,6 +30,12 @@ public class StoreStats
     // Tempo desde que o jogo abriu, em segundos
     private static double Now => Time.GetTicksMsec() / 1000.0;
 
+    // Soma o que todas as barracas do save já faturaram
+    public static double SumEarned(ConfigFile data)
+    {
+        return data.GetSections().Sum(section => data.GetValue(section, EarnedKey, 0.0).AsDouble());
+    }
+
     // Registra um cliente atendido
     public void AddCustomer()
     {
@@ -44,8 +51,8 @@ public class StoreStats
         DropOld();
     }
 
-    // Registra uma gorjeta, que entra no faturamento sem contar como comida vendida
-    public void AddTip(double value)
+    // Registra uma gorjeta ou o prêmio de um evento, que entram no faturamento sem contar como comida vendida
+    public void AddExtra(double value)
     {
         TotalEarned += value;
         _recent.Enqueue((Now, value));

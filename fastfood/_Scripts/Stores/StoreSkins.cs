@@ -31,6 +31,12 @@ public class StoreSkins
         return _equipped.GetValueOrDefault(category);
     }
 
+    // Conta quantas skins em uso são iguais às de outra barraca. As grátis não contam
+    public int CountMatches(StoreSkins other)
+    {
+        return Equipped.Count(skin => skin.UnlockPrice > 0 && other.IsEquipped(skin));
+    }
+
     // Diz se esta barraca tem a skin. As de preço 0 já vêm com ela
     public bool IsOwned(SkinData skin)
     {

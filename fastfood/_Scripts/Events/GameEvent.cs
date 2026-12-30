@@ -3,5 +3,7 @@ public enum GameEvent
 {
     None,
     RushHour,
-    Earthquake
+    Earthquake,
+    ThreeArms,
+    MoneyButton
 }

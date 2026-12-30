@@ -1,5 +1,4 @@
 using Godot;
-using System.Linq;
 
 // Autoload. Guarda os Royalties, a moeda do menu principal: uma parte de tudo que entra em todas as barracas.
 // O dinheiro de cada barraca fica nela mesma, inteiro
@@ -13,26 +12,31 @@ public partial class MoneyManager : Node
     // Gastar o dinheiro de uma barraca não mexe nos Royalties
     public Wallet Royalties { get; private set; }
 
-    // Parte do que as barracas ganham que vira Royalties: 0,5 é 50%
-    public double RoyaltyRate => _settings.RoyaltyRate;
+    // Parte do que as barracas ganham que vira Royalties: 0,5 é 50%. Cada prestígio aumenta ela
+    public double RoyaltyRate => _settings.RoyaltyRate + _prestige.RoyaltyBonus;
 
     private ExpansionSettings _settings;
+    private PrestigeManager _prestige;
 
     // Carrega o total salvo e passa a participar do save
     public override void _Ready()
     {
         _settings = GD.Load<ExpansionSettings>("res://_Data/Settings/ExpansionSettings.tres");
+        _prestige = GetNode<PrestigeManager>("/root/PrestigeManager");
         var save = GetNode<SaveManager>("/root/SaveManager");
         Royalties = new Wallet(Load(save.Data));
         Royalties.Changed += _ => save.RequestSave();
         save.Saving += data => data.SetValue(Section, CoinsKey, Royalties.Total);
         save.ProgressReset += Royalties.Clear;
+        save.RunRestarted += Royalties.Clear;
     }
 
     // Soma a parte dos Royalties em um ganho de uma barraca. O ganho continua inteiro na barraca
     public void AddRoyalties(double earned)
     {
-        Royalties.Add(earned * RoyaltyRate);
+        double royalties = earned * RoyaltyRate;
+        Royalties.Add(royalties);
+        _prestige.AddEarned(royalties);
     }
 
     // Escreve um valor de Royalties, com o símbolo deles. As fontes do jogo desenham ele como uma pedra preciosa.
@@ -60,6 +64,12 @@ public partial class MoneyManager : Node
     public static string FormatRoyaltyPrice(double value)
     {
         return "◆ " + Shorten(value, System.Math.Ceiling);
+    }
+
+    // Escreve um total de Royalties curto, para caberem dois na mesma linha. Arredonda para baixo, para não parecer que já chegou na meta
+    public static string FormatShortRoyalties(double value)
+    {
+        return "◆ " + Shorten(value, System.Math.Floor);
     }
 
     // Escreve quanto entra de Royalties por segundo. Os centavos só aparecem até mil, e a partir de um milhão fica curto, para caber no visor
@@ -105,6 +115,6 @@ public partial class MoneyManager : Node
     {
         if (data.HasSectionKey(Section, CoinsKey)) return data.GetValue(Section, CoinsKey).AsDouble();
 
-        return data.GetSections().Sum(section => data.GetValue(section, StoreStats.EarnedKey, 0.0).AsDouble()) * RoyaltyRate;
+        return StoreStats.SumEarned(data) * RoyaltyRate;
     }
 }

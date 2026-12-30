@@ -20,7 +20,7 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 - Na primeira vez que o jogador abre o jogo, os 3 primeiros clientes chegam mais rápido, de 2 a 5 segundos cada.
 - Num pedido de 3 produtos, os ícones ficam apertados no balão, com o do meio na frente. O balão nunca sai da janela.
 - Ao receber tudo, o cliente tem 2% de chance de dar uma gorjeta do mesmo valor do pedido, que sobe em dourado. Upgrades aumentam a chance e o valor.
-- A aparência é sorteada: tom de pele, cabelo, barba, óculos, roupa e estampa.
+- A aparência é sorteada: tom de pele, rosto, cabelo, barba, óculos, chapéu, roupa e estampa. As peças e as cores são as do universo em que o jogador está.
 - Um produto que ele não pediu não é aceito e cai.
 
 ## Produtos
@@ -30,6 +30,7 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 - Cada produto tem um preço próprio.
 - O produto certo cai por trás do balcão e some. O balcão repõe cada produto logo depois da entrega, porque outro cliente pode querer o mesmo.
 - Solto fora da cabeça do cliente, o produto cai até o balcão ou até o fim da tela.
+- Na mão do jogador, o produto de uma loja também serve para o cliente de outra. Quem recebe é a loja do cliente, pelo preço dela, e a outra só repõe o produto. O Atendente usa sempre a comida da loja que está atendendo.
 - Cada barraca começa só com o hambúrguer. As outras comidas são compradas no Shop e valem só para aquela barraca.
 
 | Comida | Categoria | Rende por venda | Custa no Shop |
@@ -73,8 +74,8 @@ Depois de comprada, a comida sobe de nível:
 
 ## Dinheiro
 - **Dinheiro da loja (verde):** cada loja tem o seu, que vem só das vendas e gorjetas dela. Paga as comidas, os upgrades e as skins daquela loja.
-- **Royalties (azul):** a moeda do menu principal, com um diamante no lugar do cifrão. O jogador recebe 50% de tudo que entra em qualquer loja, e a loja continua com o valor inteiro. Gastar numa loja não diminui os Royalties. Compram lojas novas. Um balão no visor explica a regra. O nome é provisório.
-- **PENDENTE:** o prestígio, que vai zerar tudo e aumentar a porcentagem dos Royalties, por exemplo para 60%.
+- **Royalties (azul):** a moeda do menu principal, com um diamante no lugar do cifrão. O jogador recebe 50% de tudo que entra em qualquer loja, e mais 10 pontos a cada prestígio, e a loja continua com o valor inteiro. Gastar numa loja não diminui os Royalties. Compram lojas novas. Um balão no visor explica a regra. O nome é provisório.
+- **Estrelas:** vêm do prestígio e compram as vantagens permanentes.
 - Cada item paga quando some atrás do balcão, com o valor subindo dali.
 
 ## Janelas
@@ -91,6 +92,7 @@ Depois de comprada, a comida sobe de nível:
 - As janelas ficam dentro de uma tela transparente única.
 - Com "Always on top" ligado, o jogo continua na tela com o Windows + D e não pode ser minimizado. Desligado, ele minimiza como qualquer programa.
 - Ao arrastar uma loja para perto de outra, ela encaixa: encosta pelas laterais, por cima ou por baixo, e alinha as pontas. O espaço entre elas é igual em todos os lados. Puxar mais solta.
+- Num jogo novo e depois de um prestígio, a primeira loja aparece no meio da tela.
 - A loja nova aparece encaixada num espaço livre ao lado das outras.
 - Duas lojas soltas que se encaixam formam um grupo, com uma moldura em volta, de fundo bem transparente, e uma barra "Group" em cima. Arrastar a barra move todas juntas, e arrastar uma loja separa só ela. As outras continuam no mesmo grupo, a não ser que sobre só uma.
 - Um grupo encaixa em outro pela moldura, e os dois continuam separados, cada um com a sua barra. Uma loja solta também encaixa por fora de um grupo sem entrar nele. Para entrar, ela precisa ser puxada para dentro da área do grupo, e ao soltar vai para o lugar livre mais perto. A moldura se ajusta durante o arrasto, quando uma loja entra, sai ou anda dentro dele. O grupo para inteiro na borda da tela.
@@ -105,7 +107,7 @@ A loja tem quatro botões de menu. Os três primeiros abrem um menu dela, só co
 - **Lista:** abre um dropdown com Skins e Statistics.
   - Skins vende as skins e escolhe quais a loja usa.
   - Statistics mostra o total que a loja já faturou, a média por segundo do último minuto, quantas comidas vendeu e quantos clientes atendeu.
-- **Casinha:** abre o menu principal, com os Royalties, a compra de lojas, Upgrades, Foods, Statistics, Settings, Events e fechar o jogo. Embaixo do dinheiro, mostra quantos Royalties entram por segundo, somando todas as lojas, na média do último minuto. Tudo entre Upgrades e Events aparece no lugar dele, na mesma janela, com um botão de voltar em cima. Upgrades e Foods compram para todas as lojas de uma vez, cada uma com o dinheiro dela, e têm a mesma bolinha dos botões da loja.
+- **Casinha:** abre o menu principal, com os Royalties, a compra de lojas, Upgrades, Foods, Prestige, Statistics, Settings, Events e fechar o jogo. Embaixo do dinheiro, mostra quantos Royalties entram por segundo, somando todas as lojas, na média do último minuto. Tudo entre Upgrades e Events aparece no lugar dele, na mesma janela, com um botão de voltar em cima. Upgrades e Foods compram para todas as lojas de uma vez, cada uma com o dinheiro dela, e têm a mesma bolinha dos botões da loja.
 
 No menu principal, o X e o Esc fecham tudo, e a casinha volta para a lista do menu. Todas as telas têm o mesmo tamanho do menu. Statistics mostra os mesmos números da loja, somando todas.
 
@@ -121,7 +123,7 @@ Menus das lojas:
 
 Compras:
 - O botão de compra é verde. Sem dinheiro, fica apagado. A partir de 1 milhão, o preço fica curto, como "$ 2,55M" ou "$ 1,20B", arredondado para cima. Os totais dos visores ficam curtos a partir de 1 bilhão, arredondados para baixo.
-- Com o mouse em cima do nome ou da foto, um balão ao lado da janela explica o item. Têm balão os upgrades, as comidas, as skins à venda, o visor dos Royalties, "New store" e, em Settings, "Always on top" e "Store groups".
+- Com o mouse em cima do nome ou da foto, um balão ao lado da janela explica o item. Têm balão os upgrades, as comidas, as skins pagas, o visor dos Royalties, "New store", o botão e as vantagens do prestígio e, em Settings, "Always on top" e "Store groups".
 - Nos upgrades da loja, o balão mostra o efeito de agora e o do próximo nível. Nos do menu principal, tem só a explicação.
 - Com o mouse em qualquer parte de um upgrade do menu principal, cada loja mostra o nível dela numa etiqueta amarela no topo. Numa comida, a etiqueta mostra o nível em quem já tem ela, e fica apagada com um ✖ em quem não tem.
 - Com o mouse no botão de compra do menu principal, a etiqueta fica verde nas lojas que vão receber, e apagada nas outras. Num upgrade, a verde mostra o nível de agora e o próximo, como "8 > 9". Numa comida, mostra também os níveis, ou um "+" em quem vai comprar ela. Sem dinheiro para nenhuma loja, a etiqueta não muda.
@@ -167,14 +169,57 @@ A janela Foods do menu principal segue as mesmas regras:
 - As vendas contam até os centavos, para todo nível fazer diferença, mas a tela mostra números inteiros. Os centavos aparecem só no balão da comida e no ganho por segundo.
 
 ## Eventos
-A cada 10 a 20 minutos, com o jogo aberto, um dos dois eventos acontece em todas as lojas. O nome dele aparece no alto da tela.
+A cada 10 a 20 minutos, com o jogo aberto, um dos quatro eventos acontece em todas as lojas. O nome dele aparece no alto da tela. Vários eventos podem acontecer ao mesmo tempo: um não para o outro. Se o mesmo evento começa de novo, o tempo dele aumenta.
 - **Rush hour (45 segundos):** as lojas ficam sempre com 3 clientes. Quando um sai, o próximo já vem. Lâmpadas coloridas correm em volta das janelas, com brilho, faíscas e confete.
-- **Earthquake (6 segundos):** as lojas tremem, e as comidas do balcão voam para fora e caem no fim da tela, nunca no balcão de outra loja. O Atendente busca as dele, e nas lojas sem ele quem recolhe é o jogador.
-- A janela Events, no menu principal, mostra o tempo até o próximo e começa qualquer um na hora. É só para testes e precisa sair antes do lançamento.
+- **Earthquake (6 segundos):** as lojas tremem, e as comidas do balcão voam para fora e caem no fim da tela, nunca no balcão de outra loja. Elas se espalham pela tela toda, sem cair uma em cima da outra. O Atendente busca as dele, e nas lojas sem ele quem recolhe é o jogador.
+- **Three arms (45 segundos):** toda loja fica com 3 braços, até as que não têm Atendente. Cada braço dá preferência à própria loja. Ele só sai quando os outros braços dela já bastam para os pedidos, só ajuda quem tem mais pedidos que braços prontos, da mais perto para a mais longe, e volta no meio do caminho se fizer falta. Quem recebe é a loja do cliente.
+- **Money button (20 segundos):** aparece um botão grande, no espaço livre mais perto do meio da tela. Cada aperto dá um quarto da venda média da loja. Quando o jogador aperta, todas as lojas ganham. As mãos dos Atendentes param de atender e apertam também, e aí só ganha a loja dona da mão. Os clientes continuam esperando.
+- **Loja de eventos:** a janela Events, no menu principal, mostra o tempo até o próximo evento sorteado e vende os eventos por Royalties. O evento comprado começa na hora, não muda o próximo sorteio e só pode ser comprado de novo depois de uma espera, que é só dele e conta com o jogo aberto. Cada compra deixa o evento 1,5 vez mais caro. O prestígio zera os preços e as esperas.
+
+| Evento | Primeiro preço | Espera |
+|---|---|---|
+| Earthquake | ◆ 10.000 | 5 minutos |
+| Rush hour | ◆ 25.000 | 10 minutos |
+| Three arms | ◆ 50.000 | 10 minutos |
+| Money button | ◆ 100.000 | 15 minutos |
+
+- O botão Test, em cada evento da loja, começa ele de graça. É só para testes e precisa sair antes do lançamento.
 - **PENDENTE:** tempos finais.
 
+## Prestígio
+Leva as lojas para outro universo e recomeça tudo: lojas, dinheiro, Royalties, comidas, upgrades, skins e estatísticas. Só ficam as estrelas, as vantagens permanentes, as opções e o lugar do menu principal.
+- **Universos:** humanos, no começo, e depois orcs, máquinas e bruxas. A única diferença são os clientes. Por enquanto são 3 prestígios, e nas bruxas não há próximo.
+- **Meta:** ganhar 10 milhões de Royalties no universo, contando os que já foram gastos. Cada meta é 5 vezes a anterior: 10, 50 e 250 milhões. Uma bolinha acende no menu principal quando dá para ir.
+- **Royalties:** a parte do jogador sobe 10 pontos a cada prestígio: 50%, 60%, 70% e 80%.
+- **Estrelas:** 3 no primeiro prestígio, 5 no segundo e 7 no terceiro. Passar da meta dá mais: com 4 vezes a meta, são o dobro.
+- **Vantagens permanentes**, compradas com estrelas:
+
+| Vantagem | O que faz | Preço de cada nível, em estrelas |
+|---|---|---|
+| Better business | +25% em todas as vendas e gorjetas | 1, 2, 3 e 4 |
+| Trained staff | Toda loja já vem com o Atendente. As abertas também recebem | 2 |
+| Branch store | Começa cada universo com mais uma loja, e dá uma na hora | 2 e 3 |
+| Party planner | Eventos 25% mais frequentes | 1 e 2 |
+
+- **PENDENTE:** valores finais, os outros universos e o que acontece depois do último.
+
+## Combos
+Uma loja que vende as 3 comidas de um combo ao mesmo tempo ganha mais em todas as vendas. Os combos de cada comida aparecem no balão dela, e a loja mostra o nome ao formar um.
+
+| Combo | Comidas | Bônus |
+|---|---|---|
+| Classic | Hamburger, Fries, Cola | +15% |
+| Trattoria | Pizza, Breadsticks, Grape soda | +35% |
+| Taco night | Tacos, Nachos, Lemon soda | +35% |
+| Family dinner | Chicken bucket, Mashed potatoes, Orange soda | +40% |
+| Light lunch | Sushi, Salad, Water | +60% |
+| Sunday lunch | Feijoada, Rice, Orange juice | +60% |
+| Barbecue | BBQ ribs, Onion rings, Milkshake | +25% |
+
+- **PENDENTE:** bônus finais.
+
 ## Skins
-Só visuais. Cada loja compra as suas em Skins, no dropdown, com o dinheiro dela, e já começa a usar. A skin comprada só vale para aquela loja, e trocar entre as já compradas é de graça.
+Cada loja compra as suas em Skins, no dropdown, com o dinheiro dela, e já começa a usar. A skin comprada só vale para aquela loja, e trocar entre as já compradas é de graça.
 
 São 2 categorias, e a loja usa uma de cada. Preços provisórios.
 
@@ -186,6 +231,8 @@ São 2 categorias, e a loja usa uma de cada. Preços provisórios.
 | Sakura | Pizzeria | 1.000 cada |
 | Midnight | Sushi | 2.000 cada |
 | Royal | City | 5.000 cada |
+
+**Sinergia:** lojas do mesmo grupo com a mesma skin vendem mais. A moldura e o fundo contam separados: cada um dá 5% para cada outra loja do grupo que também usa ele. As skins que já vêm com o jogo não contam. O balão da skin mostra quanto a loja ganha agora.
 
 ## Efeitos e som
 Só mudam o que se vê e se ouve, nunca as regras.

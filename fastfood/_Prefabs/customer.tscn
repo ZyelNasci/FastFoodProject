@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://_Scripts/Customers/Customer.cs" id="1_script"]
 [ext_resource type="Script" path="res://_Scripts/Customers/CustomerAppearance.cs" id="2_appearance"]
-[ext_resource type="Resource" path="res://_Data/Customers/CustomerAppearance.tres" id="3_data"]
 [ext_resource type="Script" path="res://_Scripts/Customers/SpeechBubble.cs" id="4_bubble"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/SpeechBubble.png" id="5_panel"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/SpeechBubbleTail.png" id="6_tail"]
@@ -37,7 +36,6 @@ shape = SubResource("CircleShape2D_head")
 [node name="Appearance" type="Node2D" parent="."]
 position = Vector2(0, -7)
 script = ExtResource("2_appearance")
-Data = ExtResource("3_data")
 
 [node name="Body" type="Sprite2D" parent="Appearance"]
 texture = ExtResource("7_body")
@@ -61,6 +59,9 @@ hframes = 4
 hframes = 4
 
 [node name="Glasses" type="Sprite2D" parent="Appearance"]
+hframes = 4
+
+[node name="Hat" type="Sprite2D" parent="Appearance"]
 hframes = 4
 
 [node name="SpeechBubble" type="Node2D" parent="."]

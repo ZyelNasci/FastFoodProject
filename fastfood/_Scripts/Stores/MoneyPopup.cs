@@ -21,6 +21,20 @@ public partial class MoneyPopup : Label
         if (isTip || isGolden)
             AddThemeColorOverride("font_color", TipColor);
 
+        Float(position, Duration);
+    }
+
+    // Mostra um aviso dourado, que sobe mais devagar para dar tempo de ler
+    public void PlayNotice(string text, Vector2 position)
+    {
+        Text = text;
+        AddThemeColorOverride("font_color", TipColor);
+        Float(position, Duration * 2f);
+    }
+
+    // Salta na posição, sobe e some
+    private void Float(Vector2 position, float duration)
+    {
         Size = GetMinimumSize();
         Position = (position - Size / 2f).Round();
 
@@ -30,8 +44,8 @@ public partial class MoneyPopup : Label
         CreateTween().TweenProperty(this, "scale", Vector2.One, 0.25f).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
 
         Tween tween = CreateTween();
-        tween.TweenProperty(this, "position:y", Position.Y - Rise, Duration).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
-        tween.Parallel().TweenProperty(this, "modulate:a", 0f, Duration * 0.4f).SetDelay(Duration * 0.6f);
+        tween.TweenProperty(this, "position:y", Position.Y - Rise, duration).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        tween.Parallel().TweenProperty(this, "modulate:a", 0f, duration * 0.4f).SetDelay(duration * 0.6f);
         tween.TweenCallback(Callable.From(QueueFree));
     }
 }

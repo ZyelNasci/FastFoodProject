@@ -40,7 +40,7 @@ public partial class ShopItem : VBoxContainer
         // A compra tem um botão que chama a atenção. Os outros estados são mais discretos
         _button.ThemeTypeVariation = _offer.StatusText == null ? "BuyButton" : "UseButton";
         string gain = _offer.Gain == "" ? "" : _offer.Gain + "  ";
-        _button.Text = _offer.StatusText ?? gain + MoneyManager.FormatPrice(_offer.Price);
+        _button.Text = _offer.StatusText ?? gain + _offer.PriceText;
         _button.Disabled = !_offer.CanPress();
 
         GetNode<Control>("Top/Info/Select").Visible = _offer.SelectText != null;

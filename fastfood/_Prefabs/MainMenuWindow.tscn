@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" path="res://_Sprites/UI/ShopBadge.png" id="13_badge"]
 [ext_resource type="Script" path="res://_Scripts/Windows/Shop/BulkBadge.cs" id="14_bulk"]
 [ext_resource type="Script" path="res://_Scripts/Effects/IncomeRate.cs" id="15_rate"]
+[ext_resource type="Script" path="res://_Scripts/Windows/PrestigeBadge.cs" id="16_prestige"]
 
 [sub_resource type="RectangleShape2D" id="BarShape"]
 size = Vector2(144, 21)
@@ -184,6 +185,23 @@ mouse_filter = 2
 texture = ExtResource("13_badge")
 script = ExtResource("14_bulk")
 Section = 0
+
+[node name="PrestigeButton" type="Button" parent="Items"]
+layout_mode = 2
+focus_mode = 0
+text = "Prestige"
+alignment = 0
+script = ExtResource("6_text")
+
+[node name="Badge" type="TextureRect" parent="Items/PrestigeButton"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 2.0
+offset_right = 59.0
+offset_bottom = 11.0
+mouse_filter = 2
+texture = ExtResource("13_badge")
+script = ExtResource("16_prestige")
 
 [node name="StatisticsButton" type="Button" parent="Items"]
 layout_mode = 2

@@ -1,17 +1,33 @@
 using Godot;
+using System.Collections.Generic;
 using System.Linq;
 
-// Atendente da barraca. Depois de comprado, leva sozinho um produto por vez até os clientes, com a mão
+// Atendente da barraca. Depois de comprado, leva sozinho um produto por vez até os clientes, com a mão.
+// No evento Três braços, toda barraca ganha mais dois iguais, e quem não faz falta na própria barraca ajuda as outras
 public partial class Attendant : Node
 {
     /// <summary>Tempo, em segundos, entre uma entrega e outra, no primeiro nível.</summary>
     [Export(PropertyHint.Range, "0.1,30,0.1,or_greater")] public float Interval { get; private set; } = 2.5f;
 
+    /// <summary>Mão que ele usa.</summary>
+    [Export] public NodePath HandPath { get; private set; } = "../AttendantArea/Hand";
+
+    /// <summary>Ligado, este é um dos braços a mais, que só existem durante o evento Três braços.</summary>
+    [Export] public bool IsExtra { get; private set; }
+
+    // Tempo que o braço de outra barraca leva para chegar, mais ou menos, em segundos
+    private const double HelpTime = 1.5;
+
     private FoodStore _store;
+    private GameEventManager _events;
     private AttendantHand _hand;
     private Food _food;
     private Customer _customer;
+
+    // Tempo desde a última entrega na própria barraca, e desde a última em qualquer uma. Ajudar outra não atrasa a própria
     private double _elapsed;
+    private double _elapsedAny;
+    private bool _isHelping;
 
     // Tempo entre as entregas, já com os níveis: com o dobro da velocidade, é a metade
     private double CurrentInterval => Interval / Speed;
@@ -23,14 +39,65 @@ public partial class Attendant : Node
     public override void _Ready()
     {
         _store = GetParent<FoodStore>();
-        _hand = GetNode<AttendantHand>("../AttendantArea/Hand");
+        _hand = GetNode<AttendantHand>(HandPath);
+        _events = GameEventManager.Find(GetTree());
+    }
+
+    // Diz se é hora do evento Três braços
+    private bool IsThreeArms => _events?.IsActive(GameEvent.ThreeArms) == true;
+
+    // Diz se ele está trabalhando: sempre depois de comprado e, no Três braços, em toda barraca
+    private bool IsWorking => IsThreeArms || !IsExtra && _store.Upgrades.GetBonus(UpgradeType.Attendant) > 0f;
+
+    // Diz se ele está fora, ajudando outra barraca
+    private bool IsAway => _isHelping && (_food != null || _hand.IsCarrying);
+
+    // Diz se ele já está servindo a própria barraca ou vai poder começar antes de alguém de fora chegar
+    private bool IsServingHome => IsWorking && !IsAway && (_food != null || _hand.IsCarrying || _elapsed >= CurrentInterval - HelpTime);
+
+    // Diz se já é quase hora da próxima entrega. A mão sai um pouco antes
+    private bool IsReady => _elapsed >= CurrentInterval - _hand.CurrentReachDuration;
+
+    // Diz se os outros braços da própria barraca não bastam para o que os clientes dela esperam
+    private bool IsNeededAtHome => CountPending(_store) > GetAttendants(_store).Count(other => other != this && other.IsWorking && !other.IsAway);
+
+    // Barracas que ele pode ajudar no Três braços, da mais perto para a mais longe: as que têm mais pedidos que braços prontos
+    private IEnumerable<FoodStore> GetStoresToHelp()
+    {
+        return GetTree().GetNodesInGroup(FoodStore.GroupName).OfType<FoodStore>()
+            .Where(store => store != _store && CountPending(store) > GetAttendants(store).Count(other => other.IsServingHome))
+            .OrderBy(store => store.GlobalPosition.DistanceSquaredTo(_store.GlobalPosition));
+    }
+
+    // Quantos produtos os clientes de uma barraca ainda esperam
+    private static int CountPending(FoodStore store)
+    {
+        return store.Customers.Where(customer => customer.IsWaiting).Sum(customer => customer.PendingCount);
+    }
+
+    // Os braços de uma barraca
+    private static IEnumerable<Attendant> GetAttendants(FoodStore store)
+    {
+        return store.GetChildren().OfType<Attendant>();
+    }
+
+    // Diz se há alguém esperando nas barracas que ele atende
+    private bool HasWork()
+    {
+        IEnumerable<FoodStore> stores = IsThreeArms ? GetTree().GetNodesInGroup(FoodStore.GroupName).OfType<FoodStore>() : new[] { _store };
+        return stores.Any(store => store.Customers.Any(customer => customer.IsWaiting));
     }
 
     // Busca a comida que caiu fora da janela e, com um cliente esperando, entrega um produto de tempo em tempo
     public override void _Process(double delta)
     {
-        _hand.Visible = _store.Upgrades.GetBonus(UpgradeType.Attendant) > 0f;
-        if (!_hand.Visible)
+        // Quem está levando uma comida termina antes de sumir
+        bool wasVisible = _hand.Visible;
+        _hand.Visible = IsWorking || _hand.IsCarrying;
+        if (wasVisible != _hand.Visible && IsThreeArms)
+            PixelBurst.Play(_store, BurstType.Sparkles, _hand.RestPosition);
+
+        if (!IsWorking)
         {
             CancelReach();
             return;
@@ -38,8 +105,18 @@ public partial class Attendant : Node
 
         // A mão acelera menos que as entregas, para continuar dando para ver, e mesmo assim chega a tempo
         _hand.Speed = Mathf.Sqrt(Speed);
-        _elapsed = _store.Customers.Any(customer => customer.IsWaiting) ? _elapsed + delta : 0;
+        bool hasWork = HasWork();
+        _elapsed = hasWork ? _elapsed + delta : 0;
+        _elapsedAny = hasWork ? _elapsedAny + delta : 0;
         if (_hand.IsCarrying) return;
+
+        // No Botão de dinheiro, larga o serviço e vai apertar
+        if (_events?.Button != null)
+        {
+            CancelReach();
+            _hand.Press(_events.Button);
+            return;
+        }
 
         if (_food == null)
             ChooseNext();
@@ -52,39 +129,56 @@ public partial class Attendant : Node
     // Decide o que buscar: primeiro o que está caído fora da janela, depois a próxima entrega, um pouco antes da hora
     private void ChooseNext()
     {
-        Food fallen = _store.CounterFoods.FirstOrDefault(food => food.IsResting && _store.IsOutside(food));
+        Food fallen = _store.CounterFoods.FirstOrDefault(food => food.IsResting && !food.IsReserved && _store.IsOutside(food));
         if (fallen != null)
             ReachFor(fallen, null);
-        else if (_elapsed >= CurrentInterval - _hand.CurrentReachDuration)
-            ChooseDelivery();
+        else if (IsReady && !TryDeliver(_store))
+            TryHelp();
     }
 
-    // Escolhe o que levar. Atende primeiro quem chegou antes, e o que está na mão do jogador fica com ele
-    private void ChooseDelivery()
+    // No Três braços, sem fazer falta na própria barraca, procura algo para levar nas outras
+    private void TryHelp()
     {
-        foreach (Customer customer in _store.Customers)
+        if (!IsThreeArms || IsNeededAtHome || _elapsedAny < CurrentInterval - _hand.CurrentReachDuration) return;
+
+        foreach (FoodStore store in GetStoresToHelp())
         {
-            Food food = _store.CounterFoods.FirstOrDefault(food => food.IsFree && !food.IsFlying && !_store.IsOutside(food) && customer.Wants(food.Data));
+            if (TryDeliver(store)) return;
+        }
+    }
+
+    // Procura algo para levar numa barraca, e devolve falso se não há. Atende primeiro quem chegou antes, e o que está na mão do jogador fica com ele
+    private bool TryDeliver(FoodStore store)
+    {
+        foreach (Customer customer in store.Customers)
+        {
+            Food food = store.CounterFoods.FirstOrDefault(food => food.IsFree && !food.IsReserved && !food.IsFlying && !store.IsOutside(food) && customer.Wants(food.Data));
             if (food == null) continue;
 
             ReachFor(food, customer);
-            return;
+            return true;
         }
+
+        return false;
     }
 
     // Manda a mão até uma comida. Sem cliente, é uma que caiu fora da janela
     private void ReachFor(Food food, Customer customer)
     {
         _food = food;
+        _food.IsReserved = true;
         _customer = customer;
+        _isHelping = food.Store != _store;
         _hand.ReachFor(food);
     }
 
-    // Diz se ainda vale ir até a comida escolhida. O jogador pode ter pegado ela enquanto a mão estava no caminho
+    // Diz se ainda vale ir até a comida escolhida. O jogador pode ter pegado ela enquanto a mão estava no caminho,
+    // e quem ia ajudar outra barraca volta se a própria precisar dele
     private bool CanContinue()
     {
-        if (!IsInstanceValid(_food) || !_store.CounterFoods.Contains(_food) || !_food.IsFree || _food.IsFlying) return false;
-        return _customer == null || !_store.IsOutside(_food) && IsInstanceValid(_customer) && _customer.Wants(_food.Data);
+        if (_isHelping && IsNeededAtHome) return false;
+        if (!IsInstanceValid(_food) || !_food.Store.CounterFoods.Contains(_food) || !_food.IsFree || _food.IsFlying) return false;
+        return _customer == null || !_food.Store.IsOutside(_food) && IsInstanceValid(_customer) && _customer.Wants(_food.Data);
     }
 
     // Pega a comida e leva até o cliente. A que estava caída só vai direto para um cliente se já for hora de entregar, senão volta para o balcão
@@ -104,11 +198,15 @@ public partial class Attendant : Node
             _food.CarryHome(slot, duration);
         else
         {
-            _elapsed = 0;
+            _elapsedAny = 0;
+            if (!_isHelping)
+                _elapsed = 0;
+
             _food.CarryTo(_customer, duration);
         }
 
         _hand.Carry();
+        _food.IsReserved = false;
         _food = null;
         _customer = null;
     }
@@ -117,6 +215,9 @@ public partial class Attendant : Node
     private void CancelReach()
     {
         if (_food == null) return;
+
+        if (IsInstanceValid(_food))
+            _food.IsReserved = false;
 
         _food = null;
         _customer = null;

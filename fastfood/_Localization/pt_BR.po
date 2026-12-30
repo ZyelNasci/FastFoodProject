@@ -136,9 +136,6 @@ msgstr "Clientes atendidos"
 msgid "Next event {0}"
 msgstr "Próximo evento {0}"
 
-msgid "Ends in {0}"
-msgstr "Acaba em {0}"
-
 msgid "Rush hour"
 msgstr "Hora do rush"
 
@@ -433,3 +430,160 @@ msgstr "+0,5% por loja"
 
 msgid "This store earns more for each other store in the same group."
 msgstr "Esta loja rende mais para cada outra loja do mesmo grupo."
+
+# Prestígio
+
+msgid "Prestige"
+msgstr "Prestígio"
+
+msgid "Prestige {0}"
+msgstr "Prestígio {0}"
+
+msgid "Universe: {0}"
+msgstr "Universo: {0}"
+
+msgid "Your stars: {0}"
+msgstr "Suas estrelas: {0}"
+
+msgid "Stars: {0}"
+msgstr "Estrelas: {0}"
+
+msgid "Royalties: {0}% > {1}%"
+msgstr "Royalties: {0}% > {1}%"
+
+msgid "Last one, for now"
+msgstr "O último, por enquanto"
+
+msgid "Go to another\nuniverse?"
+msgstr "Ir para outro\nuniverso?"
+
+msgid "Your stores and your\nmoney start from zero."
+msgstr "Suas lojas e seu\ndinheiro voltam ao zero."
+
+msgid "Yes, go"
+msgstr "Sim, ir"
+
+msgid "Your stores move to another universe, with new customers, and start from zero. Earn more Royalties than the goal to receive more stars."
+msgstr "Suas lojas vão para outro universo, com outros clientes, e recomeçam do zero. Ganhe mais Royalties que a meta para receber mais estrelas."
+
+msgid "Kept in every universe"
+msgstr "Vale em todos os universos"
+
+msgid "Humans"
+msgstr "Humanos"
+
+msgid "Orcs"
+msgstr "Orcs"
+
+msgid "Machines"
+msgstr "Máquinas"
+
+msgid "Witches"
+msgstr "Bruxas"
+
+# Vantagens permanentes
+
+msgid "Better business"
+msgstr "Negócio melhor"
+
+msgid "+25% on sales"
+msgstr "+25% nas vendas"
+
+msgid "All your stores earn more on every sale and tip."
+msgstr "Todas as suas lojas ganham mais em cada venda e gorjeta."
+
+msgid "Trained staff"
+msgstr "Equipe treinada"
+
+msgid "Stores with a hand"
+msgstr "Já vem Atendente"
+
+msgid "Every new store already comes with the Attendant. Stores that are open receive it too."
+msgstr "Toda loja nova já vem com o Atendente. As que já estão abertas também recebem."
+
+msgid "Branch store"
+msgstr "Filial"
+
+msgid "+1 store at start"
+msgstr "+1 loja no começo"
+
+msgid "You start each universe with one more store. You also receive it now, if there is room."
+msgstr "Você começa cada universo com mais uma loja. Também recebe uma agora, se couber."
+
+msgid "Party planner"
+msgstr "Festeiro"
+
+msgid "+25% events"
+msgstr "+25% eventos"
+
+msgid "Events happen more often."
+msgstr "Os eventos acontecem mais vezes."
+
+# Combos e sinergia
+
+msgid "{0} combo: {1} (+{2}%)"
+msgstr "Combo {0}: {1} (+{2}%)"
+
+msgid "Classic"
+msgstr "Clássico"
+
+msgid "Trattoria"
+msgstr "Cantina"
+
+msgid "Taco night"
+msgstr "Noite mexicana"
+
+msgid "Family dinner"
+msgstr "Jantar em família"
+
+msgid "Light lunch"
+msgstr "Almoço leve"
+
+msgid "Sunday lunch"
+msgstr "Almoço de domingo"
+
+msgid "Barbecue"
+msgstr "Churrasco"
+
+msgid "Synergy: +{0}% on sales for each other store in the group using it too."
+msgstr "Sinergia: +{0}% nas vendas para cada outra loja do grupo que também usa ela."
+
+msgid "Synergy now: +{0}%"
+msgstr "Sinergia agora: +{0}%"
+
+# Eventos novos
+
+msgid "Three arms"
+msgstr "Três braços"
+
+msgid "Three arms!"
+msgstr "Três braços!"
+
+msgid "Money button"
+msgstr "Botão de\ndinheiro"
+
+msgid "Press the button!"
+msgstr "Aperte o botão!"
+
+# Loja de eventos
+
+msgid "Test"
+msgstr "Testar"
+
+msgid "Lasts {0}"
+msgstr "Dura {0}"
+
+msgid "Buy again after {0}"
+msgstr "Compra de novo após {0}"
+
+msgid "The stores shake and the foods fly out of them."
+msgstr "As lojas tremem e as comidas voam para fora delas."
+
+msgid "All stores stay full of customers."
+msgstr "Todas as lojas ficam cheias de clientes."
+
+msgid "Every store has three arms, and one store helps the others."
+msgstr "Toda loja fica com três braços, e uma ajuda a outra."
+
+msgid "Press the button on the screen to earn money in all stores."
+msgstr "Aperte o botão na tela para ganhar dinheiro em todas as lojas."

@@ -5,6 +5,12 @@ using Godot;
 [GlobalClass]
 public partial class CustomerAppearanceData : Resource
 {
+    /// <summary>Cabeça e pescoço, em tons de cinza. Recebe a cor de pele.</summary>
+    [Export] public Texture2D Body { get; private set; }
+
+    /// <summary>Rostos: olhos e boca, na cor final.</summary>
+    [Export] public Texture2D[] Faces { get; private set; } = System.Array.Empty<Texture2D>();
+
     /// <summary>Cores de pele.</summary>
     [Export] public Color[] SkinTones { get; private set; } = System.Array.Empty<Color>();
 
@@ -26,8 +32,14 @@ public partial class CustomerAppearanceData : Resource
     /// <summary>Barbas e bigodes.</summary>
     [Export] public Texture2D[] Beards { get; private set; } = System.Array.Empty<Texture2D>();
 
-    /// <summary>Óculos.</summary>
+    /// <summary>Óculos e outros enfeites do rosto, na cor final.</summary>
     [Export] public Texture2D[] Glasses { get; private set; } = System.Array.Empty<Texture2D>();
+
+    /// <summary>Chapéus, antenas e o que mais vai em cima da cabeça.</summary>
+    [Export] public Texture2D[] Hats { get; private set; } = System.Array.Empty<Texture2D>();
+
+    /// <summary>Cores dos chapéus.</summary>
+    [Export] public Color[] HatColors { get; private set; } = System.Array.Empty<Color>();
 
     /// <summary>Chance de a roupa ter estampa (0 = nunca, 1 = sempre).</summary>
     [Export(PropertyHint.Range, "0,1,0.05")] public float ClothesDetailChance { get; private set; } = 0.8f;
@@ -40,4 +52,7 @@ public partial class CustomerAppearanceData : Resource
 
     /// <summary>Chance de usar óculos (0 = nunca, 1 = sempre).</summary>
     [Export(PropertyHint.Range, "0,1,0.05")] public float GlassesChance { get; private set; } = 0.25f;
+
+    /// <summary>Chance de usar chapéu (0 = nunca, 1 = sempre).</summary>
+    [Export(PropertyHint.Range, "0,1,0.05")] public float HatChance { get; private set; }
 }

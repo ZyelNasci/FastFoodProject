@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="FastFood"
-config/version="0.0.1.0"
+config/version="0.0.1.3"
 run/main_scene="uid://bqu4lqauu1piy"
 config/features=PackedStringArray("4.8", "C#", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0, 0, 0)
@@ -23,6 +23,7 @@ config/icon="res://_Sprites/icon.svg"
 SaveManager="*res://_Scripts/GlobalScripts/Managers/SaveManager.cs"
 LanguageManager="*res://_Scripts/GlobalScripts/Managers/LanguageManager.cs"
 SoundManager="*res://_Scripts/GlobalScripts/Managers/SoundManager.cs"
+PrestigeManager="*res://_Scripts/Prestige/PrestigeManager.cs"
 MoneyManager="*res://_Scripts/GlobalScripts/Managers/MoneyManager.cs"
 ContentCatalog="*res://_Scripts/GlobalScripts/Managers/ContentCatalog.cs"
 ClickThroughManager="*res://_Scripts/GlobalScripts/Managers/ClickThroughManager.cs"

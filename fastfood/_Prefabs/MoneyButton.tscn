@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Events/MoneyButton.cs" id="1_button"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/MoneyButton.png" id="2_sprite"]
+
+[node name="MoneyButton" type="TextureButton"]
+z_index = 15
+texture_filter = 1
+offset_right = 60.0
+offset_bottom = 44.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2_sprite")
+script = ExtResource("1_button")

@@ -93,6 +93,7 @@ public partial class CustomerSpawner : Node2D
         _freeSlots.Remove(slot);
 
         var customer = CustomerScene.Instantiate<Customer>();
+        customer.Store = GetParent<FoodStore>();
         customer.SoundVolume = SoundVolume;
         customer.IsVip = GD.Randf() < VipChance;
         customer.Place = new Vector2(slot, 0f);

@@ -63,6 +63,18 @@ public class StoreUpgrades
         Changed?.Invoke();
     }
 
+    // Dá de graça o primeiro nível dos upgrades de um tipo, se a barraca ainda não tem
+    public void Grant(IEnumerable<UpgradeData> upgrades, UpgradeType type)
+    {
+        List<UpgradeData> missing = upgrades.Where(upgrade => upgrade.Type == type && GetLevel(upgrade) == 0).ToList();
+        if (missing.Count == 0) return;
+
+        foreach (UpgradeData upgrade in missing)
+            _levels[upgrade] = 1;
+
+        Changed?.Invoke();
+    }
+
     // Lê os níveis do save
     public void Load(ConfigFile data, string section, IEnumerable<UpgradeData> upgrades)
     {
