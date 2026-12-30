@@ -56,6 +56,9 @@ public partial class FloatingWindow : Draggable
     // Diz se a janela encaixa nas outras e entra nos grupos
     public virtual bool CanGroup => false;
 
+    // Diz se o balão de informação aparece ao lado do item, em vez de ao lado da janela
+    public virtual bool HasInfoBesideItem => false;
+
     // Diz se está na mão do jogador, ou acabou de ser solta e ainda não achou o lugar dela
     public bool IsHeld => IsBeingMoved || _isStretching || _needsPlace;
 

@@ -28,6 +28,23 @@ Registro de decisões e combinados. Mais recente no topo.
 - Combinado: num jogo novo, a primeira loja aparece no meio da tela.
 - Decidido pelo Claude: na entrega com comida de outra loja, quem recebe é a loja do cliente, pelo preço dela. Cliente escondido atrás de outra loja não recebe.
 - Decidido pelo Claude: depois de um prestígio, a primeira loja também volta para o meio da tela.
+- Combinado: a tela de prestígio é uma tela especial, maior, e as vantagens são um diagrama de bolhas: comprar uma libera as conectadas a ela. Substitui a lista de quatro vantagens com níveis.
+- Combinado: são 14 bolhas. Nove são os níveis das quatro vantagens antigas, com os mesmos preços, e cinco são novas: gorjetas, VIP, desconto nos eventos, Atendentes mais rápidos e clientes mais rápidos.
+- Decidido pelo Claude: as novas dão +3 pontos na chance de gorjeta, +2 pontos na de VIP e 25% nas outras três.
+- Decidido pelo Claude: num save antigo, cada nível comprado vira a bolha dele, sem perder nada.
+- Decidido pelo Claude: a tela de prestígio abre sempre no meio e no maior tamanho que cabe no monitor, e não guarda o lugar. O Esc e o botão de voltar fecham ela e abrem o menu principal.
+- Decidido pelo Claude: a loja que a bolha Branch dá na hora aparece atrás da tela de prestígio, para não cobrir as bolhas.
+- Combinado: o prestígio tem uma animação. O menu fecha, os clientes vão embora, um portal no meio da tela suga as lojas e as comidas, uma loja por vez, e some. Depois aparece a primeira loja.
+- Combinado: no portal, as lojas e as comidas só giram, sem amassar nem esticar. O tamanho diminui por igual.
+- Decidido pelo Claude: no portal, a ordem é da loja mais perto para a mais longe. Os eventos acabam, e o jogador não mexe em nada até o fim.
+- Decidido pelo Claude: o prestígio só vai para o save quando o portal fecha. Quem fecha o jogo no meio volta como estava antes, com a meta batida.
+- Combinado: todos os eventos param na hora do prestígio.
+- Combinado: no Earthquake, a comida faz um arco com física, sem parar no ar. Arremessada com o mouse, ela tem inércia.
+- Combinado: o arremesso com o mouse é bem discreto. O do Earthquake continua forte.
+- Decidido pelo Claude: a comida leva 20% da velocidade da mão, até 350 pixels por segundo. Com a mão lenta, só cai reto.
+- Decidido pelo Claude: a comida arremessada quica no chão, nos balcões e nas bordas da tela, e desliza até parar. Ela não sai da tela. Vindo de baixo ou de lado, passa na frente do balcão.
+- Decidido pelo Claude: a comida solta pelo jogador cai mais rápido que antes, com o mesmo peso do arremesso.
+- Combinado: nos testes feitos pelo Claude, a janela do jogo não fica sempre no topo.
 
 ## 2026-12-26
 - Combinado: a versão da build tem quatro números: lançamento, demo, produção e versão. A build principal atual é a 0.0.1.0. Substitui a numeração de três números que começava em 0.1.0.

@@ -1,17 +1,23 @@
 using Godot;
-using System.Collections.Generic;
-using System.Linq;
 
-// Tela de prestígio, no lugar do menu principal: o universo de agora, a meta, o botão de ir para o próximo e as vantagens permanentes
-public partial class PrestigeWindow : OfferWindow
+// Tela de prestígio: uma janela própria e grande, no meio da tela, com o universo de agora, a meta, o botão de ir para o próximo
+// e a árvore de vantagens permanentes. Abre no lugar do menu principal, e o botão de voltar traz ele de volta
+public partial class PrestigeWindow : PopupWindow
 {
     private const string GroupName = "PrestigeWindow";
 
+    // Abre sempre no meio e no maior tamanho que couber
+    protected override bool RemembersPlace => false;
+
+    // A janela é grande demais para o balão ficar ao lado dela
+    public override bool HasInfoBesideItem => true;
+
     private PrestigeManager _prestige;
     private MoneyManager _money;
+    private PerkTree _tree;
     private Control _summary;
+    private Control _wallet;
     private Control _confirm;
-    private Control _scroll;
     private Label _universe;
     private Label _goal;
     private ProgressBar _progress;
@@ -32,17 +38,19 @@ public partial class PrestigeWindow : OfferWindow
         AddToGroup(GroupName);
         _prestige = GetNode<PrestigeManager>("/root/PrestigeManager");
         _money = GetNode<MoneyManager>("/root/MoneyManager");
+        _tree = GetNode<PerkTree>("Tree");
         _summary = GetNode<Control>("Summary");
+        _wallet = GetNode<Control>("Wallet");
         _confirm = GetNode<Control>("Confirm");
-        _scroll = GetNode<Control>("Scroll");
         _universe = GetNode<Label>("Summary/Universe");
         _goal = GetNode<Label>("Summary/Goal");
         _progress = GetNode<ProgressBar>("Summary/Progress");
-        _stars = GetNode<Label>("Summary/Stars");
-        _travelButton = GetNode<Button>("Summary/TravelButton");
+        _stars = GetNode<Label>("Wallet/Stars");
+        _travelButton = GetNode<Button>("Wallet/TravelButton");
 
+        GetNode<PixelButton>("TopBar/BackButton").Pressed += GoBack;
         _travelButton.Pressed += () => AskTravel(true);
-        GetNode<Button>("Confirm/GoButton").Pressed += _prestige.TryPrestige;
+        GetNode<Button>("Confirm/GoButton").Pressed += () => PrestigePortal.Find(GetTree()).Begin();
         GetNode<Button>("Confirm/CancelButton").Pressed += () => AskTravel(false);
         InfoBalloon.Attach(_travelButton, GetTravelInfo);
         _prestige.Changed += OnPrestigeChanged;
@@ -62,7 +70,7 @@ public partial class PrestigeWindow : OfferWindow
         if (!_isDirty) return;
 
         _isDirty = false;
-        RefreshItems();
+        _tree.Refresh();
         UpdateTexts();
     }
 
@@ -74,19 +82,40 @@ public partial class PrestigeWindow : OfferWindow
             UpdateTexts();
     }
 
-    // Abre no lugar do menu principal
+    // Fecha o menu principal e abre no meio da tela
     public void OpenFor(MainMenuWindow menu)
     {
-        ShowTabs(Tabs);
+        menu.Close();
         UpdateTexts();
         AskTravel(false);
-        AttachTo(menu);
+        FillScreen();
+        Open();
+        _tree.PlayOpening();
     }
 
-    // Uma oferta por vantagem permanente
-    protected override IEnumerable<ShopOffer> GetOffers(ShopTab tab)
+    // Fecha e volta para o menu principal
+    public void GoBack()
     {
-        return Catalog.Perks.Select(perk => new PerkOffer(_prestige, perk));
+        Close();
+        MainMenuWindow.Find(GetTree()).Open();
+    }
+
+    // Vai para o meio da tela, no maior tamanho que couber nela
+    private void FillScreen()
+    {
+        Vector2 screen = GetViewportRect().Size;
+        int index = WindowSettings.Scales.Length - 1;
+        while (index > 0 && !Fits(index, screen))
+            index--;
+
+        PlaceAt(index, (screen - GetSnapSize(index)) / 2f);
+    }
+
+    // Diz se a janela cabe na tela em um dos tamanhos da lista
+    private bool Fits(int sizeIndex, Vector2 screen)
+    {
+        Vector2 size = GetSnapSize(sizeIndex) - Vector2.One * WindowSettings.SnapGap;
+        return size.X <= screen.X && size.Y <= screen.Y;
     }
 
     // Espera o próximo quadro para refazer os textos
@@ -95,11 +124,12 @@ public partial class PrestigeWindow : OfferWindow
         _isDirty = true;
     }
 
-    // Mostra a pergunta antes de zerar tudo, ou volta para a tela normal
+    // Mostra a pergunta antes de zerar tudo, ou volta para a árvore
     private void AskTravel(bool ask)
     {
         _summary.Visible = !ask;
-        _scroll.Visible = !ask;
+        _wallet.Visible = !ask;
+        _tree.Visible = !ask;
         _confirm.Visible = ask;
     }
 

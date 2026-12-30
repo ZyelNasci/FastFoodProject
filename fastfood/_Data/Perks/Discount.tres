@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PerkData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/PerkData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/PerkDiscount.png" id="2_icon"]
+[ext_resource type="Resource" path="res://_Data/Perks/Events1.tres" id="3_parent"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Discount"
+Details = "Events cost 25% less in the event shop."
+Icon = ExtResource("2_icon")
+Type = 6
+Bonus = 0.25
+Cost = 2
+Position = Vector2(-75, -65)
+Parents = Array[ExtResource("1_script")]([ExtResource("3_parent")])

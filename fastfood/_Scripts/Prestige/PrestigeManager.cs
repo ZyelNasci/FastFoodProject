@@ -11,13 +11,23 @@ public partial class PrestigeManager : Node
 
     private const string CountKey = "count";
     private const string StarsKey = "stars";
-    private const string PerksKey = "perks";
+    private const string PerksKey = "unlocked_perks";
+    private const string OldPerksKey = "perks";
     private const string EarnedKey = "run_royalties";
 
     // Avisa que as estrelas ou o que falta para a meta mudaram
     public event Action Changed;
 
-    // Avisa que uma vantagem subiu de nível
+    // Vantagens de quando elas tinham níveis, e a bolha que cada nível virou
+    private static readonly Dictionary<string, string[]> OldPerks = new()
+    {
+        ["BetterBusiness"] = new[] { "Sales1", "Sales2", "Sales3", "Sales4" },
+        ["TrainedStaff"] = new[] { "Staff" },
+        ["BranchStore"] = new[] { "Branch1", "Branch2" },
+        ["PartyPlanner"] = new[] { "Events1", "Events2" }
+    };
+
+    // Avisa que uma vantagem foi comprada
     public event Action<PerkData> PerkBought;
 
     // Quantas vezes o jogador já fez prestígio
@@ -33,6 +43,9 @@ public partial class PrestigeManager : Node
     public UniverseData Current => _settings.Universes[Mathf.Min(Count, _settings.Universes.Length - 1)];
     public UniverseData Next => Count + 1 < _settings.Universes.Length ? _settings.Universes[Count + 1] : null;
 
+    // Diz se a animação do portal está acontecendo. Enquanto isso, o jogador não mexe em nada
+    public bool IsTraveling { get; set; }
+
     // Quantos Royalties é preciso ganhar neste universo para o próximo prestígio
     public double Goal => _settings.FirstGoal * Math.Pow(_settings.GoalMultiplier, Count);
 
@@ -46,7 +59,10 @@ public partial class PrestigeManager : Node
     // Estrelas que o prestígio dá agora. Passar da meta dá mais, só que cada vez menos
     public int StarReward => Mathf.FloorToInt((_settings.FirstStars + _settings.ExtraStarsPerPrestige * Count) * Math.Sqrt(Math.Max(Earned / Goal, 1.0)));
 
-    private readonly Dictionary<string, int> _perks = new();
+    private readonly HashSet<string> _perks = new();
+
+    // Bônus já somados de cada tipo, porque são lidos a cada quadro. Fica vazio quando uma vantagem muda
+    private readonly Dictionary<PerkType, float> _bonuses = new();
     private PrestigeSettings _settings;
     private SaveManager _save;
     private bool _hasArrived;
@@ -88,38 +104,41 @@ public partial class PrestigeManager : Node
         return hasArrived;
     }
 
-    // Nível atual de uma vantagem
-    public int GetLevel(PerkData perk)
+    // Diz se a vantagem já foi comprada
+    public bool IsOwned(PerkData perk)
     {
-        return Mathf.Min(_perks.GetValueOrDefault(perk.Id), perk.Costs.Length);
+        return _perks.Contains(perk.Id);
     }
 
-    // Diz se a vantagem já está no nível máximo
-    public bool IsMaxed(PerkData perk)
+    // Diz se a vantagem está aberta: ligada ao começo ou a uma que já foi comprada
+    public bool IsOpen(PerkData perk)
     {
-        return GetLevel(perk) >= perk.Costs.Length;
+        return perk.Parents.Length == 0 || perk.Parents.Any(IsOwned);
     }
 
-    // Preço do próximo nível, em estrelas. No nível máximo é 0
-    public int GetNextCost(PerkData perk)
+    // Diz se dá para comprar a vantagem agora
+    public bool CanBuy(PerkData perk)
     {
-        return IsMaxed(perk) ? 0 : perk.Costs[GetLevel(perk)];
+        return !IsOwned(perk) && IsOpen(perk) && Stars >= perk.Cost;
     }
 
-    // Soma o bônus de todas as vantagens de um tipo
+    // Soma o bônus de todas as vantagens compradas de um tipo
     public float GetBonus(PerkType type)
     {
-        return GetNode<ContentCatalog>("/root/ContentCatalog").Perks.Where(perk => perk.Type == type).Sum(perk => perk.BonusPerLevel * GetLevel(perk));
+        if (!_bonuses.TryGetValue(type, out float bonus))
+            _bonuses[type] = bonus = GetNode<ContentCatalog>("/root/ContentCatalog").Perks.Where(perk => perk.Type == type && IsOwned(perk)).Sum(perk => perk.Bonus);
+
+        return bonus;
     }
 
-    // Compra o próximo nível. Não faz nada sem estrelas ou no nível máximo
+    // Compra uma vantagem, o que abre as ligadas a ela. Não faz nada se ela está fechada ou sem estrelas
     public void TryBuy(PerkData perk)
     {
-        int cost = GetNextCost(perk);
-        if (IsMaxed(perk) || Stars < cost) return;
+        if (!CanBuy(perk)) return;
 
-        Stars -= cost;
-        _perks[perk.Id] = GetLevel(perk) + 1;
+        Stars -= perk.Cost;
+        _perks.Add(perk.Id);
+        _bonuses.Clear();
         _save.RequestSave();
         PerkBought?.Invoke(perk);
         Changed?.Invoke();
@@ -136,24 +155,34 @@ public partial class PrestigeManager : Node
     {
         Count = Mathf.Max(data.GetValue(Section, CountKey, 0).AsInt32(), 0);
         Stars = Mathf.Max(data.GetValue(Section, StarsKey, 0).AsInt32(), 0);
-        foreach (var (id, level) in data.GetValue(Section, PerksKey, new Godot.Collections.Dictionary()).AsGodotDictionary())
-            _perks[id.AsString()] = Mathf.Max(level.AsInt32(), 0);
+        _perks.UnionWith(data.GetValue(Section, PerksKey, System.Array.Empty<string>()).AsStringArray());
+        LoadOldPerks(data);
 
         Earned = data.HasSectionKey(Section, EarnedKey)
             ? data.GetValue(Section, EarnedKey).AsDouble()
             : StoreStats.SumEarned(data) * GD.Load<ExpansionSettings>("res://_Data/Settings/ExpansionSettings.tres").RoyaltyRate;
     }
 
+    // Num save de quando as vantagens tinham níveis, troca cada nível pela bolha dele
+    private void LoadOldPerks(ConfigFile data)
+    {
+        if (!data.HasSectionKey(Section, OldPerksKey)) return;
+
+        foreach (var (id, level) in data.GetValue(Section, OldPerksKey).AsGodotDictionary())
+        {
+            if (OldPerks.TryGetValue(id.AsString(), out string[] bubbles))
+                _perks.UnionWith(bubbles.Take(level.AsInt32()));
+        }
+
+        data.EraseSectionKey(Section, OldPerksKey);
+    }
+
     // Escreve tudo no save
     private void WriteSave(ConfigFile data)
     {
-        var perks = new Godot.Collections.Dictionary();
-        foreach (var (id, level) in _perks)
-            perks[id] = level;
-
         data.SetValue(Section, CountKey, Count);
         data.SetValue(Section, StarsKey, Stars);
-        data.SetValue(Section, PerksKey, perks);
+        data.SetValue(Section, PerksKey, _perks.ToArray());
         data.SetValue(Section, EarnedKey, Earned);
     }
 
@@ -164,5 +193,6 @@ public partial class PrestigeManager : Node
         Stars = 0;
         Earned = 0;
         _perks.Clear();
+        _bonuses.Clear();
     }
 }

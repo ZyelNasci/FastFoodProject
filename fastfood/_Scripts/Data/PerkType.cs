@@ -4,5 +4,10 @@ public enum PerkType
     Income,
     TrainedStaff,
     ExtraStore,
-    EventFrequency
+    EventFrequency,
+    TipChance,
+    VipChance,
+    EventDiscount,
+    AttendantSpeed,
+    CustomerSpeed
 }

@@ -483,41 +483,11 @@ msgstr "Brujas"
 
 # Vantagens permanentes
 
-msgid "Better business"
-msgstr "Mejor negocio"
-
-msgid "+25% on sales"
-msgstr "+25% en ventas"
-
-msgid "All your stores earn more on every sale and tip."
-msgstr "Todas tus tiendas ganan más en cada venta y propina."
-
-msgid "Trained staff"
-msgstr "Equipo experto"
-
-msgid "Stores with a hand"
-msgstr "Ya trae Empleado"
-
 msgid "Every new store already comes with the Attendant. Stores that are open receive it too."
 msgstr "Cada tienda nueva ya viene con el Empleado. Las que están abiertas también lo reciben."
 
-msgid "Branch store"
-msgstr "Sucursal"
-
-msgid "+1 store at start"
-msgstr "+1 tienda inicial"
-
 msgid "You start each universe with one more store. You also receive it now, if there is room."
 msgstr "Empiezas cada universo con una tienda más. También recibes una ahora, si cabe."
-
-msgid "Party planner"
-msgstr "Fiestero"
-
-msgid "+25% events"
-msgstr "+25% eventos"
-
-msgid "Events happen more often."
-msgstr "Los eventos ocurren más seguido."
 
 # Combos e sinergia
 
@@ -587,3 +557,71 @@ msgstr "Cada tienda tiene tres brazos, y una ayuda a la otra."
 
 msgid "Press the button on the screen to earn money in all stores."
 msgstr "Pulsa el botón de la pantalla para ganar dinero en todas las tiendas."
+
+# Árvore do prestígio
+
+msgid "Sales I"
+msgstr "Ventas I"
+
+msgid "Sales II"
+msgstr "Ventas II"
+
+msgid "Sales III"
+msgstr "Ventas III"
+
+msgid "Sales IV"
+msgstr "Ventas IV"
+
+msgid "Tips"
+msgstr "Propinas"
+
+msgid "VIP"
+msgstr "VIP"
+
+msgid "Events I"
+msgstr "Eventos I"
+
+msgid "Events II"
+msgstr "Eventos II"
+
+msgid "Discount"
+msgstr "Descuento"
+
+msgid "Branch I"
+msgstr "Sucursal I"
+
+msgid "Branch II"
+msgstr "Sucursal II"
+
+msgid "Staff"
+msgstr "Personal"
+
+msgid "Quick hands"
+msgstr "Manos ágiles"
+
+msgid "Fame"
+msgstr "Fama"
+
+msgid "+25% on every sale and tip, in all stores."
+msgstr "+25% en cada venta y propina, en todas las tiendas."
+
+msgid "Customers tip more often: +3 points of chance."
+msgstr "Los clientes dan propina más a menudo: +3 puntos de probabilidad."
+
+msgid "Golden customers, who pay more, come more often: +2 points of chance."
+msgstr "Los clientes dorados, que pagan más, vienen más a menudo: +2 puntos de probabilidad."
+
+msgid "Events happen 25% more often."
+msgstr "Los eventos ocurren un 25% más a menudo."
+
+msgid "Events cost 25% less in the event shop."
+msgstr "Los eventos cuestan un 25% menos en la tienda de eventos."
+
+msgid "Attendants work 25% faster in all stores."
+msgstr "Los Empleados trabajan un 25% más rápido en todas las tiendas."
+
+msgid "Customers arrive 25% faster in all stores."
+msgstr "Los clientes llegan un 25% más rápido en todas las tiendas."
+
+msgid "Buy {0} first"
+msgstr "Compra {0} primero"

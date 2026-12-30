@@ -67,11 +67,13 @@ public partial class StoreManager : Node
         _prestige.PerkBought -= OnPerkBought;
     }
 
-    // A vantagem de começar com mais uma barraca também dá uma na hora
+    // A vantagem de começar com mais uma barraca também dá uma na hora, atrás da tela de prestígio
     private void OnPerkBought(PerkData perk)
     {
-        if (perk.Type == PerkType.ExtraStore && CanAddStore)
-            AddStore();
+        if (perk.Type != PerkType.ExtraStore || !CanAddStore) return;
+
+        AddStore();
+        PrestigeWindow.Find(GetTree()).MoveToFront();
     }
 
     // Compra mais uma barraca, com os Royalties, se houver o bastante e espaço

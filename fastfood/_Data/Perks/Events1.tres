@@ -5,11 +5,10 @@
 
 [resource]
 script = ExtResource("1_script")
-DisplayName = "Party planner"
-Description = "+25% events"
-Details = "Events happen more often."
+DisplayName = "Events I"
+Details = "Events happen 25% more often."
 Icon = ExtResource("2_icon")
 Type = 3
-BonusPerLevel = 0.25
-Costs = PackedInt32Array(1, 2)
-Order = 3
+Bonus = 0.25
+Cost = 1
+Position = Vector2(0, -40)

@@ -483,41 +483,11 @@ msgstr "まじょ"
 
 # Vantagens permanentes
 
-msgid "Better business"
-msgstr "しょうばい"
-
-msgid "+25% on sales"
-msgstr "+25% うりあげ"
-
-msgid "All your stores earn more on every sale and tip."
-msgstr "すべての みせの うりあげと チップが ふえる."
-
-msgid "Trained staff"
-msgstr "ベテラン"
-
-msgid "Stores with a hand"
-msgstr "てんいん つき"
-
 msgid "Every new store already comes with the Attendant. Stores that are open receive it too."
 msgstr "あたらしい みせに さいしょから てんいんが いる. いまの みせにも くる."
 
-msgid "Branch store"
-msgstr "してん"
-
-msgid "+1 store at start"
-msgstr "さいしょに +1"
-
 msgid "You start each universe with one more store. You also receive it now, if there is room."
 msgstr "どの うちゅうも みせが 1つ おおく はじまる. いまも 1つ もらえる."
-
-msgid "Party planner"
-msgstr "おまつり"
-
-msgid "+25% events"
-msgstr "+25% イベント"
-
-msgid "Events happen more often."
-msgstr "イベントが よく おきる."
 
 # Combos e sinergia
 
@@ -587,3 +557,71 @@ msgstr "どの みせも うでが 3ぼん. ほかの みせも てつだう."
 
 msgid "Press the button on the screen to earn money in all stores."
 msgstr "がめんの ボタンを おすと すべての みせに おかねが はいる."
+
+# Árvore do prestígio
+
+msgid "Sales I"
+msgstr "うりあげ 1"
+
+msgid "Sales II"
+msgstr "うりあげ 2"
+
+msgid "Sales III"
+msgstr "うりあげ 3"
+
+msgid "Sales IV"
+msgstr "うりあげ 4"
+
+msgid "Tips"
+msgstr "チップ"
+
+msgid "VIP"
+msgstr "VIP"
+
+msgid "Events I"
+msgstr "イベント 1"
+
+msgid "Events II"
+msgstr "イベント 2"
+
+msgid "Discount"
+msgstr "わりびき"
+
+msgid "Branch I"
+msgstr "してん 1"
+
+msgid "Branch II"
+msgstr "してん 2"
+
+msgid "Staff"
+msgstr "スタッフ"
+
+msgid "Quick hands"
+msgstr "はやい て"
+
+msgid "Fame"
+msgstr "にんき"
+
+msgid "+25% on every sale and tip, in all stores."
+msgstr "すべての みせの うりあげと チップが +25%."
+
+msgid "Customers tip more often: +3 points of chance."
+msgstr "チップを もらう かくりつが +3%."
+
+msgid "Golden customers, who pay more, come more often: +2 points of chance."
+msgstr "たくさん はらう きんいろの おきゃくが くる かくりつが +2%."
+
+msgid "Events happen 25% more often."
+msgstr "イベントが 25% おおく おきる."
+
+msgid "Events cost 25% less in the event shop."
+msgstr "イベントの ねだんが 25% やすく なる."
+
+msgid "Attendants work 25% faster in all stores."
+msgstr "すべての みせの てんいんが 25% はやく なる."
+
+msgid "Customers arrive 25% faster in all stores."
+msgstr "すべての みせの おきゃくが 25% はやく くる."
+
+msgid "Buy {0} first"
+msgstr "さきに {0} を かう"

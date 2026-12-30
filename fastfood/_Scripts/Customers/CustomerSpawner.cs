@@ -78,6 +78,15 @@ public partial class CustomerSpawner : Node2D
             SpawnCustomer();
     }
 
+    // Fecha a barraca: manda todos os clientes embora, e não vem mais ninguém
+    public void DismissAll()
+    {
+        SetProcess(false);
+        _customers.Clear();
+        foreach (Customer customer in GetChildren().OfType<Customer>())
+            customer.Dismiss();
+    }
+
     // Sorteia o tempo até o próximo cliente, com a barraca vazia
     private void DrawDelay()
     {

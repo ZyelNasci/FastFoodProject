@@ -27,6 +27,21 @@ public partial class Food : Draggable
     private const float HardLandingSpeed = 700f;
     private const float SoftLandingSpeed = 50f;
 
+    /// <summary>Quanto da velocidade da mão passa para a comida arremessada com o mouse, de 0 a 1.</summary>
+    [Export(PropertyHint.Range, "0,1,0.05")] public float ThrowStrength { get; private set; } = 0.2f;
+
+    /// <summary>Maior velocidade de um arremesso com o mouse, em pixels por segundo.</summary>
+    [Export] public float MaxThrowSpeed { get; private set; } = 350f;
+
+    /// <summary>Velocidade da mão, em pixels por segundo, abaixo da qual a comida só cai reto.</summary>
+    [Export] public float MinHandSpeed { get; private set; } = 250f;
+
+    // Tempo da mão que conta para a força do arremesso, em segundos
+    private const double TrailTime = 0.09;
+
+    // Quanto a velocidade do arremesso vira inclinação
+    private const float LeanPerThrowSpeed = 0.0006f;
+
     // Volume do que o Atendente faz, mais baixo, porque acontece sem parar
     private const float QuietVolume = -12f;
 
@@ -39,14 +54,14 @@ public partial class Food : Draggable
     // Diz se ela está parada em algum lugar, sem ninguém segurando
     public bool IsResting => IsFree && !_fall.IsFalling;
 
-    // Diz se ela foi arremessada e ainda não chegou no fim da tela
+    // Diz se ela foi arremessada e ainda não parou
     public bool IsFlying => _fall.IsFlying;
 
     // Diz se a mão de um Atendente já está vindo buscar ela. Com várias mãos, só uma vai
     public bool IsReserved { get; set; }
 
     // Onde ela está na horizontal ou, no meio de um arremesso, onde vai cair
-    public float LandingX => IsFlying ? _landingX : GlobalPosition.X;
+    public float LandingX => _fall.TargetX ?? GlobalPosition.X;
 
     // Clientes de todas as barracas
     private IEnumerable<Customer> AllCustomers => GetStores().SelectMany(store => store.Customers);
@@ -59,8 +74,10 @@ public partial class Food : Draggable
     private Vector2 _baseScale;
     private bool _isCarried;
     private bool _isDelivered;
-    private float _landingX;
     private Sprite2D _shadow;
+
+    // Por onde a mão do jogador passou há pouco, com a hora de cada ponto, em segundos. Dá a força do arremesso
+    private readonly Queue<(double Time, Vector2 Position)> _trail = new();
 
     // Base da imagem, que fica parada quando a comida amassa
     private Vector2 Foot => new(0f, Data.Texture.GetHeight() / 2f);
@@ -75,6 +92,7 @@ public partial class Food : Draggable
         _shadow = GetNode<Sprite2D>("Sprite2D/Shadow");
         ApplyData();
         _fall.Landed += OnLanded;
+        _fall.Bounced += ShowLanding;
     }
 
     // Cresce na mão e com o mouse em cima, e estica enquanto cai
@@ -83,12 +101,17 @@ public partial class Food : Draggable
         base._Process(delta);
         if (IsDragging)
         {
+            RecordTrail();
             Juice.HoldScale(Vector2.One * 1.15f);
             Customer near = FindCustomer();
             foreach (Customer customer in AllCustomers)
                 customer.ReactToNear(Data, customer == near);
             return;
         }
+
+        // No ar, inclina para o lado em que vai
+        if (IsFlying)
+            Juice.HoldRotation(Mathf.Clamp(_fall.SideSpeed * LeanPerThrowSpeed, -MaxLean, MaxLean));
 
         float stretch = Mathf.Min(Mathf.Abs(_fall.Speed) / 3000f, 0.2f);
         Juice.HoldScale(new Vector2(1f - stretch, 1f + stretch) * (IsHovered && IsFree && !_isDelivered ? 1.1f : 1f));
@@ -116,6 +139,7 @@ public partial class Food : Draggable
     {
         AttachTo(GetTree().CurrentScene);
         base.StartDragging();
+        _trail.Clear();
 
         SoundManager.Play(Sfx.Grab);
         Juice.Pivot = null;
@@ -125,7 +149,7 @@ public partial class Food : Draggable
             customer.Anticipate(Data);
     }
 
-    // Ao soltar na cabeça de um cliente que pediu esta comida, entrega. Senão, ela cai
+    // Ao soltar na cabeça de um cliente que pediu esta comida, entrega. Senão, ela sai voando com o embalo da mão
     public override void StopDragging()
     {
         Customer customer = FindCustomer();
@@ -140,22 +164,49 @@ public partial class Food : Draggable
             EmitSignal(SignalName.Delivered, customer);
         }
         else
+        {
             SoundManager.Play(Sfx.Drop);
+            _fall.Throw(GetThrowVelocity());
+        }
     }
 
-    // Arremessa a comida num arco até uma posição horizontal da tela. Ela passa na frente das janelas e cai no fim da tela
+    // Guarda onde a mão está e esquece os pontos antigos
+    private void RecordTrail()
+    {
+        double now = Time.GetTicksUsec() / 1000000.0;
+        _trail.Enqueue((now, GlobalPosition));
+        while (_trail.Count > 2 && now - _trail.Peek().Time > TrailTime)
+            _trail.Dequeue();
+    }
+
+    // Velocidade do arremesso, em pixels por segundo: uma parte da velocidade da mão no fim do arrasto. Com a mão parada ou lenta, é zero
+    private Vector2 GetThrowVelocity()
+    {
+        RecordTrail();
+        var (startTime, start) = _trail.Peek();
+        double elapsed = _trail.Last().Time - startTime;
+        if (elapsed < 0.01) return Vector2.Zero;
+
+        Vector2 hand = (GlobalPosition - start) / (float)elapsed;
+        return hand.Length() < MinHandSpeed ? Vector2.Zero : (hand * ThrowStrength).LimitLength(MaxThrowSpeed);
+    }
+
+    // Arremessa a comida num arco até uma posição horizontal da tela. Ela passa na frente das janelas e para no fim da tela
     public void Fling(float targetX)
     {
-        const float duration = 0.7f;
-
-        _landingX = targetX;
         AttachTo(GetTree().CurrentScene);
         MoveToFront();
         SoundManager.Play(Sfx.Drop, (float)GD.RandRange(0.8, 1.2), -6f);
         Juice.Pivot = null;
         Juice.Squash(-0.3f);
-        Juice.Twist(targetX < GlobalPosition.X ? -1.2f : 1.2f);
-        _fall.Launch(new Vector2((targetX - GlobalPosition.X) / duration, (float)GD.RandRange(-380.0, -260.0)), duration);
+        _fall.ThrowTo(targetX, (float)GD.RandRange(450.0, 720.0));
+    }
+
+    // Sai da barraca e para no lugar, sem cair nem ser pega, para o portal puxar
+    public void Freeze()
+    {
+        AttachTo(GetTree().CurrentScene);
+        ProcessMode = ProcessModeEnum.Disabled;
     }
 
     // Leva a comida sozinha até a cabeça do cliente e entrega. No caminho, o jogador não consegue pegar
@@ -303,6 +354,7 @@ public partial class Food : Draggable
     private void OnLanded(Node2D ground)
     {
         float landingSpeed = _fall.LandingSpeed;
+        Juice.HoldRotation(0f);
         if (ground?.GetParent() is FoodStore store)
         {
             AttachTo(store.FoodContainer);

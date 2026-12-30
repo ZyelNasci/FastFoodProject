@@ -46,7 +46,7 @@ public partial class GameEventManager : Node
         AddToGroup(GroupName);
         _prestige = GetNode<PrestigeManager>("/root/PrestigeManager");
         _catalog = GetNode<ContentCatalog>("/root/ContentCatalog");
-        Shop = new EventShop(GetNode<MoneyManager>("/root/MoneyManager").Royalties);
+        Shop = new EventShop(GetNode<MoneyManager>("/root/MoneyManager").Royalties, _prestige);
         Shop.Load(_save.Data);
         Wait();
         if (_prestige.ConsumeArrival())
@@ -126,6 +126,14 @@ public partial class GameEventManager : Node
 
         SoundManager.Play(isEarthquake ? Sfx.Land : Sfx.Fanfare, isEarthquake ? 0.4f : 1f);
         ShowBanner(gameEvent.BannerText);
+    }
+
+    // Acaba todos os eventos e não começa mais nenhum, porque as barracas vão para outro universo
+    public void CloseDown()
+    {
+        ProcessMode = ProcessModeEnum.Disabled;
+        foreach (GameEvent type in _active.Keys.ToList())
+            Stop(type);
     }
 
     // Acaba um evento, sem mexer nos outros

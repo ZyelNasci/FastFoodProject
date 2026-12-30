@@ -52,6 +52,18 @@ public partial class StoreGroupManager : Node
         _save.Saving -= WriteSave;
     }
 
+    // Para de cuidar dos grupos e apaga as molduras, porque as barracas vão para outro universo. O save não muda
+    public void CloseDown()
+    {
+        const float duration = 0.3f;
+        ProcessMode = ProcessModeEnum.Disabled;
+        foreach (StoreGroup group in _groups)
+        {
+            group.CreateTween().TweenProperty(group, "modulate:a", 0f, duration);
+            group.CollisionLayer = 0;
+        }
+    }
+
     // Forma os grupos novos e ajusta as molduras a cada quadro
     public override void _Process(double delta)
     {

@@ -55,6 +55,8 @@ public partial class Customer : Area2D
     private double _sparkleDelay;
     private int _itemsFalling;
     private int _itemsReceived;
+    private bool _isLeaving;
+    private Tween _movement;
 
     // Começa com o balão escondido e sorteia o tom da voz
     public override void _Ready()
@@ -186,8 +188,19 @@ public partial class Customer : Area2D
     public void FinishItem()
     {
         _itemsFalling--;
-        if (_pending.Count == 0 && _itemsFalling == 0)
+        if (_pending.Count == 0 && _itemsFalling == 0 && !_isLeaving)
             Leave();
+    }
+
+    // Vai embora sem receber o que falta, porque a barraca está fechando
+    public void Dismiss()
+    {
+        if (_isLeaving) return;
+
+        _bubble.Hide();
+        _body.Squash(-0.2f);
+        SoundManager.Play(Sfx.Talk, _voice * 0.8f, SoundVolume - 4f);
+        GoAway();
     }
 
     // Mostra o pedido e passa a aceitar entregas
@@ -220,14 +233,21 @@ public partial class Customer : Area2D
         _bubble.Wiggle();
     }
 
-    // Encerra o pedido, desce para trás do balcão e some
+    // Encerra o pedido e vai embora feliz
     private void Leave()
     {
-        IsWaiting = false;
         SoundManager.Play(Sfx.OrderDone, volumeDb: SoundVolume);
         _body.Squash(-0.2f);
         PixelBurst.Play(GetParent(), BurstType.Hearts, HeadPosition);
         EmitSignal(SignalName.OrderCompleted);
+        GoAway();
+    }
+
+    // Para de esperar, desce para trás do balcão e some
+    private void GoAway()
+    {
+        IsWaiting = false;
+        _isLeaving = true;
         MoveTo(Place + Vector2.Down * HiddenOffset, Colors.Transparent, Tween.EaseType.In).TweenCallback(Callable.From(Disappear));
     }
 
@@ -241,9 +261,10 @@ public partial class Customer : Area2D
     // Anima a posição e a transparência ao mesmo tempo, e devolve a animação para encadear o próximo passo
     private Tween MoveTo(Vector2 position, Color color, Tween.EaseType ease)
     {
-        Tween tween = CreateTween().SetTrans(Tween.TransitionType.Quad).SetEase(ease);
-        tween.TweenProperty(this, "position", position, MoveDuration);
-        tween.Parallel().TweenProperty(this, "modulate", color, MoveDuration);
-        return tween;
+        _movement?.Kill();
+        _movement = CreateTween().SetTrans(Tween.TransitionType.Quad).SetEase(ease);
+        _movement.TweenProperty(this, "position", position, MoveDuration);
+        _movement.Parallel().TweenProperty(this, "modulate", color, MoveDuration);
+        return _movement;
     }
 }

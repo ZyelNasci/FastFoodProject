@@ -24,7 +24,7 @@ public partial class ContentCatalog : Node
         Skins = Load<SkinData>("res://_Data/Skins/").OrderBy(skin => skin.UnlockPrice).ToList();
         Upgrades = Load<UpgradeData>("res://_Data/Upgrades/").OrderBy(upgrade => upgrade.Order).ThenBy(upgrade => upgrade.BasePrice).ToList();
         Events = Load<GameEventData>("res://_Data/Events/").OrderBy(gameEvent => gameEvent.BasePrice).ToList();
-        Perks = Load<PerkData>("res://_Data/Perks/").OrderBy(perk => perk.Order).ToList();
+        Perks = Load<PerkData>("res://_Data/Perks/").OrderBy(perk => perk.Id).ToList();
         Combos = Load<ComboData>("res://_Data/Combos/").OrderBy(combo => combo.Bonus).ToList();
     }
 
