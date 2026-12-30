@@ -12,8 +12,14 @@ public partial class SaveManager : Node
     // Seção das preferências, que não é apagada junto com o progresso
     public const string SettingsSection = "settings";
 
+    // Seção do lugar e do tamanho do menu principal, que continua num prestígio
+    private const string MainMenuSection = "window_main_menu";
+
     // Avisa que o progresso foi apagado, logo antes de a cena recomeçar
     [Signal] public delegate void ProgressResetEventHandler();
+
+    // Avisa que um universo novo vai começar do zero, logo antes de a cena recomeçar
+    [Signal] public delegate void RunRestartedEventHandler();
 
     // Pede para cada um escrever o que precisa no arquivo
     public event Action<ConfigFile> Saving;
@@ -69,16 +75,31 @@ public partial class SaveManager : Node
     // Apaga o progresso, mantém as preferências e recomeça a cena
     public void ResetProgress()
     {
+        Erase(SettingsSection);
+        EmitSignal(SignalName.ProgressReset);
+        GetTree().ReloadCurrentScene();
+    }
+
+    // Apaga as barracas e o dinheiro, mas mantém as preferências e o que é do prestígio, e recomeça a cena
+    public void StartNewRun()
+    {
+        Saving?.Invoke(Data);
+        Erase(SettingsSection, PrestigeManager.Section, MainMenuSection);
+        EmitSignal(SignalName.RunRestarted);
+        GetTree().ReloadCurrentScene();
+    }
+
+    // Apaga tudo do arquivo, menos estas seções
+    private void Erase(params string[] kept)
+    {
         _isPending = false;
         foreach (string section in Data.GetSections())
         {
-            if (section != SettingsSection)
+            if (Array.IndexOf(kept, section) < 0)
                 Data.EraseSection(section);
         }
 
         WriteFile();
-        EmitSignal(SignalName.ProgressReset);
-        GetTree().ReloadCurrentScene();
     }
 
     // Junta os dados de todos e grava

@@ -6,5 +6,4 @@
 script = ExtResource("1_script")
 MinDelay = 600.0
 MaxDelay = 1200.0
-RushHourDuration = 45.0
-EarthquakeDuration = 6.0
+ButtonPressRate = 0.25

@@ -1,4 +1,5 @@
 using Godot;
+using System.Linq;
 
 // Oferta de uma comida: compra e, depois, sobe de nível. O segundo botão troca pela que está à venda
 public class FoodOffer : ShopOffer
@@ -35,8 +36,14 @@ public class FoodOffer : ShopOffer
                 values += "\n" + LanguageManager.Translate("Next level: {0}", MoneyManager.FormatExact(_store.GetSalePrice(_food, extraLevels: 1)));
 
             string levels = LanguageManager.Translate("Each level adds {0}% to its value.", GetLevelPercent(_store.Settings));
-            return new InfoText(LanguageManager.Translate(Title), $"{GetCategoryRule(_food.Category)}\n{levels}", values);
+            return new InfoText(LanguageManager.Translate(Title), $"{GetCategoryRule(_food.Category)}\n{levels}{GetComboLines(_store, _food)}", values);
         }
+    }
+
+    // Uma linha para cada combo de que a comida faz parte, ou nada
+    public static string GetComboLines(FoodStore store, FoodData food)
+    {
+        return string.Concat(store.GetCombosWith(food).Select(combo => "\n" + combo.Describe()));
     }
 
     // Guarda a barraca e a comida

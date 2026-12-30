@@ -49,6 +49,9 @@ public partial class StoreSettings : Resource
     /// <summary>Quantas vezes mais caro fica cada nível seguinte de uma comida.</summary>
     [Export(PropertyHint.Range, "1,10,0.01,or_greater")] public float FoodLevelPriceMultiplier { get; private set; } = 1.08f;
 
+    /// <summary>Sinergia: quanto cada loja do mesmo grupo com a mesma moldura, ou com o mesmo fundo, aumenta as vendas: 0,05 é 5%. As skins grátis não contam.</summary>
+    [Export(PropertyHint.Range, "0,1,0.01,or_greater")] public float SkinSynergyBonus { get; private set; } = 0.05f;
+
     /// <summary>Quantos clientes chegam rápido quando o jogador abre o jogo pela primeira vez.</summary>
     [Export(PropertyHint.Range, "0,10,1,or_greater")] public int QuickCustomers { get; private set; } = 3;
 

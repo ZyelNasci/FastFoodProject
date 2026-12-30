@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="UniverseData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/UniverseData.cs" id="1_script"]
+[ext_resource type="Resource" path="res://_Data/Customers/OrcAppearance.tres" id="2_look"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Orcs"
+Appearance = ExtResource("2_look")

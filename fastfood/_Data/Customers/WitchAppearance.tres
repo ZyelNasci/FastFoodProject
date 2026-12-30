@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CustomerAppearanceData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/CustomerAppearanceData.cs" id="script"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Witch/Body.png" id="Witch_Body"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Witch/Faces/Purple.png" id="Witch_Faces_Purple"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Witch/Faces/Green.png" id="Witch_Faces_Green"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Clothes/Shirt.png" id="Clothes_Shirt"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Witch/Details/Moon.png" id="Witch_Details_Moon"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Witch/Details/Collar.png" id="Witch_Details_Collar"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Long.png" id="Hair_Long"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Bob.png" id="Hair_Bob"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Spiky.png" id="Hair_Spiky"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Witch/Hats/Pointy.png" id="Witch_Hats_Pointy"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Witch/Hats/Bent.png" id="Witch_Hats_Bent"]
+
+[resource]
+script = ExtResource("script")
+Body = ExtResource("Witch_Body")
+Faces = Array[Texture2D]([ExtResource("Witch_Faces_Purple"), ExtResource("Witch_Faces_Green")])
+SkinTones = PackedColorArray(0.6588, 0.8471, 0.5647, 1, 0.9098, 0.8157, 0.9098, 1, 0.9569, 0.8627, 0.7843, 1, 0.7843, 0.8471, 0.6275, 1, 0.7216, 0.6275, 0.8471, 1, 0.7843, 0.5961, 0.4706, 1)
+HairColors = PackedColorArray(0.8784, 0.4784, 0.1804, 1, 0.7216, 0.6902, 0.7843, 1, 0.4784, 0.2275, 0.6588, 1, 0.2275, 0.1647, 0.2275, 1, 0.7843, 0.2275, 0.3529, 1, 0.3529, 0.6588, 0.5647, 1)
+ClothesColors = PackedColorArray(0.3529, 0.2275, 0.4784, 1, 0.2275, 0.2275, 0.3529, 1, 0.4784, 0.1647, 0.2902, 1, 0.1647, 0.3529, 0.2902, 1, 0.5412, 0.2902, 0.1647, 1)
+Clothes = Array[Texture2D]([ExtResource("Clothes_Shirt")])
+ClothesDetails = Array[Texture2D]([ExtResource("Witch_Details_Moon"), ExtResource("Witch_Details_Collar")])
+Hairs = Array[Texture2D]([ExtResource("Hair_Long"), ExtResource("Hair_Bob"), ExtResource("Hair_Spiky")])
+Hats = Array[Texture2D]([ExtResource("Witch_Hats_Pointy"), ExtResource("Witch_Hats_Bent")])
+HatColors = PackedColorArray(0.3529, 0.2275, 0.4784, 1, 0.2275, 0.2902, 0.4784, 1, 0.2902, 0.2902, 0.3373, 1, 0.4784, 0.1647, 0.2902, 1, 0.1843, 0.3725, 0.3098, 1)
+HatChance = 1.0

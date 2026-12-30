@@ -21,6 +21,9 @@ public abstract class ShopOffer
     // Quanto custa agora
     public abstract double Price { get; }
 
+    // Como o preço aparece no botão
+    public virtual string PriceText => MoneyManager.FormatPrice(Price);
+
     // O que a compra melhora, como "+5%", mostrado no botão antes do preço. Vazio quando não é uma melhoria
     public virtual string Gain => "";
 

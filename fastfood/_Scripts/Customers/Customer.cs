@@ -22,6 +22,9 @@ public partial class Customer : Area2D
     // Diz se ele já fez o pedido e está esperando
     public bool IsWaiting { get; private set; }
 
+    // Barraca onde ele está
+    public FoodStore Store { get; set; }
+
     // Lugar dele na barraca
     public Vector2 Place { get; set; }
 
@@ -111,6 +114,9 @@ public partial class Customer : Area2D
 
     // Centro da cabeça, na posição dentro da barraca
     public Vector2 HeadPosition => Position + GetNode<Node2D>("HeadShape").Position;
+
+    // Quantos produtos ainda faltam no pedido
+    public int PendingCount => _pending.Count;
 
     // Diz se este produto ainda falta no pedido
     public bool Wants(FoodData item)

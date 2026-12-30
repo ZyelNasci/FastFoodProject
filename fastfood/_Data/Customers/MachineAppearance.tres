@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CustomerAppearanceData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/CustomerAppearanceData.cs" id="script"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Machine/Body.png" id="Machine_Body"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Machine/Faces/Screen.png" id="Machine_Faces_Screen"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Machine/Faces/Lens.png" id="Machine_Faces_Lens"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Machine/Faces/Bulbs.png" id="Machine_Faces_Bulbs"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Machine/Clothes/Chassis.png" id="Machine_Clothes_Chassis"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Machine/Details/Gauge.png" id="Machine_Details_Gauge"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Machine/Details/Buttons.png" id="Machine_Details_Buttons"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Machine/Hats/Antenna.png" id="Machine_Hats_Antenna"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Machine/Hats/TwinAntennas.png" id="Machine_Hats_TwinAntennas"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Machine/Hats/Siren.png" id="Machine_Hats_Siren"]
+
+[resource]
+script = ExtResource("script")
+Body = ExtResource("Machine_Body")
+Faces = Array[Texture2D]([ExtResource("Machine_Faces_Screen"), ExtResource("Machine_Faces_Lens"), ExtResource("Machine_Faces_Bulbs")])
+SkinTones = PackedColorArray(0.7843, 0.8314, 0.8941, 1, 0.9098, 0.7529, 0.5412, 1, 0.6588, 0.7843, 0.7059, 1, 0.9098, 0.6588, 0.6275, 1, 0.7216, 0.7216, 0.8471, 1, 0.9412, 0.8784, 0.6275, 1)
+ClothesColors = PackedColorArray(0.3529, 0.5412, 0.7529, 1, 0.7843, 0.4784, 0.2902, 1, 0.5412, 0.5412, 0.6039, 1, 0.7529, 0.3137, 0.3137, 1, 0.3529, 0.6275, 0.502, 1, 0.8471, 0.6588, 0.251, 1)
+Clothes = Array[Texture2D]([ExtResource("Machine_Clothes_Chassis")])
+ClothesDetails = Array[Texture2D]([ExtResource("Machine_Details_Gauge"), ExtResource("Machine_Details_Buttons")])
+Hats = Array[Texture2D]([ExtResource("Machine_Hats_Antenna"), ExtResource("Machine_Hats_TwinAntennas"), ExtResource("Machine_Hats_Siren")])
+HatColors = PackedColorArray(1, 0.3529, 0.3725, 1, 1, 0.6902, 0.1804, 1, 0.4824, 0.8784, 1, 1, 0.5451, 0.8784, 0.3059, 1)
+HatChance = 0.8

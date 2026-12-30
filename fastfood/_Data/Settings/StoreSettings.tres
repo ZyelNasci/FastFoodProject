@@ -22,3 +22,4 @@ FoodLevelBonus = 0.05
 MaxFoodLevel = 100
 FoodLevelPriceRate = 10.0
 FoodLevelPriceMultiplier = 1.15
+SkinSynergyBonus = 0.05

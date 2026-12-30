@@ -29,23 +29,36 @@ Nada disto precisa de código. Os caminhos são a partir da pasta `fastfood`.
 3. Com `UnlockPrice` 0, ela já vem com o jogo. Não renomeie o arquivo depois de lançar: o save usa o nome dele.
 
 ## Aparência dos clientes
-Os clientes são sorteados. As peças e cores ficam em `_Data/Customers/CustomerAppearance.tres`.
-- **Cor nova:** adicione em `SkinTones`, `HairColors` ou `ClothesColors`.
-- **Peça nova** (cabelo, barba, óculos, roupa ou estampa):
+Os clientes são sorteados. As peças e cores de cada universo ficam em um arquivo de `_Data/Customers`. O dos humanos é o `CustomerAppearance.tres`.
+- **Cor nova:** adicione em `SkinTones`, `HairColors`, `ClothesColors` ou `HatColors`.
+- **Peça nova** (corpo, rosto, cabelo, barba, óculos, chapéu, roupa ou estampa):
   1. Faça um PNG de 240 x 94: 4 quadros de 60 x 94 lado a lado, alinhados com `_Sprites/Customers/Body.png`.
-  2. Cabelo, barba, roupa e estampa vão em tons de cinza, porque o jogo aplica a cor. Óculos vão na cor final.
-  3. Ponha na pasta certa em `_Sprites/Customers` e adicione na lista do `CustomerAppearance.tres`.
-- As chances de ter cabelo, barba, óculos e estampa ficam no mesmo arquivo.
+  2. Corpo, cabelo, barba, chapéu, roupa e estampa vão em tons de cinza, porque o jogo aplica a cor. Rosto e óculos vão na cor final.
+  3. Ponha na pasta certa em `_Sprites/Customers` e adicione na lista do arquivo do universo.
+- As chances de ter cabelo, barba, óculos, chapéu e estampa ficam no mesmo arquivo.
+
+## Universos e prestígio
+- **Mudar a ordem:** em `_Data/Settings/PrestigeSettings.tres`, arraste os itens da lista `Universes`. O primeiro é o do começo do jogo, e cada prestígio leva ao seguinte. O número de prestígios é o tamanho da lista menos 1.
+- **Universo novo:**
+  1. Em `_Data/Customers`, crie um Resource do tipo `CustomerAppearanceData` com as peças e as cores. Dá para usar peças de outros universos.
+  2. Em `_Data/Universes`, crie um Resource do tipo `UniverseData` com o nome e essa aparência.
+  3. Ponha ele na lista `Universes` e traduza o nome.
+- **Metas, Royalties e estrelas:** ficam no mesmo `PrestigeSettings.tres`.
+- **Vantagem permanente nova:** em `_Data/Perks`, crie um Resource do tipo `PerkData`. Ela aparece sozinha na tela de prestígio. `Costs` tem o preço de cada nível, em estrelas. Um efeito que ainda não existe precisa de código: adicione em `_Scripts/Data/PerkType.cs` e use com `PrestigeManager.GetBonus`.
+
+## Combo novo
+Em `_Data/Combos`, crie um Resource do tipo `ComboData` com o nome, as comidas, uma de cada categoria, e o bônus: 0,2 é 20%. Ele aparece sozinho no balão das comidas. Traduza o nome.
 
 ## Ajustes da barraca
-Tempo entre clientes, quantos cabem na barraca, os primeiros clientes de um jogo novo, gorjeta, quanto o cliente VIP paga, tempo e limite da Sequência, tamanho máximo do pedido e tempo de reposição ficam em `_Data/Settings/StoreSettings.tres`.
+Tempo entre clientes, quantos cabem na barraca, os primeiros clientes de um jogo novo, gorjeta, quanto o cliente VIP paga, tempo e limite da Sequência, tamanho máximo do pedido, tempo de reposição e o bônus da sinergia (`SkinSynergyBonus`) ficam em `_Data/Settings/StoreSettings.tres`.
 
 ## Mão do Atendente
-As imagens ficam em `_Sprites/Placeholder/Attendant`, e as velocidades, no nó `AttendantArea/Hand` da `_Prefabs/StoreFood.tscn`. As cores do braço esticado saem da imagem da manga.
+As imagens ficam em `_Sprites/Placeholder/Attendant`, e as velocidades, no nó `AttendantArea/Hand` da `_Prefabs/StoreFood.tscn`. Os dois braços a mais do evento Três braços são `ExtraArea1/Hand` e `ExtraArea2/Hand`. As cores do braço esticado saem da imagem da manga.
 
 ## Eventos
-- **Tempos:** o intervalo e a duração ficam em `_Data/Settings/GameEventSettings.tres`.
-- **Evento novo (precisa de código):** adicione o nome em `_Scripts/Events/GameEvent.cs`, trate ele no `GameEventManager.cs` e ponha um botão na `_Prefabs/EventsWindow.tscn`.
+- **Cada evento:** o nome, os textos, a imagem, a duração, o preço, o aumento do preço e a espera ficam em `_Data/Events`, um arquivo para cada. O nome do arquivo vai para o save, então não mude depois de lançar.
+- **Valem para todos:** o intervalo do sorteio e quanto vale cada aperto do Botão de dinheiro (`ButtonPressRate`) ficam em `_Data/Settings/GameEventSettings.tres`.
+- **Evento novo (precisa de código):** adicione o nome no fim da lista em `_Scripts/Events/GameEvent.cs`, trate o que ele faz no `GameEventManager.cs` e crie o arquivo dele em `_Data/Events`. Ele entra sozinho no sorteio e na loja.
 
 ## Barracas
 A porcentagem dos Royalties (`RoyaltyRate`), o preço e o limite de barracas ficam em `_Data/Settings/ExpansionSettings.tres`. A posição da primeira fica no nó `StoreManager` da `_Scenes/Main_Scene.tscn`.

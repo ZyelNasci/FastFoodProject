@@ -2,6 +2,33 @@
 
 Registro de decisões e combinados. Mais recente no topo.
 
+## 2026-12-30
+- Combinado: entram no jogo o prestígio, a sinergia, o combo de comidas e os eventos Três braços e Botão de dinheiro.
+- Combinado: por enquanto são só 3 prestígios, com os universos de orcs, máquinas e bruxas, e a ordem precisa ser fácil de mudar.
+- Decidido pelo Claude: a ordem é a da lista `Universes` do `_Data/Settings/PrestigeSettings.tres`, que se arrasta no Inspector. O save guarda quantos prestígios o jogador fez, e não o nome do universo, então mudar a ordem muda também o universo de quem já está jogando.
+- Decidido pelo Claude: o prestígio libera com 10 milhões de Royalties ganhos no universo, e cada meta é 5 vezes a anterior. Numa simulação de quem compra sempre o melhor, sem parar, a primeira meta leva perto de 1 hora.
+- Decidido pelo Claude: as skins também zeram, porque o combinado é zerar tudo. O lugar e o tamanho do menu principal ficam.
+- Decidido pelo Claude: os Royalties sobem 10 pontos por prestígio. São 3, 5 e 7 estrelas, e quem passa da meta ganha mais.
+- Decidido pelo Claude: as vantagens permanentes são quatro: vender mais, lojas com Atendente, começar com mais lojas e eventos mais frequentes. Os preços vão de 1 a 4 estrelas.
+- Decidido pelo Claude: depois das bruxas não há outro prestígio, até existirem mais universos.
+- Decidido pelo Claude: num save antigo, a meta começa com a parte dos Royalties no que as lojas já faturaram.
+- Decidido pelo Claude: o combo é das 3 comidas à venda na loja, e não da ordem de entrega. São 7, todos visíveis no balão da comida, e o bônus vale para todas as vendas da loja.
+- Decidido pelo Claude: na sinergia, a moldura e o fundo contam separados, 5% por loja. As skins grátis não contam, senão bastava agrupar as lojas.
+- Decidido pelo Claude: no Três braços, a loja sem Atendente também ganha os 3 braços, e quem recebe é a loja do cliente, mesmo com a ajuda de outra.
+- Decidido pelo Claude: no Botão de dinheiro, cada aperto vale um quarto da venda média da loja, para continuar valendo a pena em qualquer fase. Os clientes esperam sem ir embora.
+- Combinado: os eventos podem acontecer ao mesmo tempo, sem um parar o outro.
+- Combinado: há uma loja de eventos. Cada um tem o seu preço, de médio a alto, e uma espera até poder ser comprado de novo.
+- Combinado: o F7 dá 100 mil a cada loja por aperto. Substitui os 200.
+- Decidido pelo Claude: a loja de eventos fica na janela Events do menu principal e cobra em Royalties, porque o evento vale para todas as lojas. Os botões de teste continuam nela, com o nome Test.
+- Decidido pelo Claude: os preços começam em 10, 25, 50 e 100 mil Royalties e sobem 1,5 vez a cada compra. As esperas vão de 5 a 15 minutos, contam só com o jogo aberto e ficam no save. O prestígio zera os preços e as esperas.
+- Decidido pelo Claude: se o mesmo evento começa de novo enquanto acontece, o tempo dele aumenta.
+- Combinado: no Earthquake, as comidas se espalham e não caem uma em cima da outra.
+- Combinado: no Três braços, os braços dão preferência à própria loja.
+- Combinado: com o mouse, a comida de uma loja serve para o cliente de outra. Substitui o cliente que só aceita comida da própria barraca.
+- Combinado: num jogo novo, a primeira loja aparece no meio da tela.
+- Decidido pelo Claude: na entrega com comida de outra loja, quem recebe é a loja do cliente, pelo preço dela. Cliente escondido atrás de outra loja não recebe.
+- Decidido pelo Claude: depois de um prestígio, a primeira loja também volta para o meio da tela.
+
 ## 2026-12-26
 - Combinado: a versão da build tem quatro números: lançamento, demo, produção e versão. A build principal atual é a 0.0.1.0. Substitui a numeração de três números que começava em 0.1.0.
 - Combinado: o de produção sobe a cada build principal, e o de versão, a cada build de teste. Quando um número sobe, os que vêm depois dele voltam a zero: depois da principal 0.0.1.0 vem o teste 0.0.1.1, e a próxima principal é a 0.0.2.0. A pasta de cada build de teste começa com o número, como `Builds/TestesBuild/0.0.1.1_Nome/`.

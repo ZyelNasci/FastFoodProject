@@ -112,6 +112,16 @@ position = Vector2(44, 18)
 [node name="Attendant" type="Node" parent="."]
 script = ExtResource("15_attendant")
 
+[node name="ExtraAttendant1" type="Node" parent="."]
+script = ExtResource("15_attendant")
+HandPath = NodePath("../ExtraArea1/Hand")
+IsExtra = true
+
+[node name="ExtraAttendant2" type="Node" parent="."]
+script = ExtResource("15_attendant")
+HandPath = NodePath("../ExtraArea2/Hand")
+IsExtra = true
+
 [node name="CounterLine" type="Marker2D" parent="."]
 position = Vector2(0, 36)
 
@@ -135,6 +145,46 @@ script = ExtResource("18_hand")
 OpenHand = ExtResource("19_open")
 ClosedHand = ExtResource("20_closed")
 Sleeve = ExtResource("21_sleeve")
+
+[node name="ExtraArea1" type="Control" parent="."]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -70.0
+offset_top = -83.0
+offset_right = 69.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Hand" type="Node2D" parent="ExtraArea1"]
+visible = false
+texture_filter = 1
+position = Vector2(70, 83)
+script = ExtResource("18_hand")
+OpenHand = ExtResource("19_open")
+ClosedHand = ExtResource("20_closed")
+Sleeve = ExtResource("21_sleeve")
+RestPosition = Vector2(-20, 47)
+
+[node name="ExtraArea2" type="Control" parent="."]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -70.0
+offset_top = -83.0
+offset_right = 69.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Hand" type="Node2D" parent="ExtraArea2"]
+visible = false
+texture_filter = 1
+position = Vector2(70, 83)
+script = ExtResource("18_hand")
+OpenHand = ExtResource("19_open")
+ClosedHand = ExtResource("20_closed")
+Sleeve = ExtResource("21_sleeve")
+RestPosition = Vector2(57, 47)
 
 [node name="TopBar" parent="." instance=ExtResource("13_topbar")]
 offset_left = 69.0

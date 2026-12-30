@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameEventData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/GameEventData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/EventMoneyButton.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+Type = 4
+DisplayName = "Money button"
+BannerText = "Press the button!"
+Details = "Press the button on the screen to earn money in all stores."
+Icon = ExtResource("2_icon")
+Duration = 20.0
+BasePrice = 100000.0
+PriceMultiplier = 1.5
+Cooldown = 900.0

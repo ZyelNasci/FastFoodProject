@@ -136,9 +136,6 @@ msgstr "おきゃくの かず"
 msgid "Next event {0}"
 msgstr "つぎの イベント {0}"
 
-msgid "Ends in {0}"
-msgstr "のこり {0}"
-
 msgid "Rush hour"
 msgstr "ラッシュアワー"
 
@@ -433,3 +430,160 @@ msgstr "+0.5% みせごと"
 
 msgid "This store earns more for each other store in the same group."
 msgstr "おなじ グループの ほかの みせの かずだけ たかく うれる."
+
+# Prestígio
+
+msgid "Prestige"
+msgstr "プレステージ"
+
+msgid "Prestige {0}"
+msgstr "プレステージ {0}"
+
+msgid "Universe: {0}"
+msgstr "うちゅう: {0}"
+
+msgid "Your stars: {0}"
+msgstr "ほし: {0}"
+
+msgid "Stars: {0}"
+msgstr "ほし: {0}"
+
+msgid "Royalties: {0}% > {1}%"
+msgstr "ロイヤリティ: {0}% > {1}%"
+
+msgid "Last one, for now"
+msgstr "いまは ここまで"
+
+msgid "Go to another\nuniverse?"
+msgstr "べつの うちゅうへ\nいく?"
+
+msgid "Your stores and your\nmoney start from zero."
+msgstr "みせと おかねは\nゼロに もどる."
+
+msgid "Yes, go"
+msgstr "はい, いく"
+
+msgid "Your stores move to another universe, with new customers, and start from zero. Earn more Royalties than the goal to receive more stars."
+msgstr "みせが べつの うちゅうへ いき, ゼロから はじまる. おきゃくも かわる. もくひょうより おおく かせぐと ほしが ふえる."
+
+msgid "Kept in every universe"
+msgstr "どの うちゅうでも つづく"
+
+msgid "Humans"
+msgstr "にんげん"
+
+msgid "Orcs"
+msgstr "オーク"
+
+msgid "Machines"
+msgstr "ロボット"
+
+msgid "Witches"
+msgstr "まじょ"
+
+# Vantagens permanentes
+
+msgid "Better business"
+msgstr "しょうばい"
+
+msgid "+25% on sales"
+msgstr "+25% うりあげ"
+
+msgid "All your stores earn more on every sale and tip."
+msgstr "すべての みせの うりあげと チップが ふえる."
+
+msgid "Trained staff"
+msgstr "ベテラン"
+
+msgid "Stores with a hand"
+msgstr "てんいん つき"
+
+msgid "Every new store already comes with the Attendant. Stores that are open receive it too."
+msgstr "あたらしい みせに さいしょから てんいんが いる. いまの みせにも くる."
+
+msgid "Branch store"
+msgstr "してん"
+
+msgid "+1 store at start"
+msgstr "さいしょに +1"
+
+msgid "You start each universe with one more store. You also receive it now, if there is room."
+msgstr "どの うちゅうも みせが 1つ おおく はじまる. いまも 1つ もらえる."
+
+msgid "Party planner"
+msgstr "おまつり"
+
+msgid "+25% events"
+msgstr "+25% イベント"
+
+msgid "Events happen more often."
+msgstr "イベントが よく おきる."
+
+# Combos e sinergia
+
+msgid "{0} combo: {1} (+{2}%)"
+msgstr "{0} コンボ: {1} (+{2}%)"
+
+msgid "Classic"
+msgstr "クラシック"
+
+msgid "Trattoria"
+msgstr "イタリアン"
+
+msgid "Taco night"
+msgstr "タコス ナイト"
+
+msgid "Family dinner"
+msgstr "ファミリー"
+
+msgid "Light lunch"
+msgstr "ヘルシー"
+
+msgid "Sunday lunch"
+msgstr "にちようび"
+
+msgid "Barbecue"
+msgstr "バーベキュー"
+
+msgid "Synergy: +{0}% on sales for each other store in the group using it too."
+msgstr "シナジー: おなじ グループで おなじ スキンの みせごとに うりあげ +{0}%."
+
+msgid "Synergy now: +{0}%"
+msgstr "いまの シナジー: +{0}%"
+
+# Eventos novos
+
+msgid "Three arms"
+msgstr "3ぼんの うで"
+
+msgid "Three arms!"
+msgstr "3ぼんの うで!"
+
+msgid "Money button"
+msgstr "おかねボタン"
+
+msgid "Press the button!"
+msgstr "ボタンを おせ!"
+
+# Loja de eventos
+
+msgid "Test"
+msgstr "テスト"
+
+msgid "Lasts {0}"
+msgstr "じかん {0}"
+
+msgid "Buy again after {0}"
+msgstr "つぎの こうにゅうまで {0}"
+
+msgid "The stores shake and the foods fly out of them."
+msgstr "みせが ゆれて たべものが とびだす."
+
+msgid "All stores stay full of customers."
+msgstr "すべての みせが おきゃくで いっぱいに なる."
+
+msgid "Every store has three arms, and one store helps the others."
+msgstr "どの みせも うでが 3ぼん. ほかの みせも てつだう."
+
+msgid "Press the button on the screen to earn money in all stores."
+msgstr "がめんの ボタンを おすと すべての みせに おかねが はいる."

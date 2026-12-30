@@ -31,6 +31,13 @@ public partial class AttendantHand : Node2D
     /// <summary>Tempo máximo de um caminho para fora da janela, em segundos, por mais longe que a comida esteja.</summary>
     [Export] public float MaxStretchDuration { get; private set; } = 3f;
 
+    /// <summary>Tempo entre um aperto e outro no Botão de dinheiro, em segundos.</summary>
+    [Export] public float PressInterval { get; private set; } = 0.5f;
+
+    // Quanto a mão levanta entre um aperto e outro, em pixels, e o tempo máximo para chegar no botão, em segundos
+    private const float PressLift = 16f;
+    private const float MaxPressReach = 1f;
+
     // Quanto a mão cobre da comida, em pixels
     private const float GripHeight = 13f;
 
@@ -61,6 +68,8 @@ public partial class AttendantHand : Node2D
     private FoodStore _store;
     private Control _area;
     private Food _food;
+    private MoneyButton _button;
+    private float _pressTime;
     private Vector2 _tip;
     private Vector2 _reachStart;
     private float _reachDuration;
@@ -98,7 +107,12 @@ public partial class AttendantHand : Node2D
         if (_food != null && (!IsInstanceValid(_food) || _isCarrying && _food.IsFree))
             Rest();
 
-        if (_food == null)
+        if (_button != null && (!IsInstanceValid(_button) || !_button.IsOpen))
+            _button = null;
+
+        if (_button != null)
+            FollowButton((float)delta);
+        else if (_food == null)
         {
             float weight = 1f - Mathf.Exp(-ReturnSharpness * Speed * (float)delta);
             _tip = _tip.Lerp(RestPosition, weight);
@@ -136,6 +150,52 @@ public partial class AttendantHand : Node2D
         Vector2 target = _store.ToLocal(food.GlobalPosition);
         _endAngle = target.X < _tip.X ? -Mathf.Pi : Mathf.Pi;
         _reachDuration = GetStretchDuration(target, _tip, CurrentReachDuration * 2f);
+    }
+
+    // Vai até o Botão de dinheiro e fica apertando, até ele sumir. Não faz nada se já está nele
+    public void Press(MoneyButton button)
+    {
+        if (_button == button) return;
+
+        Rest();
+        _button = button;
+        Vector2 target = GetPressTarget();
+        _reachStart = _tip;
+        _reachTime = 0f;
+        _pressTime = 0f;
+        _startAngle = _angle;
+        _endAngle = target.X < _tip.X ? -Mathf.Pi : Mathf.Pi;
+        _reachDuration = Mathf.Min(GetStretchDuration(target, _tip, CurrentReachDuration * 2f), MaxPressReach);
+    }
+
+    // Leva a mão até em cima do botão e, lá, sobe e desce. Cada batida é um aperto
+    private void FollowButton(float delta)
+    {
+        Vector2 target = GetPressTarget();
+        _reachTime += delta;
+        if (_reachTime < _reachDuration)
+        {
+            float progress = Mathf.SmoothStep(0f, 1f, _reachTime / _reachDuration);
+            _tip = _reachStart.Lerp(target, progress);
+            _angle = Mathf.Lerp(_startAngle, _endAngle, Mathf.Min(progress * 1.5f, 1f));
+            return;
+        }
+
+        _angle = _endAngle;
+        _pressTime += delta * Speed / PressInterval;
+        if (_pressTime >= 1f)
+        {
+            _pressTime %= 1f;
+            _button.PressBy(_store);
+        }
+
+        _tip = target + Vector2.Up * Mathf.Sin(_pressTime * Mathf.Pi) * PressLift;
+    }
+
+    // Lugar do botão em que esta mão bate, na posição dentro da barraca
+    private Vector2 GetPressTarget()
+    {
+        return _store.ToLocal(_button.GetPressPoint(_store.GetIndex() + _area.GetIndex()));
     }
 
     // Segura a comida e acompanha ela até o destino

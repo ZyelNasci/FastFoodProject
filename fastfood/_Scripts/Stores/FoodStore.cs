@@ -79,6 +79,8 @@ public partial class FoodStore : FloatingWindow
     private readonly Dictionary<FoodCategory, FoodData> _equipped = new();
     private readonly Dictionary<FoodCategory, Food> _foods = new();
     private MoneyManager _money;
+    private PrestigeManager _prestige;
+    private ContentCatalog _catalog;
     private CustomerSpawner _spawner;
     private MoneyCounter _moneyCounter;
 
@@ -98,6 +100,7 @@ public partial class FoodStore : FloatingWindow
         base._Ready();
         AddToGroup(GroupName);
         _money = GetNode<MoneyManager>("/root/MoneyManager");
+        _prestige = GetNode<PrestigeManager>("/root/PrestigeManager");
         Money = new Wallet(LoadMoney());
         Money.Changed += _ => SaveManager.RequestSave();
         _moneyCounter = GetNode<MoneyCounter>("MoneyLabel");
@@ -106,14 +109,30 @@ public partial class FoodStore : FloatingWindow
         FoodContainer = GetNode<Node2D>("Foods");
         Tag = GetNode<StoreTag>("Tag");
 
-        var catalog = GetNode<ContentCatalog>("/root/ContentCatalog");
+        _catalog = GetNode<ContentCatalog>("/root/ContentCatalog");
         Stats.Load(SaveManager.Data, SaveSection);
-        LoadFoods(catalog.Foods);
-        LoadUpgradesAndSkins(catalog);
+        LoadFoods(_catalog.Foods);
+        LoadUpgradesAndSkins(_catalog);
+        ReceivePerks(null);
+        _prestige.PerkBought += ReceivePerks;
         RefillCounter();
 
         _spawner.OrderFinished += OnOrderFinished;
         _spawner.Open(_equipped.Values, Settings, IsNewGame ? Settings.QuickCustomers : 0);
+    }
+
+    // Deixa de acompanhar o prestígio ao sair da cena
+    public override void _ExitTree()
+    {
+        base._ExitTree();
+        _prestige.PerkBought -= ReceivePerks;
+    }
+
+    // Aplica as vantagens permanentes que mudam a barraca: o Atendente de graça
+    private void ReceivePerks(PerkData perk)
+    {
+        if (_prestige.GetBonus(PerkType.TrainedStaff) > 0f)
+            Upgrades.Grant(_catalog.Upgrades, UpgradeType.Attendant);
     }
 
     // Conta o tempo da sequência de entregas na mão. Sem ninguém esperando, o tempo não passa
@@ -177,7 +196,10 @@ public partial class FoodStore : FloatingWindow
         if (!IsOwned(food) || IsEquipped(food)) return;
 
         bool isNewCategory = !_equipped.ContainsKey(food.Category);
+        ComboData oldCombo = GetCombo();
         _equipped[food.Category] = food;
+        if (GetCombo() is { } combo && combo != oldCombo)
+            CelebrateCombo(combo);
 
         // Com um pedido aberto, a comida antiga ainda pode ser necessária. A troca espera o balcão ser reposto
         if (isNewCategory || !_spawner.HasOpenOrder || Settings.IsCrowded)
@@ -229,27 +251,33 @@ public partial class FoodStore : FloatingWindow
         tossed.Fling(ChooseTossTarget(tossed.HalfSize));
     }
 
-    // Sorteia onde a comida cai no fim da tela, dos dois lados da janela. Procura um lugar livre, sem nenhuma barraca na frente.
-    // Cada tentativa pode ir mais longe que a anterior. Sem lugar livre, usa a última
+    // Sorteia onde a comida cai no fim da tela: um lugar sem nenhuma barraca na frente e longe das outras comidas caídas.
+    // Com o chão cheio, usa o lugar com mais espaço
     private float ChooseTossTarget(Vector2 halfSize)
     {
-        const int attempts = 40;
-        const float reachPerAttempt = 25f;
+        const float step = 8f;
 
         Vector2 screen = GetViewportRect().Size;
-        List<Rect2> windows = GetTree().GetNodesInGroup(GroupName).OfType<FoodStore>().Select(store => store.VisibleRect).ToList();
-        float x = 0f;
-        for (int i = 0; i < attempts; i++)
-        {
-            float distance = halfSize.X + (float)GD.RandRange(15.0, 120.0 + reachPerAttempt * i);
-            x = GD.Randf() < 0.5f ? VisibleRect.Position.X - distance : VisibleRect.End.X + distance;
-            x = Mathf.Clamp(x, halfSize.X, screen.X - halfSize.X);
+        List<FoodStore> stores = GetTree().GetNodesInGroup(GroupName).OfType<FoodStore>().ToList();
+        List<Rect2> windows = stores.Select(store => store.VisibleRect).ToList();
+        List<Food> fallen = stores.SelectMany(store => store.CounterFoods.Where(food => food.IsFree && (food.IsFlying || store.IsOutside(food)))).ToList();
 
+        // Em cada lugar, quanto espaço sobra até a comida mais perto
+        var places = new List<(float X, float Space)>();
+        for (float x = halfSize.X; x <= screen.X - halfSize.X; x += step)
+        {
             var landing = new Rect2(x - halfSize.X, screen.Y - halfSize.Y * 2f, halfSize * 2f);
-            if (!windows.Any(window => window.Intersects(landing) || window == VisibleRect && x > window.Position.X && x < window.End.X)) return x;
+            bool isInFront = x > VisibleRect.Position.X && x < VisibleRect.End.X;
+            if (isInFront || windows.Any(window => window.Intersects(landing))) continue;
+
+            float space = fallen.Select(food => Mathf.Abs(food.LandingX - x) - food.HalfSize.X - halfSize.X).DefaultIfEmpty(screen.X).Min();
+            places.Add((x, space));
         }
 
-        return x;
+        if (places.Count == 0) return (float)GD.RandRange(halfSize.X, screen.X - halfSize.X);
+
+        List<(float X, float Space)> roomy = places.Where(place => place.Space >= halfSize.X).ToList();
+        return roomy.Count > 0 ? roomy[GD.RandRange(0, roomy.Count - 1)].X : places.MaxBy(place => place.Space).X;
     }
 
     // Preço de venda de uma comida, até os centavos, já com o nível dela e os upgrades que valem para toda venda.
@@ -257,8 +285,53 @@ public partial class FoodStore : FloatingWindow
     public double GetSalePrice(FoodData food, double multiplier = 1.0, int extraLevels = 0)
     {
         double value = food.Price * (1.0 + FoodLevels.GetBonus(food) + Settings.FoodLevelBonus * extraLevels);
-        double price = value * (1.0 + Upgrades.GetBonus(UpgradeType.SalePrice)) * (1.0 + GetFoodCourtBonus()) * multiplier;
+        double price = value * (1.0 + Upgrades.GetBonus(UpgradeType.SalePrice)) * (1.0 + GetFoodCourtBonus())
+            * (1.0 + GetSkinSynergy()) * (1.0 + (GetCombo()?.Bonus ?? 0f)) * (1.0 + _prestige.GetBonus(PerkType.Income)) * multiplier;
         return System.Math.Round(price, 2, System.MidpointRounding.AwayFromZero);
+    }
+
+    // Combo que as comidas à venda formam, ou nulo. Entre vários, vale o que rende mais
+    public ComboData GetCombo()
+    {
+        return _catalog.Combos.LastOrDefault(combo => combo.IsMadeBy(_equipped.Values));
+    }
+
+    // Combos de que uma comida faz parte
+    public IEnumerable<ComboData> GetCombosWith(FoodData food)
+    {
+        return _catalog.Combos.Where(combo => combo.Foods.Contains(food));
+    }
+
+    // Bônus da sinergia: cresce com cada moldura e cada fundo iguais aos desta, nas outras barracas do mesmo grupo
+    public double GetSkinSynergy()
+    {
+        return Settings.SkinSynergyBonus * StoreGroupManager.Find(GetTree()).GetPartners(this).OfType<FoodStore>().Sum(store => Skins.CountMatches(store.Skins));
+    }
+
+    // Recebe um aperto do Botão de dinheiro, que vale uma parte da venda média desta barraca
+    public void EarnFromButton(float rate)
+    {
+        double value = System.Math.Max(System.Math.Round(_equipped.Values.Average(food => GetSalePrice(food)) * rate, 2), 0.01);
+        Stats.AddExtra(value);
+        AddMoney(value);
+        _moneyCounter.Bump();
+        CreatePopup().Play(value, new Vector2((float)GD.RandRange(-45.0, 45.0), CounterLineY), false, true, 0);
+    }
+
+    // Avisa que as comidas à venda formaram um combo
+    private void CelebrateCombo(ComboData combo)
+    {
+        SoundManager.Play(Sfx.Fanfare, 1.3f, -6f);
+        PixelBurst.Play(this, BurstType.Confetti, new Vector2(0f, -30f));
+        CreatePopup().PlayNotice($"{LanguageManager.Translate(combo.DisplayName)} +{Mathf.RoundToInt(combo.Bonus * 100f)}%", new Vector2(0f, -30f));
+    }
+
+    // Cria um texto que sobe, ainda sem nada escrito
+    private MoneyPopup CreatePopup()
+    {
+        var popup = MoneyPopupScene.Instantiate<MoneyPopup>();
+        AddChild(popup);
+        return popup;
     }
 
     // Bônus da praça de alimentação: soma o nível dela para cada outra barraca do mesmo grupo
@@ -409,10 +482,18 @@ public partial class FoodStore : FloatingWindow
         return Customers.Select(customer => customer.FindPending(category)).FirstOrDefault(item => item != null && item != current) ?? current;
     }
 
-    // Faz a comida cair por trás do balcão. O lugar dela fica vazio até o fim do pedido
+    // Tira do balcão a comida entregue. O cliente pode ser de outra barraca, e aí é ela que recebe, e esta só repõe a comida
     private void OnFoodDelivered(Food food, Customer customer)
     {
         _foods.Remove(food.Data.Category);
+        customer.Store.ReceiveDelivery(food, customer);
+        if (customer.Store != this)
+            RestockSoon();
+    }
+
+    // Faz a comida que um cliente desta barraca recebeu cair por trás do balcão
+    private void ReceiveDelivery(Food food, Customer customer)
+    {
         double handBonus = food.IsHandDelivered ? CountHandDelivery() : 0.0;
         int streak = handBonus > 0.0 && Upgrades.GetBonus(UpgradeType.Streak) > 0f ? _streak : 0;
         food.Vanished += () => OnFoodVanished(food, customer, handBonus, streak);
@@ -451,7 +532,7 @@ public partial class FoodStore : FloatingWindow
         if (GD.Randf() >= Settings.TipChance + Upgrades.GetBonus(UpgradeType.TipChance)) return;
 
         double tip = System.Math.Max(System.Math.Round(customer.Paid * (Settings.TipRate + Upgrades.GetBonus(UpgradeType.TipSize))), 1.0);
-        Stats.AddTip(tip);
+        Stats.AddExtra(tip);
         PixelBurst.Play(this, BurstType.Confetti, customer.HeadPosition);
         Earn(tip, customer.HeadPosition, customer.SoundVolume, true);
     }
@@ -470,9 +551,7 @@ public partial class FoodStore : FloatingWindow
             SoundManager.Play(Sfx.Coin, 1f + 0.05f * index, volume - 6f);
         });
 
-        var popup = MoneyPopupScene.Instantiate<MoneyPopup>();
-        AddChild(popup);
-        popup.Play(value, start, isTip, isGolden, streak);
+        CreatePopup().Play(value, start, isTip, isGolden, streak);
     }
 
     // Conta o cliente e repõe o balcão depois do fim do pedido

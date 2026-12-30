@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PrestigeSettings" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/PrestigeSettings.cs" id="1_script"]
+[ext_resource type="Script" path="res://_Scripts/Data/UniverseData.cs" id="2_universe"]
+[ext_resource type="Resource" path="res://_Data/Universes/Humans.tres" id="Humans"]
+[ext_resource type="Resource" path="res://_Data/Universes/Orcs.tres" id="Orcs"]
+[ext_resource type="Resource" path="res://_Data/Universes/Machines.tres" id="Machines"]
+[ext_resource type="Resource" path="res://_Data/Universes/Witches.tres" id="Witches"]
+
+[resource]
+script = ExtResource("1_script")
+Universes = Array[ExtResource("2_universe")]([ExtResource("Humans"), ExtResource("Orcs"), ExtResource("Machines"), ExtResource("Witches")])
+FirstGoal = 10000000.0
+GoalMultiplier = 5.0
+RoyaltyRatePerPrestige = 0.1
+FirstStars = 3
+ExtraStarsPerPrestige = 2
