@@ -16,9 +16,12 @@ public enum Sfx
     Land,
     Open,
     OrderDone,
+    Portal,
+    PortalClose,
     Press,
     Refuse,
     Resize,
     Snap,
+    Suck,
     Talk
 }

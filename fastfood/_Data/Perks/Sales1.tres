@@ -5,11 +5,10 @@
 
 [resource]
 script = ExtResource("1_script")
-DisplayName = "Better business"
-Description = "+25% on sales"
-Details = "All your stores earn more on every sale and tip."
+DisplayName = "Sales I"
+Details = "+25% on every sale and tip, in all stores."
 Icon = ExtResource("2_icon")
 Type = 0
-BonusPerLevel = 0.25
-Costs = PackedInt32Array(1, 2, 3, 4)
-Order = 0
+Bonus = 0.25
+Cost = 1
+Position = Vector2(-75, 25)

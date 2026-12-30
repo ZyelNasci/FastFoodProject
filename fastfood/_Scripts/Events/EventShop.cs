@@ -12,17 +12,20 @@ public class EventShop
     private readonly Dictionary<string, int> _counts = new();
     private readonly Dictionary<string, double> _cooldowns = new();
     private readonly Wallet _royalties;
+    private readonly PrestigeManager _prestige;
 
-    // Guarda de onde sai o dinheiro
-    public EventShop(Wallet royalties)
+    // Guarda de onde sai o dinheiro e de onde vem o desconto
+    public EventShop(Wallet royalties, PrestigeManager prestige)
     {
         _royalties = royalties;
+        _prestige = prestige;
     }
 
-    // Preço da próxima compra, em Royalties
+    // Preço da próxima compra, em Royalties, já com o desconto da vantagem permanente
     public double GetPrice(GameEventData gameEvent)
     {
-        return Math.Round(gameEvent.BasePrice * Math.Pow(gameEvent.PriceMultiplier, _counts.GetValueOrDefault(gameEvent.Id)));
+        double price = gameEvent.BasePrice * Math.Pow(gameEvent.PriceMultiplier, _counts.GetValueOrDefault(gameEvent.Id));
+        return Math.Round(price * (1.0 - _prestige.GetBonus(PerkType.EventDiscount)));
     }
 
     // Quanto falta para poder comprar de novo, em segundos

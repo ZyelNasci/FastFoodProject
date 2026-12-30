@@ -87,10 +87,13 @@ public partial class MainMenuWindow : PopupWindow
         base.Close();
     }
 
-    // Abre se estiver fechada, e fecha se estiver aberta
+    // Abre se estiver fechada, e fecha se estiver aberta. Com a tela de prestígio aberta, volta dela
     public void Toggle()
     {
-        if (IsOpen)
+        PrestigeWindow prestige = PrestigeWindow.Find(GetTree());
+        if (prestige.IsOpen)
+            prestige.GoBack();
+        else if (IsOpen)
             Close();
         else
             Open();

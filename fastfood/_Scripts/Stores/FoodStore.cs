@@ -128,9 +128,10 @@ public partial class FoodStore : FloatingWindow
         _prestige.PerkBought -= ReceivePerks;
     }
 
-    // Aplica as vantagens permanentes que mudam a barraca: o Atendente de graça
+    // Aplica as vantagens permanentes que mudam a barraca: o Atendente de graça e as dos clientes
     private void ReceivePerks(PerkData perk)
     {
+        ApplyUpgrades();
         if (_prestige.GetBonus(PerkType.TrainedStaff) > 0f)
             Upgrades.Grant(_catalog.Upgrades, UpgradeType.Attendant);
     }
@@ -239,6 +240,23 @@ public partial class FoodStore : FloatingWindow
     {
         _spawner.IsRush = isRush;
         GetNode<RushLights>("RushLights").SetOn(isRush);
+    }
+
+    // Encerra o trabalho antes de ir para outro universo: os clientes vão embora e os braços param
+    public void CloseDown()
+    {
+        SetRush(false);
+        _spawner.DismissAll();
+        foreach (Attendant attendant in GetChildren().OfType<Attendant>())
+            attendant.StopWorking();
+    }
+
+    // Para tudo na barraca, para o portal puxar. Só os valores e as faíscas que já estavam no ar terminam de sumir
+    public void Freeze()
+    {
+        ProcessMode = ProcessModeEnum.Disabled;
+        foreach (Node effect in GetChildren().Where(child => child is MoneyPopup or PixelBurst or CoinFlight))
+            effect.ProcessMode = ProcessModeEnum.Always;
     }
 
     // Joga para fora da janela uma comida do balcão que ninguém esteja segurando
@@ -416,13 +434,13 @@ public partial class FoodStore : FloatingWindow
         PixelBurst.Play(this, BurstType.Sparkles, new Vector2(0f, -30f), 3f);
     }
 
-    // Aplica o que muda na chegada e nos pedidos dos clientes, e abaixa o som de quem é atendido sozinho
+    // Aplica o que os upgrades e as vantagens permanentes mudam na chegada e nos pedidos dos clientes, e abaixa o som de quem é atendido sozinho
     private void ApplyUpgrades()
     {
         _spawner.SoundVolume = Upgrades.GetBonus(UpgradeType.Attendant) > 0f ? AutomaticVolume : 0f;
-        _spawner.DelayMultiplier = 1f / (1f + Upgrades.GetBonus(UpgradeType.CustomerSpeed));
+        _spawner.DelayMultiplier = 1f / ((1f + Upgrades.GetBonus(UpgradeType.CustomerSpeed)) * (1f + _prestige.GetBonus(PerkType.CustomerSpeed)));
         _spawner.FullOrderChance = Upgrades.GetBonus(UpgradeType.FullOrder);
-        _spawner.VipChance = Upgrades.GetBonus(UpgradeType.VipChance);
+        _spawner.VipChance = Upgrades.GetBonus(UpgradeType.VipChance) + _prestige.GetBonus(PerkType.VipChance);
     }
 
     // Põe na janela a moldura e o fundo em uso
@@ -529,7 +547,7 @@ public partial class FoodStore : FloatingWindow
     // Sorteia se o cliente que recebeu tudo dá gorjeta. Ela sai da cabeça dele, em dourado
     private void TryTip(Customer customer)
     {
-        if (GD.Randf() >= Settings.TipChance + Upgrades.GetBonus(UpgradeType.TipChance)) return;
+        if (GD.Randf() >= Settings.TipChance + Upgrades.GetBonus(UpgradeType.TipChance) + _prestige.GetBonus(PerkType.TipChance)) return;
 
         double tip = System.Math.Max(System.Math.Round(customer.Paid * (Settings.TipRate + Upgrades.GetBonus(UpgradeType.TipSize))), 1.0);
         Stats.AddExtra(tip);

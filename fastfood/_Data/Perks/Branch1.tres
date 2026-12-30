@@ -5,11 +5,10 @@
 
 [resource]
 script = ExtResource("1_script")
-DisplayName = "Branch store"
-Description = "+1 store at start"
+DisplayName = "Branch I"
 Details = "You start each universe with one more store. You also receive it now, if there is room."
 Icon = ExtResource("2_icon")
 Type = 2
-BonusPerLevel = 1.0
-Costs = PackedInt32Array(2, 3)
-Order = 2
+Bonus = 1.0
+Cost = 2
+Position = Vector2(80, -10)

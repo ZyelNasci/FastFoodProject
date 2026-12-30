@@ -7,7 +7,8 @@ public partial class PixelButton : TextureButton
     private static readonly Color HoverColor = Colors.White;
     private static readonly Color PressedColor = new(0.7f, 0.7f, 0.7f);
     private static readonly Color ActiveColor = new(0.78f, 0.74f, 0.68f);
-    private static readonly Color DisabledColor = new(1f, 1f, 1f, 0.4f);
+    // Cor do botão desligado
+    protected virtual Color DisabledColor => new(1f, 1f, 1f, 0.4f);
 
     private bool _isActive;
 

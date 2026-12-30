@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PerkData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/PerkData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/PerkFame.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Fame"
+Details = "Customers arrive 25% faster in all stores."
+Icon = ExtResource("2_icon")
+Type = 8
+Bonus = 0.25
+Cost = 2
+Position = Vector2(0, 98)

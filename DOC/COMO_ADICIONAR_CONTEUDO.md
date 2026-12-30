@@ -44,7 +44,9 @@ Os clientes são sorteados. As peças e cores de cada universo ficam em um arqui
   2. Em `_Data/Universes`, crie um Resource do tipo `UniverseData` com o nome e essa aparência.
   3. Ponha ele na lista `Universes` e traduza o nome.
 - **Metas, Royalties e estrelas:** ficam no mesmo `PrestigeSettings.tres`.
-- **Vantagem permanente nova:** em `_Data/Perks`, crie um Resource do tipo `PerkData`. Ela aparece sozinha na tela de prestígio. `Costs` tem o preço de cada nível, em estrelas. Um efeito que ainda não existe precisa de código: adicione em `_Scripts/Data/PerkType.cs` e use com `PrestigeManager.GetBonus`.
+- **Vantagem permanente nova:** em `_Data/Perks`, crie um Resource do tipo `PerkData`. Ela vira uma bolha sozinha na tela de prestígio. `Cost` é o preço, em estrelas, e `Bonus`, o quanto ela soma. `Position` é o lugar da bolha, contando do meio da tela: `x` vai de -205 a 205 e `y`, de -106 a 108, para caber com o nome. `Parents` são as bolhas ligadas a ela, e comprar qualquer uma delas a abre. Vazio, ela fica ligada à estrela do meio. O nome do arquivo vai para o save, então não mude depois de lançar. Traduza o nome e o `Details`. Um efeito que ainda não existe precisa de código: adicione em `_Scripts/Data/PerkType.cs` e use com `PrestigeManager.GetBonus`.
+
+- **Portal do prestígio:** o tempo de cada loja (`PullDuration`) e o máximo para todas (`MaxTotalTime`) ficam na `_Prefabs/PrestigePortal.tscn`. A imagem é a `_Sprites/UI/Portal.png`, com 12 quadros lado a lado, e os sons são `Portal`, `Suck` e `PortalClose`.
 
 ## Combo novo
 Em `_Data/Combos`, crie um Resource do tipo `ComboData` com o nome, as comidas, uma de cada categoria, e o bônus: 0,2 é 20%. Ele aparece sozinho no balão das comidas. Traduza o nome.
@@ -59,6 +61,9 @@ As imagens ficam em `_Sprites/Placeholder/Attendant`, e as velocidades, no nó `
 - **Cada evento:** o nome, os textos, a imagem, a duração, o preço, o aumento do preço e a espera ficam em `_Data/Events`, um arquivo para cada. O nome do arquivo vai para o save, então não mude depois de lançar.
 - **Valem para todos:** o intervalo do sorteio e quanto vale cada aperto do Botão de dinheiro (`ButtonPressRate`) ficam em `_Data/Settings/GameEventSettings.tres`.
 - **Evento novo (precisa de código):** adicione o nome no fim da lista em `_Scripts/Events/GameEvent.cs`, trate o que ele faz no `GameEventManager.cs` e crie o arquivo dele em `_Data/Events`. Ele entra sozinho no sorteio e na loja.
+
+## Física das comidas
+No nó `FallBehaviour` da `_Prefabs/Food.tscn`: `ThrowGravity` é o peso no arremesso, `Bounciness` e `WallBounciness`, a força dos quiques, e `Grip` e `Friction`, o quanto ela perde de velocidade no chão. Vale para o mouse e para o terremoto. `Acceleration` é só a queda sem arremesso. A força do arremesso com o mouse fica no nó `Food`, da mesma cena: `ThrowStrength`, `MaxThrowSpeed` e `MinHandSpeed`.
 
 ## Barracas
 A porcentagem dos Royalties (`RoyaltyRate`), o preço e o limite de barracas ficam em `_Data/Settings/ExpansionSettings.tres`. A posição da primeira fica no nó `StoreManager` da `_Scenes/Main_Scene.tscn`.

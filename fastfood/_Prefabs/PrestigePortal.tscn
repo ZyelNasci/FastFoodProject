@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Prestige/PrestigePortal.cs" id="1_portal"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/Portal.png" id="2_sprite"]
+
+[node name="PrestigePortal" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_portal")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_sprite")
+hframes = 12

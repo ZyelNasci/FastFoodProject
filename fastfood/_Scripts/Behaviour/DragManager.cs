@@ -69,6 +69,7 @@ public partial class DragManager : Node2D
     private void TryGrab(Vector2 position)
     {
         Release();
+        if (GetNode<PrestigeManager>("/root/PrestigeManager").IsTraveling) return;
 
         if (PointerPicker.FindTop(this, position) is not Draggable target) return;
 

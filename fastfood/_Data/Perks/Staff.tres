@@ -5,11 +5,10 @@
 
 [resource]
 script = ExtResource("1_script")
-DisplayName = "Trained staff"
-Description = "Stores with a hand"
+DisplayName = "Staff"
 Details = "Every new store already comes with the Attendant. Stores that are open receive it too."
 Icon = ExtResource("2_icon")
 Type = 1
-BonusPerLevel = 1.0
-Costs = PackedInt32Array(2)
-Order = 1
+Bonus = 1.0
+Cost = 2
+Position = Vector2(80, 70)

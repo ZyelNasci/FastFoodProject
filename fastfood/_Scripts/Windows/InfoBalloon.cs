@@ -166,7 +166,7 @@ public partial class InfoBalloon : PanelContainer
         return GetTree().GetNodesInGroup(FoodStore.GroupName).OfType<FoodStore>();
     }
 
-    // Fica à direita da janela do item, ou à esquerda se não couber, e sempre dentro da tela
+    // Fica à direita da janela do item, ou do próprio item nas janelas grandes, ou à esquerda se não couber, e sempre dentro da tela
     private void Place(Control source)
     {
         FloatingWindow window = PointerPicker.FindWindow(source);
@@ -176,7 +176,7 @@ public partial class InfoBalloon : PanelContainer
         Vector2 screen = GetViewportRect().Size;
         Vector2 size = Size * Scale;
         float gap = (TailLength + 1) * Scale.X;
-        Rect2 area = window.VisibleRect;
+        Rect2 area = window.HasInfoBesideItem ? source.GetGlobalRect() : window.VisibleRect;
         float centerY = source.GetGlobalRect().GetCenter().Y;
 
         _isOnLeft = area.End.X + gap + size.X > screen.X;

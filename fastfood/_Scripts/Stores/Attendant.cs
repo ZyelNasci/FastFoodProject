@@ -20,6 +20,7 @@ public partial class Attendant : Node
 
     private FoodStore _store;
     private GameEventManager _events;
+    private PrestigeManager _prestige;
     private AttendantHand _hand;
     private Food _food;
     private Customer _customer;
@@ -32,8 +33,8 @@ public partial class Attendant : Node
     // Tempo entre as entregas, já com os níveis: com o dobro da velocidade, é a metade
     private double CurrentInterval => Interval / Speed;
 
-    // Velocidade de entrega. No primeiro nível é 1
-    private float Speed => 1f + _store.Upgrades.GetBonusAfterFirst(UpgradeType.Attendant);
+    // Velocidade de entrega. No primeiro nível, sem a vantagem permanente, é 1
+    private float Speed => (1f + _store.Upgrades.GetBonusAfterFirst(UpgradeType.Attendant)) * (1f + _prestige.GetBonus(PerkType.AttendantSpeed));
 
     // Guarda a barraca onde ele trabalha e a mão dele
     public override void _Ready()
@@ -41,6 +42,16 @@ public partial class Attendant : Node
         _store = GetParent<FoodStore>();
         _hand = GetNode<AttendantHand>(HandPath);
         _events = GameEventManager.Find(GetTree());
+        _prestige = GetNode<PrestigeManager>("/root/PrestigeManager");
+    }
+
+    // Larga tudo e não trabalha mais. Os braços a mais somem
+    public void StopWorking()
+    {
+        ProcessMode = ProcessModeEnum.Disabled;
+        _hand.Rest();
+        if (IsExtra)
+            _hand.Hide();
     }
 
     // Diz se é hora do evento Três braços

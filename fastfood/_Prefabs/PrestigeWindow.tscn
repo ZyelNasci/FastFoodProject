@@ -1,49 +1,89 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://_Prefabs/OfferWindow.tscn" id="1_base"]
-[ext_resource type="Script" path="res://_Scripts/Windows/PrestigeWindow.cs" id="2_window"]
-[ext_resource type="Resource" path="res://_Data/Settings/WindowSettings.tres" id="3_settings"]
-[ext_resource type="PackedScene" path="res://_Prefabs/ShopItem.tscn" id="4_item"]
-[ext_resource type="Script" path="res://_Scripts/Windows/Shop/PerkTab.cs" id="5_tab"]
-[ext_resource type="Texture2D" path="res://_Sprites/UI/MenuWindowTall.png" id="6_frame"]
+[ext_resource type="Script" path="res://_Scripts/Windows/PrestigeWindow.cs" id="1_window"]
+[ext_resource type="Resource" path="res://_Data/Settings/PrestigeWindowSettings.tres" id="2_settings"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/PrestigeWindow.png" id="3_frame"]
+[ext_resource type="Script" path="res://_Scripts/Windows/PerkTree.cs" id="4_tree"]
+[ext_resource type="PackedScene" path="res://_Prefabs/PerkBubble.tscn" id="5_bubble"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/BubbleStart.png" id="6_start"]
 [ext_resource type="Script" path="res://_Scripts/Windows/WindowTopBar.cs" id="bar"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonClose.png" id="close"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonBack.png" id="back"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonDecrease.png" id="decrease"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonIncrease.png" id="increase"]
 [ext_resource type="Script" path="res://_Scripts/Windows/PixelButton.cs" id="pixel_button"]
-
 [ext_resource type="Script" path="res://_Scripts/Windows/TextButton.cs" id="text"]
 [ext_resource type="Theme" path="res://_Themes/WindowTheme.tres" id="theme"]
 
+[sub_resource type="RectangleShape2D" id="BarShape"]
+size = Vector2(480, 21)
+
+[sub_resource type="RectangleShape2D" id="BodyShape"]
+size = Vector2(480, 308)
+
 [sub_resource type="StyleBoxFlat" id="BarBack"]
-bg_color = Color(0.17, 0.08, 0.1, 1)
+bg_color = Color(0.09, 0.05, 0.2, 1)
 anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="BarFill"]
 bg_color = Color(0.35, 0.8, 1, 1)
 anti_aliasing = false
 
-[node name="PrestigeWindow" instance=ExtResource("1_base")]
-script = ExtResource("2_window")
-ItemScene = ExtResource("4_item")
-ReplacesHost = true
-WindowSettings = ExtResource("3_settings")
+[node name="PrestigeWindow" type="Area2D"]
+texture_filter = 1
+collision_mask = 0
+script = ExtResource("1_window")
+WindowSettings = ExtResource("2_settings")
 
-[node name="Sprite2D" parent="."]
-texture = ExtResource("6_frame")
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("3_frame")
 
-[node name="Title" parent="."]
-offset_left = -55.0
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -154)
+shape = SubResource("BarShape")
+
+[node name="MouseBlocker" type="Area2D" parent="."]
+position = Vector2(0, 10)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouseBlocker"]
+shape = SubResource("BodyShape")
+
+[node name="Title" type="Label" parent="."]
+offset_left = -221.0
+offset_top = -162.0
+offset_right = -100.0
+offset_bottom = -146.0
+theme = ExtResource("theme")
 text = "Prestige"
+vertical_alignment = 1
 
-[node name="TopBar" parent="."]
+[node name="TopBar" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 237.0
+offset_top = -162.0
+offset_right = 237.0
+offset_bottom = -162.0
+mouse_filter = 2
 script = ExtResource("bar")
+
+[node name="CloseButton" type="TextureButton" parent="TopBar"]
+layout_mode = 0
+offset_left = -15.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("close")
+script = ExtResource("pixel_button")
 
 [node name="BackButton" type="TextureButton" parent="TopBar"]
 layout_mode = 0
-offset_left = -138.0
+offset_left = -474.0
 offset_top = 2.0
-offset_right = -125.0
+offset_right = -461.0
 offset_bottom = 14.0
 focus_mode = 0
 texture_normal = ExtResource("back")
@@ -69,33 +109,23 @@ focus_mode = 0
 texture_normal = ExtResource("increase")
 script = ExtResource("pixel_button")
 
-[node name="Tabs" parent="."]
-offset_left = -64.0
-offset_top = -12.0
-offset_bottom = 15.0
+[node name="Tree" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("4_tree")
+BubbleScene = ExtResource("5_bubble")
 
-[node name="Perks" type="Button" parent="Tabs"]
-layout_mode = 2
-focus_mode = 0
-toggle_mode = true
-script = ExtResource("5_tab")
-
-[node name="CategoryTitle" parent="."]
-offset_left = -64.0
-offset_top = -57.0
-offset_bottom = -46.0
-
-[node name="Scroll" parent="."]
-offset_left = -64.0
-offset_top = -12.0
-offset_right = 65.0
-offset_bottom = 95.0
+[node name="Start" type="Sprite2D" parent="Tree"]
+position = Vector2(0, 25)
+texture = ExtResource("6_start")
 
 [node name="Summary" type="VBoxContainer" parent="."]
-offset_left = -64.0
-offset_top = -78.0
-offset_right = 64.0
-offset_bottom = -14.0
+offset_left = -230.0
+offset_top = -134.0
+offset_right = -100.0
+offset_bottom = -100.0
 mouse_filter = 2
 theme = ExtResource("theme")
 theme_override_constants/separation = 2
@@ -122,7 +152,23 @@ max_value = 1.0
 step = 0.0
 show_percentage = false
 
-[node name="TravelButton" type="Button" parent="Summary"]
+[node name="Wallet" type="VBoxContainer" parent="."]
+offset_left = 110.0
+offset_top = -134.0
+offset_right = 230.0
+offset_bottom = -100.0
+mouse_filter = 2
+theme = ExtResource("theme")
+theme_override_constants/separation = 3
+
+[node name="Stars" type="Label" parent="Wallet"]
+layout_mode = 2
+auto_translate_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+text = "Stars"
+horizontal_alignment = 2
+
+[node name="TravelButton" type="Button" parent="Wallet"]
 layout_mode = 2
 focus_mode = 0
 auto_translate_mode = 2
@@ -130,48 +176,45 @@ theme_type_variation = &"BuyButton"
 text = "Prestige"
 script = ExtResource("text")
 
-[node name="Stars" type="Label" parent="Summary"]
-layout_mode = 2
-auto_translate_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
-text = "Stars"
-
 [node name="Confirm" type="VBoxContainer" parent="."]
 visible = false
-offset_left = -64.0
-offset_top = -73.0
-offset_right = 64.0
-offset_bottom = 91.0
+offset_left = -80.0
+offset_top = -50.0
+offset_right = 80.0
+offset_bottom = 90.0
 mouse_filter = 2
 theme = ExtResource("theme")
-theme_override_constants/separation = 4
+theme_override_constants/separation = 6
 
 [node name="Question" type="Label" parent="Confirm"]
 layout_mode = 2
 text = "Go to another
 universe?"
+horizontal_alignment = 1
 
 [node name="Warning" type="Label" parent="Confirm"]
 layout_mode = 2
 text = "Your stores and your
 money start from zero."
+horizontal_alignment = 1
 
 [node name="Reward" type="Label" parent="Confirm"]
 layout_mode = 2
 auto_translate_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
 text = "Stars"
+horizontal_alignment = 1
 
 [node name="GoButton" type="Button" parent="Confirm"]
 layout_mode = 2
 focus_mode = 0
+theme_type_variation = &"BuyButton"
 text = "Yes, go"
-alignment = 0
 script = ExtResource("text")
 
 [node name="CancelButton" type="Button" parent="Confirm"]
 layout_mode = 2
 focus_mode = 0
+theme_type_variation = &"UseButton"
 text = "Cancel"
-alignment = 0
 script = ExtResource("text")

@@ -34,7 +34,7 @@ public partial class PrestigeBadge : TextureRect
     // Acende ou apaga, com um pulinho ao acender
     private void Refresh()
     {
-        bool shown = _prestige.CanPrestige || _catalog.Perks.Any(perk => !_prestige.IsMaxed(perk) && _prestige.Stars >= _prestige.GetNextCost(perk));
+        bool shown = _prestige.CanPrestige || _catalog.Perks.Any(_prestige.CanBuy);
         if (shown == Visible) return;
 
         Visible = shown;

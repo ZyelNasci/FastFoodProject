@@ -30,6 +30,7 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 - Cada produto tem um preço próprio.
 - O produto certo cai por trás do balcão e some. O balcão repõe cada produto logo depois da entrega, porque outro cliente pode querer o mesmo.
 - Solto fora da cabeça do cliente, o produto cai até o balcão ou até o fim da tela.
+- Solto com a mão em movimento, ele sai com um pouco do embalo dela, de forma discreta: faz um arco curto, quica no chão, nos balcões e nas bordas da tela, e desliza até parar. Com a mão parada ou lenta, cai reto.
 - Na mão do jogador, o produto de uma loja também serve para o cliente de outra. Quem recebe é a loja do cliente, pelo preço dela, e a outra só repõe o produto. O Atendente usa sempre a comida da loja que está atendendo.
 - Cada barraca começa só com o hambúrguer. As outras comidas são compradas no Shop e valem só para aquela barraca.
 
@@ -171,7 +172,7 @@ A janela Foods do menu principal segue as mesmas regras:
 ## Eventos
 A cada 10 a 20 minutos, com o jogo aberto, um dos quatro eventos acontece em todas as lojas. O nome dele aparece no alto da tela. Vários eventos podem acontecer ao mesmo tempo: um não para o outro. Se o mesmo evento começa de novo, o tempo dele aumenta.
 - **Rush hour (45 segundos):** as lojas ficam sempre com 3 clientes. Quando um sai, o próximo já vem. Lâmpadas coloridas correm em volta das janelas, com brilho, faíscas e confete.
-- **Earthquake (6 segundos):** as lojas tremem, e as comidas do balcão voam para fora e caem no fim da tela, nunca no balcão de outra loja. Elas se espalham pela tela toda, sem cair uma em cima da outra. O Atendente busca as dele, e nas lojas sem ele quem recolhe é o jogador.
+- **Earthquake (6 segundos):** as lojas tremem, e as comidas do balcão voam para fora num arco, quicam e param no fim da tela, nunca no balcão de outra loja. Elas se espalham pela tela toda, sem cair uma em cima da outra. O Atendente busca as dele, e nas lojas sem ele quem recolhe é o jogador.
 - **Three arms (45 segundos):** toda loja fica com 3 braços, até as que não têm Atendente. Cada braço dá preferência à própria loja. Ele só sai quando os outros braços dela já bastam para os pedidos, só ajuda quem tem mais pedidos que braços prontos, da mais perto para a mais longe, e volta no meio do caminho se fizer falta. Quem recebe é a loja do cliente.
 - **Money button (20 segundos):** aparece um botão grande, no espaço livre mais perto do meio da tela. Cada aperto dá um quarto da venda média da loja. Quando o jogador aperta, todas as lojas ganham. As mãos dos Atendentes param de atender e apertam também, e aí só ganha a loja dona da mão. Os clientes continuam esperando.
 - **Loja de eventos:** a janela Events, no menu principal, mostra o tempo até o próximo evento sorteado e vende os eventos por Royalties. O evento comprado começa na hora, não muda o próximo sorteio e só pode ser comprado de novo depois de uma espera, que é só dele e conta com o jogo aberto. Cada compra deixa o evento 1,5 vez mais caro. O prestígio zera os preços e as esperas.
@@ -189,17 +190,29 @@ A cada 10 a 20 minutos, com o jogo aberto, um dos quatro eventos acontece em tod
 ## Prestígio
 Leva as lojas para outro universo e recomeça tudo: lojas, dinheiro, Royalties, comidas, upgrades, skins e estatísticas. Só ficam as estrelas, as vantagens permanentes, as opções e o lugar do menu principal.
 - **Universos:** humanos, no começo, e depois orcs, máquinas e bruxas. A única diferença são os clientes. Por enquanto são 3 prestígios, e nas bruxas não há próximo.
+- **Portal:** ao confirmar o prestígio, os menus fecham, todos os eventos acabam e os clientes vão embora. Um portal abre no meio da tela e suga as lojas, uma por uma, da mais perto para a mais longe, cada uma com as comidas dela, até as caídas fora. Quando ele some, a primeira loja aparece no universo novo. Dura de 3 a 11 segundos, conforme o número de lojas, e nesse tempo o jogador não mexe em nada.
 - **Meta:** ganhar 10 milhões de Royalties no universo, contando os que já foram gastos. Cada meta é 5 vezes a anterior: 10, 50 e 250 milhões. Uma bolinha acende no menu principal quando dá para ir.
 - **Royalties:** a parte do jogador sobe 10 pontos a cada prestígio: 50%, 60%, 70% e 80%.
 - **Estrelas:** 3 no primeiro prestígio, 5 no segundo e 7 no terceiro. Passar da meta dá mais: com 4 vezes a meta, são o dobro.
-- **Vantagens permanentes**, compradas com estrelas:
+- **Tela de prestígio:** uma janela grande no meio da tela, com um céu estrelado, que abre no lugar do menu principal. Em cima ficam o universo, a meta, as estrelas e o botão de prestígio.
+- **Vantagens permanentes:** ocupam a tela como uma árvore de 14 bolhas, compradas com estrelas. No começo só estão abertas as ligadas à estrela do meio. Comprar uma bolha acende as linhas e abre as ligadas a ela. O mouse em cima mostra o que ela faz. As 14 custam 31 estrelas, e os 3 prestígios dão pelo menos 15.
 
-| Vantagem | O que faz | Preço de cada nível, em estrelas |
-|---|---|---|
-| Better business | +25% em todas as vendas e gorjetas | 1, 2, 3 e 4 |
-| Trained staff | Toda loja já vem com o Atendente. As abertas também recebem | 2 |
-| Branch store | Começa cada universo com mais uma loja, e dá uma na hora | 2 e 3 |
-| Party planner | Eventos 25% mais frequentes | 1 e 2 |
+| Bolha | O que faz | Estrelas | Abre depois de |
+|---|---|---|---|
+| Sales I | +25% em todas as vendas e gorjetas | 1 | começo |
+| Sales II | +25% em todas as vendas e gorjetas | 2 | Sales I |
+| Sales III | +25% em todas as vendas e gorjetas | 3 | Sales II |
+| Sales IV | +25% em todas as vendas e gorjetas | 4 | Sales II |
+| Tips | +3 pontos na chance de gorjeta | 2 | Sales I |
+| VIP | +2 pontos na chance de cliente VIP | 3 | Tips |
+| Events I | Eventos 25% mais frequentes | 1 | começo |
+| Events II | Eventos 25% mais frequentes | 2 | Events I |
+| Discount | Eventos 25% mais baratos na loja de eventos | 2 | Events I |
+| Branch I | Começa cada universo com mais uma loja, e dá uma na hora | 2 | começo |
+| Branch II | Começa cada universo com mais uma loja, e dá uma na hora | 3 | Branch I |
+| Staff | Toda loja já vem com o Atendente. As abertas também recebem | 2 | começo |
+| Quick hands | Atendentes 25% mais rápidos | 2 | Staff |
+| Fame | Clientes chegam 25% mais rápido | 2 | começo |
 
 - **PENDENTE:** valores finais, os outros universos e o que acontece depois do último.
 
