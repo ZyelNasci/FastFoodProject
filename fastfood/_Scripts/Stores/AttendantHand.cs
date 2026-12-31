@@ -13,6 +13,9 @@ public partial class AttendantHand : Node2D
     /// <summary>Mão fechada, para quando segura a comida. Precisa ter o tamanho da mão aberta.</summary>
     [Export] public Texture2D ClosedHand { get; private set; }
 
+    /// <summary>Ligado, é uma mão esquerda: as imagens têm o dedão na direita, e o punho fica do outro lado.</summary>
+    [Export] public bool IsLeftHand { get; private set; }
+
     /// <summary>Uma linha da manga, com 1 pixel de altura. É repetida do punho até a borda de baixo, e dá as cores do braço esticado.</summary>
     [Export] public Texture2D Sleeve { get; private set; }
 
@@ -100,6 +103,9 @@ public partial class AttendantHand : Node2D
     private Color _light;
     private Color _fill;
     private Color _shade;
+
+    // Lado do punho em relação ao meio da imagem: 1 na mão direita, -1 na esquerda
+    private float Side => IsLeftHand ? -1f : 1f;
 
     // Onde ela descansa agora
     private Vector2 HomePosition => IsCrowded ? CrowdedRestPosition : RestPosition;
@@ -256,7 +262,7 @@ public partial class AttendantHand : Node2D
     private Vector2 GetTrayGrip()
     {
         float bottom = Mathf.Max(GetBottom(_food), GetBottom(_second));
-        return new Vector2((_food.Position.X + _second.Position.X) / 2f - 1f, bottom + Tray.GetHeight() - 2f);
+        return new Vector2((_food.Position.X + _second.Position.X) / 2f - Side, bottom + Tray.GetHeight() - 2f);
     }
 
     // Altura da parte de baixo de uma comida, na posição dentro da barraca
@@ -271,8 +277,8 @@ public partial class AttendantHand : Node2D
         float halfHeight = _food.Data.Texture.GetHeight() * _food.GlobalScale.Y / _store.GlobalScale.Y / 2f;
         Vector2 center = _store.ToLocal(_food.GlobalPosition);
         return _endAngle == 0f
-            ? center + new Vector2(-1f, halfHeight - GripHeight)
-            : center + new Vector2(1f, GripHeight - halfHeight);
+            ? center + new Vector2(-Side, halfHeight - GripHeight)
+            : center + new Vector2(Side, GripHeight - halfHeight);
     }
 
     // Desenha o braço e a mão por cima
@@ -293,7 +299,7 @@ public partial class AttendantHand : Node2D
         Vector2 handSize = hand.GetSize();
 
         float wristY = tip.Y + handSize.Y - 2f;
-        float wristX = tip.X + 2f;
+        float wristX = tip.X + 2f * Side;
         float baseX = Mathf.Lerp(HomePosition.X, tip.X, BaseFollow);
         for (float y = wristY; y < BaseY; y++)
         {
@@ -311,8 +317,8 @@ public partial class AttendantHand : Node2D
     {
         Vector2 handSize = hand.GetSize();
         Vector2 back = Vector2.Down.Rotated(_angle);
-        Vector2 wrist = _tip + new Vector2(1f, handSize.Y - 4f).Rotated(_angle);
-        var start = new Vector2(HomePosition.X + 1f, BaseY - Sleeve.GetWidth() / 2f);
+        Vector2 wrist = _tip + new Vector2(Side, handSize.Y - 4f).Rotated(_angle);
+        var start = new Vector2(HomePosition.X + Side, BaseY - Sleeve.GetWidth() / 2f);
         float bend = Mathf.Clamp(start.DistanceTo(wrist) * 0.45f, 8f, 110f);
         Vector2 startBend = start + Vector2.Up * bend;
         Vector2 endBend = wrist + back * bend;

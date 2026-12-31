@@ -1,16 +1,22 @@
 using Godot;
+using System.Collections.Generic;
+using System.Linq;
 
-// Autoload. Mantém a janela transparente, sem borda e do tamanho da tela.
+// Autoload. Mantém a janela transparente, sem borda e cobrindo todos os monitores, para as barracas poderem ir de um para o outro.
 // Depende de Project Settings > Display > Window: Transparent e Always on Top ligados
 public partial class WindowManager : Node
 {
     private const string AlwaysOnTopKey = "always_on_top";
 
+    // Tempo entre uma conferida e outra nos monitores, em segundos
+    private const double ScreenCheckInterval = 1.0;
+
     // Diz se a janela fica na frente dos outros programas
     public bool IsAlwaysOnTop { get; private set; }
 
     private SaveManager _save;
-    private int _lastScreen = -1;
+    private List<Rect2I> _screens = new();
+    private double _screenCheck;
     private bool _wasMinimized;
     private WindowKeeper _keeper;
 
@@ -18,22 +24,20 @@ public partial class WindowManager : Node
     public override void _Ready()
     {
         GetViewport().TransparentBg = true;
-        DisplayServer.WindowSetMode(DisplayServer.WindowMode.Maximized);
+        DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);
         DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.Borderless, true);
         DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.ResizeDisabled, true);
 
+        CheckScreens();
         _keeper = new WindowKeeper();
         _save = GetNode<SaveManager>("/root/SaveManager");
         ApplyAlwaysOnTop(_save.Data.GetValue(SaveManager.SettingsSection, AlwaysOnTopKey, true).AsBool());
-
-        GetViewport().SizeChanged += RefreshTransparency;
     }
 
     // Percebe quando a janela volta da barra de tarefas, como depois do Windows + D
     public override void _Process(double delta)
     {
-        // O Godot volta com o tamanho da tela inteira, mas a janela não cobre a barra de tarefas. O desenho ficaria
-        // fora do lugar do clique, e nada responderia ao mouse
+        // O Godot pode voltar com outro tamanho. O desenho ficaria fora do lugar do clique, e nada responderia ao mouse
         bool isMinimized = DisplayServer.WindowGetMode() == DisplayServer.WindowMode.Minimized;
         if (_wasMinimized && !isMinimized)
             ResetBorder();
@@ -43,6 +47,12 @@ public partial class WindowManager : Node
             _keeper.Check();
 
         _wasMinimized = isMinimized;
+
+        _screenCheck -= delta;
+        if (_screenCheck > 0 || isMinimized) return;
+
+        _screenCheck = ScreenCheckInterval;
+        CheckScreens();
     }
 
     // Liga ou desliga a janela sempre no topo e salva a escolha
@@ -64,22 +74,35 @@ public partial class WindowManager : Node
         ResetBorder();
     }
 
-    // Refaz a borda quando a janela troca de monitor, para ela não perder a transparência
-    private void RefreshTransparency()
+    // Percebe quando os monitores mudam e ajusta a janela a eles
+    private void CheckScreens()
     {
-        // Ligar e desligar a borda muda o tamanho da janela e emite SizeChanged de novo (até depois que o método termina).
-        // Atualizar só quando o monitor muda evita um ciclo sem fim
-        int screen = DisplayServer.WindowGetCurrentScreen();
-        if (screen == _lastScreen) return;
+        List<Rect2I> screens = DesktopArea.FindScreens();
+        if (screens.Count == 0 || screens.SequenceEqual(_screens)) return;
 
-        _lastScreen = screen;
+        _screens = screens;
         ResetBorder();
+
+        // O 0, 0 do jogo fica no canto do monitor principal, e não no da janela
+        Vector2 scale = DesktopArea.GetWindowScale();
+        Vector2I origin = _screens[0].Position;
+        GetWindow().CanvasTransform = new Transform2D(0f, ((origin - GetWindowArea().Position) / scale).Round());
+        Screens.Set(_screens.Select(screen => new Rect2(((screen.Position - origin) / scale).Round(), (screen.Size / scale).Floor())).ToList());
     }
 
-    // Põe e tira a borda, para o Windows e o Godot concordarem de novo sobre o tamanho e a transparência da janela
-    private static void ResetBorder()
+    // Área que cobre todos os monitores
+    private Rect2I GetWindowArea()
+    {
+        return _screens.Aggregate((a, b) => a.Merge(b));
+    }
+
+    // Põe e tira a borda, para o Windows e o Godot concordarem de novo sobre a transparência da janela, e põe ela no lugar
+    private void ResetBorder()
     {
         DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.Borderless, false);
         DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.Borderless, true);
+        if (_screens.Count == 0) return;
+
+        DesktopArea.PlaceWindow(GetWindowArea());
     }
 }

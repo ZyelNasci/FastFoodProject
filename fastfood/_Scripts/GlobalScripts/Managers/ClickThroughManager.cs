@@ -29,8 +29,7 @@ public partial class ClickThroughManager : Node
         get
         {
             Window window = GetWindow();
-            Vector2 mouse = DisplayServer.MouseGetPosition() - window.Position;
-            return (window.GetFinalTransform() * window.CanvasTransform).AffineInverse() * mouse;
+            return (window.GetFinalTransform() * window.CanvasTransform).AffineInverse() * DesktopArea.GetMouseInWindow();
         }
     }
 

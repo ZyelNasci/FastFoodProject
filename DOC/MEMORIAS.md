@@ -3,6 +3,31 @@
 Registro de decisões e combinados. Mais recente no topo.
 
 ## 2026-12-31
+- Combinado: a soma das estrelas de todos os prestígios é exatamente o preço da árvore. O jogador só tem todas as vantagens no último prestígio.
+- Decidido pelo Claude: passar da meta não dá mais estrelas, porque a conta não fecharia. As estrelas são calculadas pelos prestígios feitos, e não guardadas, então um save antigo também termina certo.
+- Decidido pelo Claude: a árvore passou de 67 para 100 estrelas. As vantagens do fim ficaram mais caras, e cada prestígio dá mais estrelas que o anterior, como no Cookie Clicker.
+- Combinado: balanceamento novo, com base numa pesquisa sobre a progressão do Cookie Clicker.
+- Descoberto: na simulação dos números antigos, os 6 primeiros prestígios levavam uns 50 minutos cada, o nono, 8 horas, e o décimo, 24. O jogador já tinha a árvore inteira no oitavo.
+- Decidido pelo Claude: cada prestígio tem a sua meta, de 150 milhões a 6 trilhões, no lugar de 6 vezes a anterior. O tempo sobe aos poucos. Na simulação, os 10 levam umas 75 horas para um jogador comum e 44 para quem compra sempre o melhor.
+- Descoberto: com os preços novos, deixar tudo no nível 100 nas 10 lojas passou de umas 950 para quase 9.000 horas. Zyel preferiu testar assim antes de mudar.
+- Decidido pelo Claude: os upgrades sobem 3 pontos a mais por nível, 23% ou 28%, as comidas, 18%, e cada loja nova custa 7 vezes a anterior. Antes, os upgrades chegavam ao máximo no fim do jogo e não sobrava o que comprar.
+- Combinado: as setas da árvore do prestígio são botões que movem ela.
+- Combinado: as lojas podem ir para os outros monitores.
+- Decidido pelo Claude: a janela do jogo cobre todos os monitores, menos a barra de tarefas. Vale também para os menus e os grupos. Solta entre dois monitores, a janela vai inteira para o que tem mais dela, e se for grande demais para ele, diminui.
+- Decidido pelo Claude: se um monitor for desligado, as janelas dele voltam para o mais perto. Os avisos de evento, o Botão de dinheiro e o portal do prestígio aparecem no monitor principal.
+- Combinado: a árvore do prestígio tem um nível de zoom out.
+- Decidido pelo Claude: o zoom out é na roda do mouse ou na lupa do canto, mostra a árvore inteira e volta ao normal do mesmo jeito.
+- Combinado: a árvore do prestígio é mais espalhada e se arrasta com o mouse. Substitui a árvore que cabia inteira na tela.
+- Decidido pelo Claude: as bolhas continuam do mesmo tamanho. Setas amarelas mostram para que lado há mais, e a árvore abre sempre na estrela do meio.
+- Combinado: as barras de rolagem têm a cara do jogo.
+- Decidido pelo Claude: a alça é vermelha, como as barras das janelas, e os botões de seta são bege. Vale para todas as listas.
+- Combinado: a luz de cada universo vem só de baixo para cima e quase não pega a parte de cima, para manter o fundo original. Substitui a cor na parede inteira e a luz que vinha do teto.
+- Decidido pelo Claude: a luz sobe até 60% da parede, e a cor que tingia a parede inteira saiu do jogo.
+- Combinado: o cyberpunk tem estática de TV no lugar das partículas. Se não agradar, fica sem nada.
+- Combinado: há três níveis de vantagem no prestígio que aumentam o quanto o gerente rende.
+- Decidido pelo Claude: elas se chamam Leadership I, II e III, somam 10 pontos cada, até 40%, e custam 3, 4 e 5 estrelas. Abrem depois do Manager I. Algumas bolhas da direita mudaram de lugar para elas caberem.
+- Combinado: a segunda mão do Atendente é uma mão esquerda, com o dedão virado para o outro lado.
+- Decidido pelo Claude: o braço esquerdo do Três braços também usa a mão esquerda.
 - Combinado: comidas novas: Farofa, Queijos e Legumes gratinados nos acompanhamentos, e Margarita nas bebidas.
 - Combinado: os combos são receitas secretas que dão 25% a mais. O jogador descobre ao montar, e a tela de Receitas mostra o nome, a descrição e as 3 comidas. As que faltam ficam apagadas.
 - Decidido pelo Claude: são 20 receitas, montadas a partir de uma pesquisa de combinações reais. Os sabores de refrigerante e alguns sucos foram escolhidos sem fonte, para variar.

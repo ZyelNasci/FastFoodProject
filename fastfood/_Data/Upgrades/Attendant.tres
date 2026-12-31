@@ -16,4 +16,4 @@ MaxLevel = 100
 Order = -1
 BasePrice = 1000
 SecondLevelPrice = 150
-PriceMultiplier = 1.2
+PriceMultiplier = 1.23

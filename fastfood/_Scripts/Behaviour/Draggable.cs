@@ -80,12 +80,12 @@ public partial class Draggable : Area2D
         EmitSignal(SignalName.DragEnded);
     }
 
-    // Move o objeto até a posição pedida, sem deixar ele sair da tela
+    // Move o objeto até a posição pedida, sem deixar ele sair da tela. Na mão, ele passa de um monitor para o outro
     public virtual void DragTo(Vector2 target)
     {
-        Vector2 screenSize = GetViewportRect().Size;
-        Vector2 min = HalfSize;
-        Vector2 max = (screenSize - HalfSize).Max(min);
+        Rect2 screen = IsDragging ? Screens.All : Screens.At(target);
+        Vector2 min = screen.Position + HalfSize;
+        Vector2 max = (screen.End - HalfSize).Max(min);
 
         GlobalPosition = target.Clamp(min, max);
     }

@@ -94,7 +94,7 @@ public partial class PrestigePortal : Node2D
         GetViewport().GuiDisableInput = true;
         CloseEverything();
 
-        Position = GetViewportRect().GetCenter().Round();
+        Position = Screens.Main.GetCenter().Round();
         _waiting.AddRange(GetTree().GetNodesInGroup(FoodStore.GroupName).OfType<FoodStore>()
             .OrderBy(store => store.VisibleRect.GetCenter().DistanceTo(Position)));
         foreach (FoodStore store in _waiting)
@@ -143,7 +143,7 @@ public partial class PrestigePortal : Node2D
         foreach (FoodStore store in _waiting)
             store.Freeze();
 
-        int scale = Mathf.Max(Mathf.FloorToInt(GetViewportRect().Size.Y * ScreenShare / _sprite.Texture.GetHeight()), 1);
+        int scale = Mathf.Max(Mathf.FloorToInt(Screens.Main.Size.Y * ScreenShare / _sprite.Texture.GetHeight()), 1);
         Scale = Vector2.One * scale;
         Show();
         SetProcess(true);

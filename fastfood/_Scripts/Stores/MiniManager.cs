@@ -8,8 +8,8 @@ public partial class MiniManager : Node2D
     // Grupo com todos os mini gerentes da cena
     public const string GroupName = "MiniManagers";
 
-    /// <summary>Quanto cada venda da barraca rende a mais com ele no balcão: 0,1 é 10%.</summary>
-    [Export(PropertyHint.Range, "0,1,0.01,or_greater")] public float SaleBonus { get; private set; } = 0.1f;
+    /// <summary>Quanto cada venda da barraca rende a mais com ele no balcão, sem as vantagens do prestígio: 0,1 é 10%.</summary>
+    [Export(PropertyHint.Range, "0,1,0.01,or_greater")] public float BaseSaleBonus { get; private set; } = 0.1f;
 
     /// <summary>Tempo mínimo em cada barraca, em segundos.</summary>
     [Export(PropertyHint.Range, "1,600,1,or_greater")] public float MinStay { get; private set; } = 25f;
@@ -62,6 +62,9 @@ public partial class MiniManager : Node2D
     // Camada de desenho no pulo, na frente das barracas
     private const int JumpZIndex = 20;
 
+    // Quanto ele rende agora, com as vantagens Leadership
+    public float SaleBonus => BaseSaleBonus + _prestige.GetBonus(PerkType.ManagerIncome);
+
     // Barraca onde ele está ou para onde está pulando
     public FoodStore Store { get; private set; }
 
@@ -88,6 +91,7 @@ public partial class MiniManager : Node2D
 
     private Sprite2D _sprite;
     private GameEventManager _events;
+    private PrestigeManager _prestige;
     private State _state;
     private double _tossDelay;
     private Vector2 _fallCenter;
@@ -111,6 +115,7 @@ public partial class MiniManager : Node2D
         _sprite = GetNode<Sprite2D>("Sprite2D");
         Juice.Of(_sprite).Pivot = Vector2.Zero;
         _events = GameEventManager.Find(GetTree());
+        _prestige = GetNode<PrestigeManager>("/root/PrestigeManager");
         AddToGroup(GroupName);
         DrawTossDelay();
     }
@@ -226,7 +231,7 @@ public partial class MiniManager : Node2D
     // Altura do meio do corpo com ele deitado no fim da tela
     private float GetGroundY()
     {
-        return GetViewportRect().Size.Y - HalfSize.Y;
+        return Screens.At(new Vector2(GroundX, _jumpStart.Y)).End.Y - HalfSize.Y;
     }
 
     // Sai do balcão para o ar, na frente das barracas
@@ -256,7 +261,7 @@ public partial class MiniManager : Node2D
         if (_state == State.Fallen)
         {
             Rotation = 0f;
-            GlobalPosition = new Vector2(_fallCenter.X, GetViewportRect().Size.Y);
+            GlobalPosition = new Vector2(_fallCenter.X, _fallCenter.Y + HalfSize.Y);
         }
 
         Store = store;

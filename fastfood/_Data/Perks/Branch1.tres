@@ -11,4 +11,4 @@ Icon = ExtResource("2_icon")
 Type = 2
 Bonus = 1.0
 Cost = 2
-Position = Vector2(80, -10)
+Position = Vector2(95, -28)

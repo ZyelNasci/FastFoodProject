@@ -57,8 +57,11 @@ public partial class FallBehaviour : Node
     private bool _isFalling = true;
     private bool _isSliding;
 
+    // Monitor onde o objeto está
+    private Rect2 Screen => Screens.At(_body.GlobalPosition);
+
     // Altura do objeto encostado no fim da tela
-    private float BottomLimit => _body.GetViewportRect().Size.Y - _body.HalfSize.Y;
+    private float BottomLimit => Screen.End.Y - _body.HalfSize.Y;
 
     // Guarda o objeto pai e passa a acompanhar o arrasto dele
     public override void _Ready()
@@ -189,7 +192,7 @@ public partial class FallBehaviour : Node
 
         float y = _body.GlobalPosition.Y;
         float distance = Speed * step;
-        float topLimit = _body.HalfSize.Y;
+        float topLimit = Screen.Position.Y + _body.HalfSize.Y;
         if (TargetX == null && Speed < 0f && y + distance < topLimit)
         {
             MoveTo(topLimit);
@@ -247,8 +250,9 @@ public partial class FallBehaviour : Node
     // Anda para o lado e quica nas laterais da tela
     private void MoveSide(float distance)
     {
-        float min = _body.HalfSize.X;
-        float max = Mathf.Max(_body.GetViewportRect().Size.X - min, min);
+        Rect2 screen = Screen;
+        float min = screen.Position.X + _body.HalfSize.X;
+        float max = Mathf.Max(screen.End.X - _body.HalfSize.X, min);
         float x = _body.GlobalPosition.X + distance;
         if (x < min && SideSpeed < 0f || x > max && SideSpeed > 0f)
         {

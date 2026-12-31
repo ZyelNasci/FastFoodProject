@@ -7,6 +7,16 @@
 [ext_resource type="Texture2D" path="res://_Sprites/UI/BuyHover.png" id="buy_Hover"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/BuyPressed.png" id="buy_Pressed"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/BuyDisabled.png" id="buy_Disabled"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ScrollTrack.png" id="scroll_Track"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ScrollGrabber.png" id="scroll_Grabber"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ScrollGrabberHover.png" id="scroll_GrabberHover"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ScrollGrabberPressed.png" id="scroll_GrabberPressed"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ScrollUp.png" id="scroll_Up"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ScrollUpHover.png" id="scroll_UpHover"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ScrollUpPressed.png" id="scroll_UpPressed"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ScrollDown.png" id="scroll_Down"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ScrollDownHover.png" id="scroll_DownHover"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ScrollDownPressed.png" id="scroll_DownPressed"]
 
 [sub_resource type="StyleBoxTexture" id="Panel"]
 content_margin_left = 3.0
@@ -147,6 +157,50 @@ content_margin_bottom = 2.0
 bg_color = Color(0.753, 0.486, 0.267, 1)
 anti_aliasing = false
 
+[sub_resource type="StyleBoxTexture" id="ScrollTrack"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("scroll_Track")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="ScrollGrabber"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("scroll_Grabber")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="ScrollGrabberHover"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("scroll_GrabberHover")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="ScrollGrabberPressed"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("scroll_GrabberPressed")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
 [resource]
 default_font = ExtResource("9_font")
 default_font_size = 10
@@ -160,6 +214,17 @@ Button/styles/normal = SubResource("ItemNormal")
 Button/styles/pressed = SubResource("ItemHover")
 Label/colors/font_color = Color(0.95, 0.85, 0.66, 1)
 PanelContainer/styles/panel = SubResource("Panel")
+VScrollBar/icons/decrement = ExtResource("scroll_Up")
+VScrollBar/icons/decrement_highlight = ExtResource("scroll_UpHover")
+VScrollBar/icons/decrement_pressed = ExtResource("scroll_UpPressed")
+VScrollBar/icons/increment = ExtResource("scroll_Down")
+VScrollBar/icons/increment_highlight = ExtResource("scroll_DownHover")
+VScrollBar/icons/increment_pressed = ExtResource("scroll_DownPressed")
+VScrollBar/styles/grabber = SubResource("ScrollGrabber")
+VScrollBar/styles/grabber_highlight = SubResource("ScrollGrabberHover")
+VScrollBar/styles/grabber_pressed = SubResource("ScrollGrabberPressed")
+VScrollBar/styles/scroll = SubResource("ScrollTrack")
+VScrollBar/styles/scroll_focus = SubResource("ScrollTrack")
 BuyButton/base_type = &"Button"
 BuyButton/colors/font_color = Color(0.05, 0.17, 0.05, 1)
 BuyButton/colors/font_hover_color = Color(0.05, 0.17, 0.05, 1)

@@ -27,8 +27,8 @@ public partial class PerkBubble : PixelButton
     private Label _name;
     private Label _price;
 
-    // Recebe a vantagem e vai para o lugar dela na árvore
-    public void Setup(PrestigeManager prestige, PerkData perk)
+    // Recebe a vantagem e vai para o lugar dela na árvore. O view é a área que arrasta a árvore
+    public void Setup(PrestigeManager prestige, PerkData perk, PanView view)
     {
         _prestige = prestige;
         Perk = perk;
@@ -38,7 +38,12 @@ public partial class PerkBubble : PixelButton
         _icon.Texture = perk.Icon;
         _name.Text = perk.DisplayName;
         Position = perk.Position - (Size / 2f).Floor();
-        Pressed += () => _prestige.TryBuy(Perk);
+        Pressed += () =>
+        {
+            // Quem arrasta a árvore pegando na bolha não está comprando
+            if (!view.WasDragged)
+                _prestige.TryBuy(Perk);
+        };
         InfoBalloon.Attach(this, GetInfo);
         Refresh();
     }

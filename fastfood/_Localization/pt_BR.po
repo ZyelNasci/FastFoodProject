@@ -454,8 +454,8 @@ msgstr "Suas lojas e seu\ndinheiro voltam ao zero."
 msgid "Yes, go"
 msgstr "Sim, ir"
 
-msgid "Your stores move to another universe, with new customers, and start from zero. Earn more Royalties than the goal to receive more stars."
-msgstr "Suas lojas vão para outro universo, com outros clientes, e recomeçam do zero. Ganhe mais Royalties que a meta para receber mais estrelas."
+msgid "Your stores move to another universe, with new customers, and start from zero. Every prestige gives stars, and all of them together unlock the whole tree."
+msgstr "Suas lojas vão para outro universo, com outros clientes, e recomeçam do zero. Cada prestígio dá estrelas, e todos juntos liberam a árvore inteira."
 
 msgid "Kept in every universe"
 msgstr "Vale em todos os universos"
@@ -1106,3 +1106,21 @@ msgstr "Gerente III"
 
 msgid "Now there are 3 mini managers, each in a store."
 msgstr "Agora são 3 mini gerentes, cada um em uma loja."
+
+msgid "Leadership I"
+msgstr "Liderança I"
+
+msgid "Mini managers pay more: 20% on every sale of the store they are in."
+msgstr "Os mini gerentes rendem mais: 20% em cada venda da loja em que estão."
+
+msgid "Leadership II"
+msgstr "Liderança II"
+
+msgid "Mini managers pay more: 30% on every sale of the store they are in."
+msgstr "Os mini gerentes rendem mais: 30% em cada venda da loja em que estão."
+
+msgid "Leadership III"
+msgstr "Liderança III"
+
+msgid "Mini managers pay more: 40% on every sale of the store they are in."
+msgstr "Os mini gerentes rendem mais: 40% em cada venda da loja em que estão."

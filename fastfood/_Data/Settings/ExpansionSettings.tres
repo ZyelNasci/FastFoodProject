@@ -6,5 +6,5 @@
 script = ExtResource("1_script")
 RoyaltyRate = 0.5
 FirstPrice = 1000
-PriceMultiplier = 5.0
+PriceMultiplier = 7.0
 MaxStores = 10

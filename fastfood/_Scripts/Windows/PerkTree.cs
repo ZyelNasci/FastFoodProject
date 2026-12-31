@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 // Árvore de vantagens permanentes: cria uma bolha para cada uma, desenha as linhas entre elas e faz as linhas acenderem na compra.
+// Ela é maior que a tela de prestígio: fica dentro de um PanView, que se arrasta com o mouse
 // O meio do começo da árvore fica no nó Start
 public partial class PerkTree : Control
 {
@@ -14,7 +15,11 @@ public partial class PerkTree : Control
     private const float GrowTime = 0.45f;
 
     // Estrelas que piscam no fundo
-    private const int TwinkleCount = 40;
+    private const int TwinkleCount = 110;
+
+    // Espaço em volta das bolhas, do meio delas até o fim da área que dá para ver, em pixels. Embaixo cabem o nome e o preço
+    private static readonly Vector2 TopLeftMargin = new(56f, 52f);
+    private static readonly Vector2 BottomRightMargin = new(56f, 56f);
 
     private static readonly Color OwnedColor = new("ffd23f");
     private static readonly Color OwnedLight = new("fff6c8");
@@ -24,15 +29,13 @@ public partial class PerkTree : Control
     /// <summary>Cena usada para criar cada bolha.</summary>
     [Export] public PackedScene BubbleScene { get; private set; }
 
-    /// <summary>Área em que as estrelas do fundo piscam.</summary>
-    [Export] public Rect2 SkyArea { get; private set; } = new(-232f, -100f, 464f, 254f);
-
     private readonly List<PerkBubble> _bubbles = new();
 
     // Quanto da linha até cada bolha recém-aberta já acendeu, de 0 a 1
     private readonly Dictionary<PerkData, float> _growing = new();
     private readonly List<(Vector2 Position, float Phase)> _twinkles = new();
     private PrestigeManager _prestige;
+    private PanView _view;
     private float _time;
 
     private Vector2 StartPosition => GetNode<Node2D>("Start").Position;
@@ -41,19 +44,22 @@ public partial class PerkTree : Control
     public override void _Ready()
     {
         _prestige = GetNode<PrestigeManager>("/root/PrestigeManager");
+        _view = GetParent<PanView>();
         foreach (PerkData perk in GetNode<ContentCatalog>("/root/ContentCatalog").Perks)
         {
             var bubble = BubbleScene.Instantiate<PerkBubble>();
             bubble.Name = perk.Id;
             AddChild(bubble);
-            bubble.Setup(_prestige, perk);
+            bubble.Setup(_prestige, perk, _view);
             _bubbles.Add(bubble);
         }
 
+        Rect2 sky = GetArea();
+        _view.ContentArea = sky;
         for (int i = 0; i < TwinkleCount; i++)
         {
-            var place = new Vector2((float)GD.RandRange(0.0, SkyArea.Size.X), (float)GD.RandRange(0.0, SkyArea.Size.Y));
-            _twinkles.Add(((SkyArea.Position + place).Round(), GD.Randf() * Mathf.Tau));
+            var place = new Vector2((float)GD.RandRange(0.0, sky.Size.X), (float)GD.RandRange(0.0, sky.Size.Y));
+            _twinkles.Add(((sky.Position + place).Round(), GD.Randf() * Mathf.Tau));
         }
 
         _prestige.PerkBought += OnPerkBought;
@@ -81,6 +87,16 @@ public partial class PerkTree : Control
         QueueRedraw();
     }
 
+    // Área que junta todas as bolhas, com o espaço em volta
+    private Rect2 GetArea()
+    {
+        var area = new Rect2(StartPosition, Vector2.Zero);
+        foreach (PerkBubble bubble in _bubbles)
+            area = area.Expand(bubble.Perk.Position);
+
+        return new Rect2(area.Position - TopLeftMargin, area.Size + TopLeftMargin + BottomRightMargin);
+    }
+
     // Atualiza as bolhas. As que uma linha ainda está abrindo esperam ela chegar
     public void Refresh()
     {
@@ -88,9 +104,10 @@ public partial class PerkTree : Control
             bubble.Refresh();
     }
 
-    // Faz todas as bolhas aparecerem, das mais perto do começo para as mais longe
+    // Volta para o meio da árvore e faz todas as bolhas aparecerem, das mais perto do começo para as mais longe
     public void PlayOpening()
     {
+        _view.CenterOn(StartPosition);
         _growing.Clear();
         Refresh();
         foreach (PerkBubble bubble in _bubbles)

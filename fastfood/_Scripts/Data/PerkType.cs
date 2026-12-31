@@ -13,5 +13,6 @@ public enum PerkType
     RepeatOrder,
     EventCooldown,
     SecondHand,
-    Manager
+    Manager,
+    ManagerIncome
 }

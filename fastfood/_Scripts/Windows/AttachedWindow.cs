@@ -83,6 +83,9 @@ public abstract partial class AttachedWindow : PopupWindow
             FollowHost();
     }
 
+    // Colada, passa de um monitor para o outro junto com o host
+    public override bool CanCrossScreens => base.CanCrossScreens || Host is { CanCrossScreens: true };
+
     // Fecha e descola do host. No lugar dele, faz ele aparecer de novo
     public override void Close()
     {
@@ -108,6 +111,13 @@ public abstract partial class AttachedWindow : PopupWindow
             Host.DragTo(target - _dragOffset);
         else
             base.DragTo(target);
+    }
+
+    // Ao soltar, o host é que se encaixa no monitor, e leva esta junto
+    public override void StopDragging()
+    {
+        base.StopDragging();
+        Host?.SettleOnScreen();
     }
 
     // Diz se dá para mudar de tamanho. Quem muda é o host, que leva esta junto
@@ -251,7 +261,7 @@ public abstract partial class AttachedWindow : PopupWindow
     {
         // A medida é sempre a de quando ela fica ao lado, mesmo que agora seja um painel
         Rect2 area = GetSideRect(side);
-        if (!new Rect2(Vector2.Zero, GetViewportRect().Size).Encloses(area)) return false;
+        if (!Screens.At(Host.VisibleRect).Encloses(area)) return false;
 
         return !GetParent().GetChildren().OfType<FloatingWindow>()
             .Any(window => window != this && window != Host && window.IsOpen && window.VisibleRect.Intersects(area));
