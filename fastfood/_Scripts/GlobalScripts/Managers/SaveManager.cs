@@ -80,11 +80,11 @@ public partial class SaveManager : Node
         GetTree().ReloadCurrentScene();
     }
 
-    // Apaga as barracas e o dinheiro, mas mantém as preferências e o que é do prestígio, e recomeça a cena
+    // Apaga as barracas e o dinheiro, mas mantém as preferências, as conquistas, as receitas e o que é do prestígio, e recomeça a cena
     public void StartNewRun()
     {
         Saving?.Invoke(Data);
-        Erase(SettingsSection, PrestigeManager.Section, MainMenuSection);
+        Erase(SettingsSection, PrestigeManager.Section, AchievementManager.Section, RecipeManager.Section, MainMenuSection);
         EmitSignal(SignalName.RunRestarted);
         GetTree().ReloadCurrentScene();
     }

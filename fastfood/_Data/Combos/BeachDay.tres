@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ComboData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/ComboData.cs" id="1_script"]
+[ext_resource type="Script" path="res://_Scripts/Data/FoodData.cs" id="2_food"]
+[ext_resource type="Resource" path="res://_Data/Foods/ChickenBucket.tres" id="ChickenBucket"]
+[ext_resource type="Resource" path="res://_Data/Foods/Farofa.tres" id="Farofa"]
+[ext_resource type="Resource" path="res://_Data/Foods/JuicePineapple.tres" id="JuicePineapple"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Beach day"
+Details = "Chicken and farofa on the sand."
+Foods = Array[ExtResource("2_food")]([ExtResource("ChickenBucket"), ExtResource("Farofa"), ExtResource("JuicePineapple")])
+Bonus = 0.25

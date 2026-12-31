@@ -53,8 +53,7 @@ public partial class CustomerAppearance : Node2D
     {
         Color hairColor = Pick(Data.HairColors, Colors.White);
 
-        GetNode<Sprite2D>("Body").Texture = Data.Body;
-        GetNode<Sprite2D>("Body").SelfModulate = Pick(Data.SkinTones, Colors.White);
+        SetLayer("Body", Data.Bodies, 1f, Pick(Data.SkinTones, Colors.White));
         SetLayer("Face", Data.Faces, 1f, Colors.White);
         SetLayer("Clothes", Data.Clothes, 1f, Pick(Data.ClothesColors, Colors.White));
         SetLayer("ClothesDetail", Data.ClothesDetails, Data.ClothesDetailChance, Pick(Data.ClothesColors, Colors.White));

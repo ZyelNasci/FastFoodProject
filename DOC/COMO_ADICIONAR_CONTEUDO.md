@@ -17,7 +17,7 @@ Nada disto precisa de código. Os caminhos são a partir da pasta `fastfood`.
    - Se o primeiro nível for diferente dos outros, como no Atendente, use `SecondLevelPrice` para o preço a partir do segundo e `LevelDescription` para o texto.
 3. Em `Details`, escreva a explicação completa, em inglês. Ela aparece no balão com o mouse em cima e também precisa de tradução.
 4. Um efeito que ainda não existe precisa de código: adicione em `_Scripts/Data/UpgradeType.cs` e use com `Upgrades.GetBonus`.
-- O tempo entre as entregas do Atendente fica no nó `Attendant` da `_Prefabs/StoreFood.tscn`.
+- O tempo entre as entregas do Atendente fica no nó `Attendant` da `_Prefabs/StoreFood.tscn`, e o da segunda mão, no `SecondAttendant`.
 
 ## Skin nova
 1. Faça um PNG de 148 x 211, do tamanho da janela:
@@ -35,21 +35,36 @@ Os clientes são sorteados. As peças e cores de cada universo ficam em um arqui
   1. Faça um PNG de 240 x 94: 4 quadros de 60 x 94 lado a lado, alinhados com `_Sprites/Customers/Body.png`.
   2. Corpo, cabelo, barba, chapéu, roupa e estampa vão em tons de cinza, porque o jogo aplica a cor. Rosto e óculos vão na cor final.
   3. Ponha na pasta certa em `_Sprites/Customers` e adicione na lista do arquivo do universo.
+- **Mais de um corpo:** ponha vários em `Bodies`, e o jogo sorteia um. É assim que as pessoas animais têm gato, cachorro, coelho, urso e porco. Um bicho novo é só mais um corpo, com orelhas e focinho.
 - As chances de ter cabelo, barba, óculos, chapéu e estampa ficam no mesmo arquivo.
 
 ## Universos e prestígio
 - **Mudar a ordem:** em `_Data/Settings/PrestigeSettings.tres`, arraste os itens da lista `Universes`. O primeiro é o do começo do jogo, e cada prestígio leva ao seguinte. O número de prestígios é o tamanho da lista menos 1.
 - **Universo novo:**
   1. Em `_Data/Customers`, crie um Resource do tipo `CustomerAppearanceData` com as peças e as cores. Dá para usar peças de outros universos.
-  2. Em `_Data/Universes`, crie um Resource do tipo `UniverseData` com o nome e essa aparência.
-  3. Ponha ele na lista `Universes` e traduza o nome.
+  2. Em `_Data/Universes`, crie um Resource do tipo `UniverseData` com o nome, essa aparência e o planeta. A imagem do planeta fica em `_Sprites/Planets`: a volta inteira dele em 48 quadros de 60x60 pixels, em 8 colunas e 6 linhas.
+  3. No mesmo arquivo, a parte `Mood` é o clima dentro das lojas: a cor da parede (`WallTint`), a luz (`LightColor`, e a transparência é a força) e as partículas (`Mote...`: quantas, desenho, cores, direção). Sem mexer nela, o universo fica sem efeito. Um desenho novo de partícula entra em `_Scripts/Effects/PixelShape.cs` e `PixelShapes.cs`.
+  4. Ponha ele na lista `Universes` e traduza o nome.
 - **Metas, Royalties e estrelas:** ficam no mesmo `PrestigeSettings.tres`.
-- **Vantagem permanente nova:** em `_Data/Perks`, crie um Resource do tipo `PerkData`. Ela vira uma bolha sozinha na tela de prestígio. `Cost` é o preço, em estrelas, e `Bonus`, o quanto ela soma. `Position` é o lugar da bolha, contando do meio da tela: `x` vai de -205 a 205 e `y`, de -106 a 108, para caber com o nome. `Parents` são as bolhas ligadas a ela, e comprar qualquer uma delas a abre. Vazio, ela fica ligada à estrela do meio. O nome do arquivo vai para o save, então não mude depois de lançar. Traduza o nome e o `Details`. Um efeito que ainda não existe precisa de código: adicione em `_Scripts/Data/PerkType.cs` e use com `PrestigeManager.GetBonus`.
+- **Vantagem permanente nova:** em `_Data/Perks`, crie um Resource do tipo `PerkData`. Ela vira uma bolha sozinha na tela de prestígio. `Cost` é o preço, em estrelas, e `Bonus`, o quanto ela soma. `Position` é o lugar da bolha, contando do meio da árvore: `x` vai de -205 a 192 e `y`, de -106 a 108, para caber com o nome. `Parents` são as bolhas ligadas a ela, e comprar qualquer uma delas a abre. Vazio, ela fica ligada à estrela do meio. O nome do arquivo vai para o save, então não mude depois de lançar. Traduza o nome e o `Details`. Um efeito que ainda não existe precisa de código: adicione em `_Scripts/Data/PerkType.cs` e use com `PrestigeManager.GetBonus`.
+- **Mini gerente:** quanto ele rende, quanto tempo fica em cada loja e as velocidades ficam em `_Prefabs/MiniManager.tscn`. A imagem é `_Sprites/Placeholder/Attendant/MiniManager.png`, com 4 quadros: parado, dois passos e o pulo. Cada vantagem do tipo `Manager` cria mais um.
 
+- **Pedidos repetidos:** a chance fica em `RepeatChance`, no `_Data/Settings/StoreSettings.tres`. Cada bolha do tipo `RepeatOrder` soma mais uma vez ao máximo. Os desenhos de "2x" e "3x" ficam lado a lado em `_Sprites/UI/OrderCounts.png`. Para um "4x", aumente a imagem e o `CountFrames`, no nó `SpeechBubble` da `_Prefabs/customer.tscn`.
+- **Tamanho em que as telas de prestígio e de conquistas abrem:** `OpeningSize`, na `_Prefabs/PrestigeWindow.tscn` e na `_Prefabs/AchievementsWindow.tscn`. Conta do zero: 1 é o segundo tamanho.
 - **Portal do prestígio:** o tempo de cada loja (`PullDuration`) e o máximo para todas (`MaxTotalTime`) ficam na `_Prefabs/PrestigePortal.tscn`. A imagem é a `_Sprites/UI/Portal.png`, com 12 quadros lado a lado, e os sons são `Portal`, `Suck` e `PortalClose`.
 
 ## Combo novo
-Em `_Data/Combos`, crie um Resource do tipo `ComboData` com o nome, as comidas, uma de cada categoria, e o bônus: 0,2 é 20%. Ele aparece sozinho no balão das comidas. Traduza o nome.
+Em `_Data/Combos`, crie um Resource do tipo `ComboData` com o nome, as comidas, uma de cada categoria, uma frase curta, que caiba em duas linhas do cardápio, e o bônus: 0,25 é 25%. Ele aparece sozinho na tela de Receitas, escondido até o jogador descobrir. Traduza o nome e a frase. Não mude o nome do arquivo depois, porque o save guarda as receitas descobertas por ele.
+
+## Conquista nova
+Em `_Data/Achievements`, crie um Resource do tipo `AchievementData`. Ela ganha um nicho sozinha na estante de conquistas. Com mais de 50, a estante ganha rolagem.
+- `Type` é o que ela conta, e `Goal`, a meta. No `Details`, o `{0}` vira a meta, então as do mesmo tipo usam a mesma tradução.
+- `Icon` tem 24x24 pixels e fica em `_Sprites/Achievements`. Para a mesma coisa com metas diferentes, só a cor muda: bronze, prata, ouro e azul-diamante.
+- `DiscountFood` e `Discount` são o prêmio opcional: uma comida mais barata para comprar.
+- O nome do arquivo vai para o save, então não mude depois de lançar. Traduza o nome e o `Details`.
+- Exemplo: para "20 pratos principais", copie o `MainDishes2.tres` como `MainDishes3.tres` e mude o `Goal` para 20, o nome, o ícone (em ouro) e o `Order`.
+- O `Order` é o lugar na estante, 10 por prateleira, uma prateleira por assunto. Vai de 10 em 10, para caber uma nova no meio.
+- Um tipo que ainda não existe precisa de código: adicione em `_Scripts/Data/AchievementType.cs`, sempre no fim da lista, e conte no `AchievementManager`.
 
 ## Ajustes da barraca
 Tempo entre clientes, quantos cabem na barraca, os primeiros clientes de um jogo novo, gorjeta, quanto o cliente VIP paga, tempo e limite da Sequência, tamanho máximo do pedido, tempo de reposição e o bônus da sinergia (`SkinSynergyBonus`) ficam em `_Data/Settings/StoreSettings.tres`.

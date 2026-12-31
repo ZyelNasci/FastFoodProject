@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ComboData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/ComboData.cs" id="1_script"]
+[ext_resource type="Script" path="res://_Scripts/Data/FoodData.cs" id="2_food"]
+[ext_resource type="Resource" path="res://_Data/Foods/Pizza.tres" id="Pizza"]
+[ext_resource type="Resource" path="res://_Data/Foods/Cheese.tres" id="Cheese"]
+[ext_resource type="Resource" path="res://_Data/Foods/Soda.tres" id="Soda"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Pizza night"
+Details = "There is never too much cheese."
+Foods = Array[ExtResource("2_food")]([ExtResource("Pizza"), ExtResource("Cheese"), ExtResource("Soda")])
+Bonus = 0.25

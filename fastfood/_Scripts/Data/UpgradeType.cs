@@ -1,14 +1,20 @@
-// O que um upgrade melhora na barraca
+// O que um upgrade melhora na barraca. Os novos entram no fim, porque os arquivos guardam o número
 public enum UpgradeType
 {
     CustomerSpeed,
     SalePrice,
     Attendant,
     TipChance,
-    FullOrder,
     TipSize,
     VipChance,
     HandDelivery,
     Streak,
-    FoodCourt
+    FoodCourt,
+    AttendantValue,
+    DoubleTray,
+    RecipeBonus,
+    FullOrder,
+    MainDishValue,
+    SideValue,
+    DrinkValue
 }

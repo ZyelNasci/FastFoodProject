@@ -1,0 +1,182 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Windows/RecipesWindow.cs" id="1_window"]
+[ext_resource type="Resource" path="res://_Data/Settings/PrestigeWindowSettings.tres" id="2_settings"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/RecipesWindow.png" id="3_sprite"]
+[ext_resource type="Script" path="res://_Scripts/Windows/PixelButton.cs" id="5_button"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonClose.png" id="9_close"]
+[ext_resource type="Theme" path="res://_Themes/WindowTheme.tres" id="10_theme"]
+[ext_resource type="PackedScene" path="res://_Prefabs/RecipeCard.tscn" id="11_card"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/RecipeEmblem.png" id="emblem"]
+[ext_resource type="Script" path="res://_Scripts/Windows/WindowScroll.cs" id="12_scroll"]
+[ext_resource type="Script" path="res://_Scripts/Windows/WindowTopBar.cs" id="bar"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonBack.png" id="back"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonDecrease.png" id="decrease"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonIncrease.png" id="increase"]
+
+[sub_resource type="RectangleShape2D" id="BarShape"]
+size = Vector2(636, 21)
+
+[sub_resource type="RectangleShape2D" id="BodyShape"]
+size = Vector2(636, 328)
+
+[sub_resource type="StyleBoxFlat" id="BarBack"]
+bg_color = Color(0.9, 0.84, 0.72, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="BarFill"]
+bg_color = Color(0.79, 0.62, 0.3, 1)
+anti_aliasing = false
+
+[node name="RecipesWindow" type="Area2D"]
+texture_filter = 1
+collision_mask = 0
+script = ExtResource("1_window")
+CardScene = ExtResource("11_card")
+WindowSettings = ExtResource("2_settings")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("3_sprite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -164)
+shape = SubResource("BarShape")
+
+[node name="MouseBlocker" type="Area2D" parent="."]
+position = Vector2(0, 10.5)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouseBlocker"]
+shape = SubResource("BodyShape")
+
+[node name="Title" type="Label" parent="."]
+offset_left = -299.0
+offset_top = -172.0
+offset_right = -178.0
+offset_bottom = -156.0
+theme = ExtResource("10_theme")
+text = "Recipes"
+vertical_alignment = 1
+
+[node name="TopBar" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 315.0
+offset_top = -172.0
+offset_right = 315.0
+offset_bottom = -172.0
+mouse_filter = 2
+script = ExtResource("bar")
+
+[node name="CloseButton" type="TextureButton" parent="TopBar"]
+layout_mode = 0
+offset_left = -15.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("9_close")
+script = ExtResource("5_button")
+
+[node name="BackButton" type="TextureButton" parent="TopBar"]
+layout_mode = 0
+offset_left = -630.0
+offset_top = 2.0
+offset_right = -617.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("back")
+script = ExtResource("5_button")
+
+[node name="DecreaseButton" type="TextureButton" parent="TopBar"]
+layout_mode = 0
+offset_left = -45.0
+offset_top = 2.0
+offset_right = -32.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("decrease")
+script = ExtResource("5_button")
+
+[node name="IncreaseButton" type="TextureButton" parent="TopBar"]
+layout_mode = 0
+offset_left = -30.0
+offset_top = 2.0
+offset_right = -17.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("increase")
+script = ExtResource("5_button")
+
+[node name="Header" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -306.0
+offset_top = -144.0
+offset_right = 306.0
+offset_bottom = -110.0
+mouse_filter = 2
+theme = ExtResource("10_theme")
+
+[node name="Emblem" type="TextureRect" parent="Header"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 5.0
+offset_right = 50.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("emblem")
+
+[node name="Count" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 9.0
+offset_right = 286.0
+offset_bottom = 21.0
+auto_translate_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.12, 0.17, 1)
+text = "0 / 0"
+
+[node name="Progress" type="ProgressBar" parent="Header"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 24.0
+offset_right = 286.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 1
+theme_override_styles/background = SubResource("BarBack")
+theme_override_styles/fill = SubResource("BarFill")
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="Hint" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 7.0
+offset_right = 598.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0.48, 0.36, 0.28, 1)
+theme_override_constants/line_spacing = 0
+text = "Sell the 3 foods of a recipe in the same store to earn more."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+offset_left = -302.0
+offset_top = -103.0
+offset_right = 314.0
+offset_bottom = 154.0
+theme = ExtResource("10_theme")
+horizontal_scroll_mode = 0
+script = ExtResource("12_scroll")
+
+[node name="Grid" type="GridContainer" parent="Scroll"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 7
+columns = 4

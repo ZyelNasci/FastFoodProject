@@ -4,10 +4,11 @@
 [ext_resource type="Script" path="res://_Scripts/Data/FoodData.cs" id="2_food"]
 [ext_resource type="Resource" path="res://_Data/Foods/Tacos.tres" id="Tacos"]
 [ext_resource type="Resource" path="res://_Data/Foods/Nachos.tres" id="Nachos"]
-[ext_resource type="Resource" path="res://_Data/Foods/SodaLemon.tres" id="SodaLemon"]
+[ext_resource type="Resource" path="res://_Data/Foods/Margarita.tres" id="Margarita"]
 
 [resource]
 script = ExtResource("1_script")
 DisplayName = "Taco night"
-Foods = Array[ExtResource("2_food")]([ExtResource("Tacos"), ExtResource("Nachos"), ExtResource("SodaLemon")])
-Bonus = 0.35
+Details = "The full Mexican party."
+Foods = Array[ExtResource("2_food")]([ExtResource("Tacos"), ExtResource("Nachos"), ExtResource("Margarita")])
+Bonus = 0.25

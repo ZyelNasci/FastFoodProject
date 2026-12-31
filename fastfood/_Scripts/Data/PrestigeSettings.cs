@@ -12,7 +12,7 @@ public partial class PrestigeSettings : Resource
     [Export(PropertyHint.Range, "1,1000000000,1,or_greater")] public double FirstGoal { get; private set; } = 10000000.0;
 
     /// <summary>Quantas vezes maior fica a meta a cada prestígio.</summary>
-    [Export(PropertyHint.Range, "1,20,0.1,or_greater")] public float GoalMultiplier { get; private set; } = 5f;
+    [Export(PropertyHint.Range, "1,20,0.1,or_greater")] public float GoalMultiplier { get; private set; } = 4f;
 
     /// <summary>Quanto cada prestígio soma na parte dos Royalties: 0,1 são 10 pontos, como de 50% para 60%.</summary>
     [Export(PropertyHint.Range, "0,1,0.01")] public float RoyaltyRatePerPrestige { get; private set; } = 0.1f;

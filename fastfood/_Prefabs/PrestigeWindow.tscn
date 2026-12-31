@@ -3,6 +3,11 @@
 [ext_resource type="Script" path="res://_Scripts/Windows/PrestigeWindow.cs" id="1_window"]
 [ext_resource type="Resource" path="res://_Data/Settings/PrestigeWindowSettings.tres" id="2_settings"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/PrestigeWindow.png" id="3_frame"]
+[ext_resource type="Script" path="res://_Scripts/Windows/PrestigeJourney.cs" id="journey"]
+[ext_resource type="Script" path="res://_Scripts/Windows/PlanetSprite.cs" id="planet"]
+[ext_resource type="Texture2D" path="res://_Sprites/Planets/Humans.png" id="humans"]
+[ext_resource type="Texture2D" path="res://_Sprites/Planets/Orcs.png" id="orcs"]
+[ext_resource type="Texture2D" path="res://_Sprites/Planets/Unknown.png" id="unknown"]
 [ext_resource type="Script" path="res://_Scripts/Windows/PerkTree.cs" id="4_tree"]
 [ext_resource type="PackedScene" path="res://_Prefabs/PerkBubble.tscn" id="5_bubble"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/BubbleStart.png" id="6_start"]
@@ -16,10 +21,10 @@
 [ext_resource type="Theme" path="res://_Themes/WindowTheme.tres" id="theme"]
 
 [sub_resource type="RectangleShape2D" id="BarShape"]
-size = Vector2(480, 21)
+size = Vector2(616, 21)
 
 [sub_resource type="RectangleShape2D" id="BodyShape"]
-size = Vector2(480, 308)
+size = Vector2(616, 308)
 
 [sub_resource type="StyleBoxFlat" id="BarBack"]
 bg_color = Color(0.09, 0.05, 0.2, 1)
@@ -51,9 +56,9 @@ collision_mask = 0
 shape = SubResource("BodyShape")
 
 [node name="Title" type="Label" parent="."]
-offset_left = -221.0
+offset_left = -289.0
 offset_top = -162.0
-offset_right = -100.0
+offset_right = -168.0
 offset_bottom = -146.0
 theme = ExtResource("theme")
 text = "Prestige"
@@ -62,9 +67,9 @@ vertical_alignment = 1
 [node name="TopBar" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 237.0
+offset_left = 305.0
 offset_top = -162.0
-offset_right = 237.0
+offset_right = 305.0
 offset_bottom = -162.0
 mouse_filter = 2
 script = ExtResource("bar")
@@ -81,9 +86,9 @@ script = ExtResource("pixel_button")
 
 [node name="BackButton" type="TextureButton" parent="TopBar"]
 layout_mode = 0
-offset_left = -474.0
+offset_left = -610.0
 offset_top = 2.0
-offset_right = -461.0
+offset_right = -597.0
 offset_bottom = 14.0
 focus_mode = 0
 texture_normal = ExtResource("back")
@@ -112,6 +117,8 @@ script = ExtResource("pixel_button")
 [node name="Tree" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
+offset_left = 74.0
+offset_right = 74.0
 mouse_filter = 2
 theme = ExtResource("theme")
 script = ExtResource("4_tree")
@@ -121,29 +128,71 @@ BubbleScene = ExtResource("5_bubble")
 position = Vector2(0, 25)
 texture = ExtResource("6_start")
 
-[node name="Summary" type="VBoxContainer" parent="."]
-offset_left = -230.0
+[node name="Stars" type="Label" parent="."]
+offset_left = 150.0
 offset_top = -134.0
-offset_right = -100.0
-offset_bottom = -100.0
+offset_right = 298.0
+offset_bottom = -120.0
+theme = ExtResource("theme")
+auto_translate_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+text = "Stars"
+horizontal_alignment = 2
+
+[node name="Journey" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -298.0
+offset_top = -129.0
+offset_right = -163.0
+offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("theme")
-theme_override_constants/separation = 2
+script = ExtResource("journey")
+UnknownPlanet = ExtResource("unknown")
+PathPieces = PackedVector2Array(92, 104, 137, 149)
 
-[node name="Universe" type="Label" parent="Summary"]
-layout_mode = 2
+[node name="Here" type="Label" parent="Journey"]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 135.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0.66, 0.6, 0.86, 1)
+text = "You are here"
+horizontal_alignment = 1
+
+[node name="Current" type="Sprite2D" parent="Journey"]
+position = Vector2(67, 47)
+texture = ExtResource("humans")
+hframes = 8
+vframes = 6
+script = ExtResource("planet")
+
+[node name="CurrentName" type="Label" parent="Journey"]
+layout_mode = 0
+offset_top = 77.0
+offset_right = 135.0
+offset_bottom = 89.0
 auto_translate_mode = 2
 text = "Universe"
+horizontal_alignment = 1
 
-[node name="Goal" type="Label" parent="Summary"]
-layout_mode = 2
+[node name="Goal" type="Label" parent="Journey"]
+layout_mode = 0
+offset_top = 110.0
+offset_right = 135.0
+offset_bottom = 122.0
 auto_translate_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.87, 1, 1)
 text = "0 / 0"
+horizontal_alignment = 1
 
-[node name="Progress" type="ProgressBar" parent="Summary"]
-custom_minimum_size = Vector2(0, 5)
-layout_mode = 2
+[node name="Progress" type="ProgressBar" parent="Journey"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 126.0
+offset_right = 125.0
+offset_bottom = 131.0
 mouse_filter = 2
 theme_override_font_sizes/font_size = 1
 theme_override_styles/background = SubResource("BarBack")
@@ -152,24 +201,28 @@ max_value = 1.0
 step = 0.0
 show_percentage = false
 
-[node name="Wallet" type="VBoxContainer" parent="."]
-offset_left = 110.0
-offset_top = -134.0
-offset_right = 230.0
-offset_bottom = -100.0
-mouse_filter = 2
-theme = ExtResource("theme")
-theme_override_constants/separation = 3
+[node name="Next" type="Sprite2D" parent="Journey"]
+position = Vector2(67, 190)
+texture = ExtResource("orcs")
+hframes = 8
+vframes = 6
+script = ExtResource("planet")
 
-[node name="Stars" type="Label" parent="Wallet"]
-layout_mode = 2
+[node name="NextName" type="Label" parent="Journey"]
+layout_mode = 0
+offset_top = 224.0
+offset_right = 135.0
+offset_bottom = 236.0
 auto_translate_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
-text = "Stars"
-horizontal_alignment = 2
+text = "Universe"
+horizontal_alignment = 1
 
-[node name="TravelButton" type="Button" parent="Wallet"]
-layout_mode = 2
+[node name="TravelButton" type="Button" parent="Journey"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 246.0
+offset_right = 127.0
+offset_bottom = 262.0
 focus_mode = 0
 auto_translate_mode = 2
 theme_type_variation = &"BuyButton"
@@ -178,9 +231,9 @@ script = ExtResource("text")
 
 [node name="Confirm" type="VBoxContainer" parent="."]
 visible = false
-offset_left = -80.0
+offset_left = -12.0
 offset_top = -50.0
-offset_right = 80.0
+offset_right = 148.0
 offset_bottom = 90.0
 mouse_filter = 2
 theme = ExtResource("theme")

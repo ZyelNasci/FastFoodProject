@@ -1,5 +1,6 @@
 using Godot;
 using System.Collections.Generic;
+using System.Linq;
 
 // Um cliente. Mostra o pedido, recebe os produtos na cabeça e vai embora quando o último some atrás do balcão
 public partial class Customer : Area2D
@@ -34,6 +35,9 @@ public partial class Customer : Area2D
     // Diz se é um cliente VIP, que é dourado e paga mais
     public bool IsVip { get; set; }
 
+    // Diz se ele pediu as três categorias: prato principal, acompanhamento e bebida
+    public bool IsFullOrder { get; private set; }
+
     // Quanto ele já pagou
     public double Paid { get; private set; }
 
@@ -46,6 +50,9 @@ public partial class Customer : Area2D
 
     // Tempo entre os brilhos do cliente VIP, em segundos
     private const double VipSparkleDelay = 0.8;
+
+    // Quantas entregas do mesmo pedido deixam o som mais agudo, para ele não ficar fino demais num pedido grande
+    private const int MaxPitchSteps = 5;
 
     private readonly List<FoodData> _pending = new();
     private SpeechBubble _bubble;
@@ -106,6 +113,7 @@ public partial class Customer : Area2D
     public void Arrive(IEnumerable<FoodData> order)
     {
         _pending.AddRange(order);
+        IsFullOrder = _pending.Select(item => item.Category).Distinct().Count() == System.Enum.GetValues<FoodCategory>().Length;
 
         Position = Place + Vector2.Down * HiddenOffset;
         Modulate = Colors.Transparent;
@@ -147,7 +155,7 @@ public partial class Customer : Area2D
         SoundVolume = volume;
 
         // Cada produto do mesmo pedido soa mais agudo que o anterior
-        SoundManager.Play(Sfx.Deliver, 1f + 0.12f * _itemsReceived, volume);
+        SoundManager.Play(Sfx.Deliver, 1f + 0.12f * Mathf.Min(_itemsReceived, MaxPitchSteps), volume);
         _itemsReceived++;
         _body.Squash(0.2f);
         PixelBurst.Play(GetParent(), BurstType.Crumbs, HeadPosition, 1.5f, PixelBurst.GetColors(item.Texture));
@@ -213,11 +221,11 @@ public partial class Customer : Area2D
         Speak();
     }
 
-    // Faz um som de fala por produto do pedido
+    // Faz um som de fala por produto diferente do pedido
     private void Speak()
     {
         Tween tween = CreateTween();
-        foreach (FoodData _ in _pending)
+        foreach (FoodData _ in _pending.Distinct())
         {
             tween.TweenCallback(Callable.From(() =>
                 SoundManager.Play(Sfx.Talk, _voice * (float)GD.RandRange(0.85, 1.2), SoundVolume - 4f)));

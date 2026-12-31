@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ComboData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/ComboData.cs" id="1_script"]
+[ext_resource type="Script" path="res://_Scripts/Data/FoodData.cs" id="2_food"]
+[ext_resource type="Resource" path="res://_Data/Foods/Picanha.tres" id="Picanha"]
+[ext_resource type="Resource" path="res://_Data/Foods/Cheese.tres" id="Cheese"]
+[ext_resource type="Resource" path="res://_Data/Foods/JuicePineapple.tres" id="JuicePineapple"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Rodízio"
+Details = "Grilled cheese and endless pineapple."
+Foods = Array[ExtResource("2_food")]([ExtResource("Picanha"), ExtResource("Cheese"), ExtResource("JuicePineapple")])
+Bonus = 0.25

@@ -2,23 +2,51 @@
 
 Registro de decisões e combinados. Mais recente no topo.
 
+## 2026-12-31
+- Combinado: comidas novas: Farofa, Queijos e Legumes gratinados nos acompanhamentos, e Margarita nas bebidas.
+- Combinado: os combos são receitas secretas que dão 25% a mais. O jogador descobre ao montar, e a tela de Receitas mostra o nome, a descrição e as 3 comidas. As que faltam ficam apagadas.
+- Decidido pelo Claude: são 20 receitas, montadas a partir de uma pesquisa de combinações reais. Os sabores de refrigerante e alguns sucos foram escolhidos sem fonte, para variar.
+- Decidido pelo Claude: todas dão os mesmos 25%, no lugar dos 15% a 60% de antes. Os combos Almoço leve, Almoço de domingo, Jantar em família, Cantina e Noite mexicana rendiam mais. O bônus de cada um continua ajustável.
+- Combinado: a tela de Receitas parece um cardápio gourmet, em papel claro, e as que faltam não podem revelar as comidas. A silhueta delas foi testada e entregava o combo.
+- Combinado: as receitas ficam bem divididas no cardápio, com linhas entre elas. Zyel escolheu entre várias imagens de proposta, e uma mesa com pratos foi a que menos agradou.
+- Combinado: a rolagem do cardápio é normal, em teste. Substitui a que andava de fileira em fileira, que volta com `RowHeight = 88` no nó `Scroll` da `_Prefabs/RecipesWindow.tscn`.
+- Decidido pelo Claude: no lugar de cada receita que falta há uma cloche fechada. O balão das comidas continua dizendo quantas receitas cada uma ainda tem.
+- Decidido pelo Claude: as receitas continuam depois de um prestígio, e um save antigo mantém os combos que já tinha montado.
+- Decidido pelo Claude: o menu principal ganhou Receitas, e a distância entre os botões diminuiu para caber no mesmo tamanho.
+- Combinado: os botões do menu principal têm ícones ao lado.
+- Combinado: no terremoto, o gerente também cai, fica no chão até acabar e pula de volta para a loja em que estava.
+- Decidido pelo Claude: caído, o gerente não rende, e ele não cai em cima das comidas nem dos outros gerentes.
+- Combinado: cada universo tem um efeito simples que diferencia ele dos outros, sem fundo novo e fácil de criar para universos novos.
+- Decidido pelo Claude: o efeito é uma cor na parede, uma luz e partículas atrás dos clientes. Os humanos ficam sem, por serem o começo.
+- Combinado: melhorias novas na loja: Luva de gala, Bandeja dupla, Chef de cozinha, Pedido completo e uma para o valor de cada categoria de comida.
+- Combinado: a Praça de alimentação conta as lojas conectadas, e não as do mesmo grupo, para funcionar com os grupos desligados.
+- Decidido pelo Claude: a sinergia das skins continua valendo só dentro do grupo, porque o pedido foi só para a Praça.
+- Combinado: vantagens novas no prestígio: espera dos eventos comprados 25% menor, Atendentes com 2 mãos, que é mais cara, e três de gerente.
+- Combinado: o gerente é um personagem pequeno que anda no balcão, fica um tempo e pula para outra loja. A loja em que ele está ganha 10% em cada venda.
+- Decidido pelo Claude: cada gerente procura uma loja sem gerente, e fica de 25 a 50 segundos. No ar, não rende.
+- Decidido pelo Claude: as melhorias de categoria dão 3% por nível. As vantagens novas custam 2 (espera), 5 (duas mãos) e 3, 4 e 5 estrelas (gerentes). Quem tem 2 mãos fica com 4 braços no Três braços.
+- Decidido pelo Claude: cada meta de prestígio passou de 4 para 6 vezes a anterior, porque as melhorias novas deixariam o jogo bem mais curto. A simulação foi corrigida, e a conta certa de antes era de 35 a 50 horas, e não de 80 a 90. Com as mudanças, dá de 45 a 50.
+
 ## 2026-12-30
 - Combinado: entram no jogo o prestígio, a sinergia, o combo de comidas e os eventos Três braços e Botão de dinheiro.
-- Combinado: por enquanto são só 3 prestígios, com os universos de orcs, máquinas e bruxas, e a ordem precisa ser fácil de mudar.
+- Combinado: são 10 prestígios, nesta ordem: humanos (o começo), orcs, máquinas, bruxas, cyberpunk, inferno, fadas, pessoas de gelo, beholders, sátira dos Simpsons e pessoas animais. A ordem precisa ser fácil de mudar.
+- Decidido pelo Claude: o universo da sátira se chama Cidade amarela e só tem personagens inventados, no mesmo estilo de desenho, sem copiar nenhum dos Simpsons.
+- **PENDENTE:** antes de lançar, conferir o nome Beholders, que é de um monstro de Dungeons & Dragons e pode dar problema de marca.
 - Decidido pelo Claude: a ordem é a da lista `Universes` do `_Data/Settings/PrestigeSettings.tres`, que se arrasta no Inspector. O save guarda quantos prestígios o jogador fez, e não o nome do universo, então mudar a ordem muda também o universo de quem já está jogando.
-- Decidido pelo Claude: o prestígio libera com 10 milhões de Royalties ganhos no universo, e cada meta é 5 vezes a anterior. Numa simulação de quem compra sempre o melhor, sem parar, a primeira meta leva perto de 1 hora.
+- Decidido pelo Claude: o prestígio libera com 10 milhões de Royalties ganhos no universo, e cada meta é 4 vezes a anterior. Era 5 vezes, com 3 prestígios. Numa simulação de quem compra sempre o melhor, sem parar, os 10 levam de 80 a 90 horas com 4 vezes, e mais de 16 dias com 5. Em 2026-12-31 a conta foi corrigida, e a meta passou para 6 vezes.
 - Decidido pelo Claude: as skins também zeram, porque o combinado é zerar tudo. O lugar e o tamanho do menu principal ficam.
-- Decidido pelo Claude: os Royalties sobem 10 pontos por prestígio. São 3, 5 e 7 estrelas, e quem passa da meta ganha mais.
+- Decidido pelo Claude: os Royalties sobem 10 pontos por prestígio. São 3 estrelas no primeiro e 2 a mais em cada um dos seguintes, e quem passa da meta ganha mais.
 - Decidido pelo Claude: as vantagens permanentes são quatro: vender mais, lojas com Atendente, começar com mais lojas e eventos mais frequentes. Os preços vão de 1 a 4 estrelas.
-- Decidido pelo Claude: depois das bruxas não há outro prestígio, até existirem mais universos.
+- Decidido pelo Claude: depois das pessoas animais não há outro prestígio, até existirem mais universos.
 - Decidido pelo Claude: num save antigo, a meta começa com a parte dos Royalties no que as lojas já faturaram.
-- Decidido pelo Claude: o combo é das 3 comidas à venda na loja, e não da ordem de entrega. São 7, todos visíveis no balão da comida, e o bônus vale para todas as vendas da loja.
+- Decidido pelo Claude: o combo é das 3 comidas à venda na loja, e não da ordem de entrega. O bônus vale para todas as vendas da loja. Em 2026-12-31 eles viraram receitas secretas.
 - Decidido pelo Claude: na sinergia, a moldura e o fundo contam separados, 5% por loja. As skins grátis não contam, senão bastava agrupar as lojas.
 - Decidido pelo Claude: no Três braços, a loja sem Atendente também ganha os 3 braços, e quem recebe é a loja do cliente, mesmo com a ajuda de outra.
 - Decidido pelo Claude: no Botão de dinheiro, cada aperto vale um quarto da venda média da loja, para continuar valendo a pena em qualquer fase. Os clientes esperam sem ir embora.
 - Combinado: os eventos podem acontecer ao mesmo tempo, sem um parar o outro.
 - Combinado: há uma loja de eventos. Cada um tem o seu preço, de médio a alto, e uma espera até poder ser comprado de novo.
 - Combinado: o F7 dá 100 mil a cada loja por aperto. Substitui os 200.
+- Combinado: há um botão de teste que passa para o próximo prestígio. É o F9, que completa a meta e abre o portal na hora. Fica em `InputManager.cs` e precisa sair antes do lançamento, como o F7.
 - Decidido pelo Claude: a loja de eventos fica na janela Events do menu principal e cobra em Royalties, porque o evento vale para todas as lojas. Os botões de teste continuam nela, com o nome Test.
 - Decidido pelo Claude: os preços começam em 10, 25, 50 e 100 mil Royalties e sobem 1,5 vez a cada compra. As esperas vão de 5 a 15 minutos, contam só com o jogo aberto e ficam no save. O prestígio zera os preços e as esperas.
 - Decidido pelo Claude: se o mesmo evento começa de novo enquanto acontece, o tempo dele aumenta.
@@ -41,7 +69,39 @@ Registro de decisões e combinados. Mais recente no topo.
 - Combinado: todos os eventos param na hora do prestígio.
 - Combinado: no Earthquake, a comida faz um arco com física, sem parar no ar. Arremessada com o mouse, ela tem inércia.
 - Combinado: o arremesso com o mouse é bem discreto. O do Earthquake continua forte.
-- Decidido pelo Claude: a comida leva 20% da velocidade da mão, até 350 pixels por segundo. Com a mão lenta, só cai reto.
+- Combinado: o arremesso com o mouse ganha um pouco mais de força, e continua mais fraco que o do Earthquake.
+- Decidido pelo Claude: a comida leva 30% da velocidade da mão, até 500 pixels por segundo. Com a mão lenta, só cai reto.
+- Combinado: o upgrade Fome grande saiu do jogo. No lugar, há duas vantagens do prestígio: na primeira, o cliente pode pedir 2 vezes o mesmo produto, e na segunda, até 3.
+- Decidido pelo Claude: cada produto do pedido tem 30% de chance de vir repetido. As bolhas são Double order, por 2 estrelas, e Triple order, por 3, depois da Fame. Staff e Quick hands subiram um pouco na tela para elas caberem.
+- Decidido pelo Claude: o balão mostra "2x" e "3x" num ícone só, para continuar cabendo na loja.
+- Combinado: a tela de prestígio abre sempre no tamanho 2. Substitui a abertura no maior tamanho.
+- Combinado: Picanha é um prato principal novo.
+- Decidido pelo Claude: a Picanha é o prato mais caro, rende 270 e custa 85.000.
+- Combinado: a imagem dela é uma picanha no espeto.
+- Combinado: a pele das pessoas de gelo é um pouquinho transparente. Ficou em 15%, no `SkinTones` do `IceAppearance.tres`. O cliente VIP, dourado, continua sem transparência.
+- Combinado: a tela de prestígio mostra o planeta de agora e o próximo, com o botão de prestígio perto dele.
+- Decidido pelo Claude: cada universo tem um planeta próprio, que gira. O próximo fica apagado até a meta ser batida, e no último universo aparece um planeta desconhecido. A janela ficou mais larga, para a árvore não mudar.
+- Combinado: a tela de conquistas dá mais destaque a elas. Substitui o grid simples no tamanho do menu.
+- Decidido pelo Claude: ela é uma estante de troféus grande, no meio da tela, que abre no tamanho 2, como a de prestígio. As 50 aparecem sem rolar, uma prateleira por assunto, com a conta e uma barra em cima. O Esc volta para o menu principal.
+- Combinado: são 50 conquistas.
+- Decidido pelo Claude: as novas são uma para cada prestígio, metas maiores de clientes, comidas e faturamento, e outras de vantagens, eventos, VIPs, combos, comida no nível 100 e 4 lojas em quadrado. Eventos e VIPs começam do zero num save antigo, porque não ficavam guardados.
+- Combinado: há uma tela própria de conquistas, só com um grid de quadrados. O mouse em cima mostra o que é preciso fazer. São de clientes, comidas vendidas, faturamento de uma loja, uma para cada prestígio e o Faz o L, que dá 50% de desconto na Picanha.
+- Decidido pelo Claude: a tela abre no lugar do menu principal, pelo botão Achievements. O balão mostra também quanto falta, e um aviso aparece ao desbloquear.
+- Decidido pelo Claude: as conquistas não zeram no prestígio. Clientes e comidas somam todas as lojas e universos, e um save antigo começa com o que as lojas dele já fizeram.
+- Combinado: o Faz o L precisa de pelo menos 2 lojas embaixo.
+- Decidido pelo Claude: essas 2 são além da do canto, como na foto do Zyel. São 3 de altura e 3 de largura, com 5 lojas no mínimo. O L ao contrário não vale.
+- Combinado: com várias conquistas de uma vez, o aviso diz quantas são, com os nomes embaixo, um pouco menores.
+- Combinado: há conquistas de 5 e 10 pratos principais, acompanhamentos, bebidas, molduras e fundos. Depois vem a de 20, quando houver mais. Elas já ficam prontas mesmo sem conteúdo suficiente para completar.
+- Combinado: há uma conquista de chegar ao nível 100 em qualquer upgrade, num upgrade só, e não na soma de todos.
+- Combinado: as de lojas são comprar 1, comprar 5 e ter o máximo de lojas.
+- Decidido pelo Claude: comidas e skins contam só as diferentes. O máximo segue o limite do jogo e conta as lojas do prestígio, mas elas e a do começo não contam como compradas.
+- **PENDENTE:** faltam 5 molduras e 5 fundos pagos para dar para completar as conquistas de 10.
+- Decidido pelo Claude: o desconto da Picanha é só no preço de compra, que cai de 85.000 para 42.500, e vale para sempre. Os níveis dela continuam com o mesmo preço.
+- Combinado: a casinha das lojas também tem a bolinha de aviso do prestígio.
+- Decidido pelo Claude: na casinha, ela só avisa que dá para mudar de universo. A do menu principal avisa também das bolhas que dá para comprar, senão a da loja ficaria acesa enquanto sobrasse estrela.
+- Combinado: clicando na comida na mão do Atendente, o jogador pega ela.
+- Decidido pelo Claude: vale também para os braços do Three arms e para a comida que o Atendente traz de fora da janela. Entregue pelo jogador, conta como entrega na mão, com os bônus dela.
+- Decidido pelo Claude: o Atendente só tenta a próxima entrega no tempo normal dele, como se tivesse entregado.
 - Decidido pelo Claude: a comida arremessada quica no chão, nos balcões e nas bordas da tela, e desliza até parar. Ela não sai da tela. Vindo de baixo ou de lado, passa na frente do balcão.
 - Decidido pelo Claude: a comida solta pelo jogador cai mais rápido que antes, com o mesmo peso do arremesso.
 - Combinado: nos testes feitos pelo Claude, a janela do jogo não fica sempre no topo.

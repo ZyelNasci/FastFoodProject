@@ -8,10 +8,14 @@ public partial class InputManager : Node
     private const Key TestMoneyKey = Key.F7;
     private const double TestMoneyAmount = 100000;
 
-    // Trata o Esc, que abre ou fecha o menu principal, e o atalho de teste. No meio do prestígio, nada responde
+    // Atalho de teste: completa a meta e vai para o próximo universo. Tirar antes de lançar o jogo
+    private const Key TestPrestigeKey = Key.F9;
+
+    // Trata o Esc, que abre ou fecha o menu principal, e os atalhos de teste. No meio do prestígio, nada responde
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (GetNode<PrestigeManager>("/root/PrestigeManager").IsTraveling) return;
+        var prestige = GetNode<PrestigeManager>("/root/PrestigeManager");
+        if (prestige.IsTraveling) return;
 
         if (@event.IsActionPressed("ui_cancel"))
             MainMenuWindow.Find(GetTree())?.Toggle();
@@ -20,5 +24,18 @@ public partial class InputManager : Node
             foreach (FoodStore store in GetTree().GetNodesInGroup(FoodStore.GroupName).OfType<FoodStore>())
                 store.AddMoney(TestMoneyAmount);
         }
+        else if (@event is InputEventKey { Pressed: true, Echo: false, Keycode: TestPrestigeKey })
+            SkipToNextUniverse(prestige);
+    }
+
+    // Completa o que falta da meta e abre o portal. No último universo, não faz nada
+    private void SkipToNextUniverse(PrestigeManager prestige)
+    {
+        if (prestige.Next == null || PrestigePortal.Find(GetTree()) is not { } portal) return;
+
+        if (!prestige.CanPrestige)
+            prestige.AddEarned(prestige.Goal - prestige.Earned);
+
+        portal.Begin();
     }
 }

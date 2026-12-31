@@ -9,5 +9,6 @@
 [resource]
 script = ExtResource("1_script")
 DisplayName = "Sunday lunch"
+Details = "All that is missing is the nap."
 Foods = Array[ExtResource("2_food")]([ExtResource("Feijoada"), ExtResource("Rice"), ExtResource("JuiceOrange")])
-Bonus = 0.6
+Bonus = 0.25

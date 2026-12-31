@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Windows/AchievementSlot.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/AchievementLocked.png" id="2_locked"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/AchievementUnlocked.png" id="3_unlocked"]
+
+[node name="AchievementSlot" type="TextureRect"]
+mouse_filter = 1
+texture = ExtResource("2_locked")
+script = ExtResource("1_script")
+LockedTexture = ExtResource("2_locked")
+UnlockedTexture = ExtResource("3_unlocked")
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 13.0
+offset_right = 35.0
+offset_bottom = 37.0
+mouse_filter = 2

@@ -10,7 +10,7 @@ msgid "Main menu"
 msgstr "メニュー"
 
 msgid "New store {0}"
-msgstr "あたらしいみせ {0}"
+msgstr "みせ +1 {0}"
 
 msgid "Max stores"
 msgstr "みせは さいだい"
@@ -377,15 +377,6 @@ msgid "{0} per second"
 msgstr "まいびょう {0}"
 
 # Upgrades de pedidos, de entrega na mão e de grupo
-msgid "Big appetite"
-msgstr "おおぐい"
-
-msgid "+1% big orders"
-msgstr "+1% フルオーダー"
-
-msgid "Raises the chance of an order with one food of each category on sale."
-msgstr "うっている しゅるいを ぜんぶ たのむ おきゃくが ふえる."
-
 msgid "Bigger tips"
 msgstr "おおきな チップ"
 
@@ -428,8 +419,8 @@ msgstr "フードコート"
 msgid "+0.5% per store"
 msgstr "+0.5% みせごと"
 
-msgid "This store earns more for each other store in the same group."
-msgstr "おなじ グループの ほかの みせの かずだけ たかく うれる."
+msgid "This store earns more for each other store connected to it, directly or through others."
+msgstr "つながっている ほかの みせの かずだけ たかく うれる."
 
 # Prestígio
 
@@ -570,7 +561,7 @@ msgid "Sales III"
 msgstr "うりあげ 3"
 
 msgid "Sales IV"
-msgstr "うりあげ 4"
+msgstr "かせぎ 4"
 
 msgid "Tips"
 msgstr "チップ"
@@ -625,3 +616,493 @@ msgstr "すべての みせの おきゃくが 25% はやく くる."
 
 msgid "Buy {0} first"
 msgstr "さきに {0} を かう"
+
+# Picanha e pedidos repetidos
+
+msgid "Picanha"
+msgstr "ピカーニャ"
+
+msgid "Double order"
+msgstr "ダブル"
+
+msgid "Triple order"
+msgstr "トリプル"
+
+msgid "Each food of an order has a 30% chance of being asked for twice."
+msgstr "ちゅうもんの りょうりが 30% の かくりつで 2こに なる."
+
+msgid "A repeated food can be asked for up to 3 times in the same order."
+msgstr "おなじ りょうりを 3こまで ちゅうもん する."
+
+# Conquistas
+
+msgid "Achievements"
+msgstr "じっせき"
+
+msgid "Service I"
+msgstr "せっきゃく 1"
+
+msgid "Service II"
+msgstr "せっきゃく 2"
+
+msgid "Service III"
+msgstr "せっきゃく 3"
+
+msgid "Kitchen I"
+msgstr "キッチン 1"
+
+msgid "Kitchen II"
+msgstr "キッチン 2"
+
+msgid "Kitchen III"
+msgstr "キッチン 3"
+
+msgid "Earnings I"
+msgstr "かせぎ 1"
+
+msgid "Earnings II"
+msgstr "かせぎ 2"
+
+msgid "Earnings III"
+msgstr "かせぎ 3"
+
+msgid "Prestige I"
+msgstr "プレステージ 1"
+
+msgid "Prestige II"
+msgstr "プレステージ 2"
+
+msgid "Prestige III"
+msgstr "プレステージ 3"
+
+msgid "Make the L"
+msgstr "Lを つくろう"
+
+msgid "Serve {0} customers."
+msgstr "おきゃくさんを {0}にん せっきゃく する."
+
+msgid "Sell {0} foods."
+msgstr "りょうりを {0}こ うる."
+
+msgid "Earn {0} with a single store."
+msgstr "1つの みせで {0} かせぐ."
+
+msgid "Reach prestige {0}."
+msgstr "プレステージを {0}かい する."
+
+msgid "Unlocked!"
+msgstr "たっせい!"
+
+msgid "Prize: {0} {1}% cheaper"
+msgstr "ごほうび: {0} {1}% オフ"
+
+msgid "Achievement: {0}"
+msgstr "じっせき: {0}"
+
+msgid "Stack your stores in the shape of an L: 3 tall and 3 wide."
+msgstr "みせを Lの かたちに ならべる: たて 3つ, よこ 3つ."
+
+msgid "{0} achievements unlocked!"
+msgstr "じっせき {0}こ たっせい!"
+
+msgid "Stores I"
+msgstr "みせ 1"
+
+msgid "Stores II"
+msgstr "みせ 2"
+
+msgid "Stores III"
+msgstr "みせ 3"
+
+msgid "Main dishes I"
+msgstr "メイン 1"
+
+msgid "Sides I"
+msgstr "サイド 1"
+
+msgid "Drinks I"
+msgstr "ドリンク 1"
+
+msgid "Frames I"
+msgstr "フレーム 1"
+
+msgid "Backgrounds I"
+msgstr "はいけい 1"
+
+msgid "Buy 1 store."
+msgstr "みせを 1つ かう."
+
+msgid "Buy {0} stores."
+msgstr "みせを {0}こ かう."
+
+msgid "Unlock {0} main dishes."
+msgstr "メインを {0}こ かいほう する."
+
+msgid "Unlock {0} sides."
+msgstr "サイドを {0}こ かいほう する."
+
+msgid "Unlock {0} drinks."
+msgstr "ドリンクを {0}こ かいほう する."
+
+msgid "Main dishes II"
+msgstr "メイン 2"
+
+msgid "Sides II"
+msgstr "サイド 2"
+
+msgid "Drinks II"
+msgstr "ドリンク 2"
+
+msgid "Frames II"
+msgstr "フレーム 2"
+
+msgid "Backgrounds II"
+msgstr "はいけい 2"
+
+msgid "Top upgrade"
+msgstr "さいこう レベル"
+
+msgid "Reach level {0} in any upgrade."
+msgstr "どれかの きょうかを レベル {0}に する."
+
+msgid "Buy {0} different frames."
+msgstr "ちがう フレームを {0}こ かう."
+
+msgid "Buy {0} different backgrounds."
+msgstr "ちがう はいけいを {0}こ かう."
+
+msgid "Own as many stores as possible: {0}."
+msgstr "みせを さいだいの {0}こまで ふやす."
+
+# Universos novos e mais conquistas
+
+msgid "Cyberpunk"
+msgstr "サイバーパンク"
+
+msgid "Inferno"
+msgstr "じごく"
+
+msgid "Fairies"
+msgstr "ようせい"
+
+msgid "Ice people"
+msgstr "こおりの ひとびと"
+
+msgid "Beholders"
+msgstr "ビホルダー"
+
+msgid "Yellow town"
+msgstr "きいろい まち"
+
+msgid "Animal people"
+msgstr "どうぶつの ひとびと"
+
+msgid "Service IV"
+msgstr "せっきゃく 4"
+
+msgid "Kitchen IV"
+msgstr "キッチン 4"
+
+msgid "Earnings IV"
+msgstr "かせぎ 4"
+
+msgid "Prestige IV"
+msgstr "プレステージ 4"
+
+msgid "Prestige V"
+msgstr "プレステージ 5"
+
+msgid "Prestige VI"
+msgstr "プレステージ 6"
+
+msgid "Prestige VII"
+msgstr "プレステージ 7"
+
+msgid "Prestige VIII"
+msgstr "プレステージ 8"
+
+msgid "Prestige IX"
+msgstr "プレステージ 9"
+
+msgid "Prestige X"
+msgstr "プレステージ 10"
+
+msgid "Top recipe"
+msgstr "さいこうの りょうり"
+
+msgid "Reach level {0} with any food."
+msgstr "どれかの りょうりを レベル {0}に する."
+
+msgid "Perks I"
+msgstr "ボーナス 1"
+
+msgid "Perks II"
+msgstr "ボーナス 2"
+
+msgid "Perks III"
+msgstr "ボーナス 3"
+
+msgid "Buy {0} permanent perks."
+msgstr "えいきゅうボーナスを {0}こ かう."
+
+msgid "Combos I"
+msgstr "コンボ 1"
+
+msgid "Combos II"
+msgstr "コンボ 2"
+
+msgid "Make {0} different combos."
+msgstr "ちがう コンボを {0}こ つくる."
+
+msgid "Events III"
+msgstr "イベント 3"
+
+msgid "See {0} events happen."
+msgstr "イベントを {0}かい みる."
+
+msgid "VIPs I"
+msgstr "VIP 1"
+
+msgid "VIPs II"
+msgstr "VIP 2"
+
+msgid "VIPs III"
+msgstr "VIP 3"
+
+msgid "Serve {0} VIP customers."
+msgstr "VIPの おきゃくに {0}かい うる."
+
+msgid "Food square"
+msgstr "しかく"
+
+msgid "Stack 4 stores in a square: 2 tall and 2 wide."
+msgstr "みせを 4つ しかくに ならべる: たて 2つ, よこ 2つ."
+
+msgid "You are here"
+msgstr "いま ここ"
+
+# Comidas e receitas
+
+msgid "Farofa"
+msgstr "ファロファ"
+
+msgid "Cheese"
+msgstr "チーズ"
+
+msgid "Gratin vegetables"
+msgstr "やさいグラタン"
+
+msgid "Margarita"
+msgstr "マルガリータ"
+
+msgid "The trio that started it all."
+msgstr "ここから はじまった."
+
+msgid "Straight from a roadside diner."
+msgstr "みちばたの ダイナーの あじ."
+
+msgid "Game day"
+msgstr "しあいの ひ"
+
+msgid "What you eat in the stands."
+msgstr "スタンドで たべる あじ."
+
+msgid "São Paulo dog"
+msgstr "サンパウロ ドッグ"
+
+msgid "With mashed potatoes, as in São Paulo."
+msgstr "マッシュポテトが サンパウロりゅう."
+
+msgid "Bakery"
+msgstr "パンや"
+
+msgid "Fresh from the oven, with coffee."
+msgstr "やきたてと コーヒー."
+
+msgid "Arabic table"
+msgstr "アラブの しょくたく"
+
+msgid "Esfiha, fresh salad and juice."
+msgstr "エスフィハと サラダと ジュース."
+
+msgid "The full Mexican party."
+msgstr "メキシコの パーティー."
+
+msgid "Mexican lunch"
+msgstr "メキシコの ランチ"
+
+msgid "Rice inside and outside the burrito."
+msgstr "ブリトーの なかも そとも ごはん."
+
+msgid "The grape stands in for the wine."
+msgstr "ぶどうは ワインの かわり."
+
+msgid "Pizza night"
+msgstr "ピザの よる"
+
+msgid "There is never too much cheese."
+msgstr "チーズは いくらでも."
+
+msgid "One bucket for the whole table."
+msgstr "みんなで わける バケツ."
+
+msgid "Home lunch"
+msgstr "おうち ごはん"
+
+msgid "Baked vegetables, like grandma's."
+msgstr "おばあちゃんの オーブンやさい."
+
+msgid "Beach day"
+msgstr "うみの ひ"
+
+msgid "Chicken and farofa on the sand."
+msgstr "すなはまで チキンと ファロファ."
+
+msgid "You leave the table feeling light."
+msgstr "おなか かるがる."
+
+msgid "All that is missing is the nap."
+msgstr "たべたら おひるね."
+
+msgid "Full feijoada"
+msgstr "フェイジョアーダ セット"
+
+msgid "Crunchy farofa and fresh orange."
+msgstr "カリカリの ファロファと オレンジ."
+
+msgid "Churrasco"
+msgstr "シュラスコ"
+
+msgid "Picanha, farofa and a lime drink."
+msgstr "ピカーニャと ライムの おさけ."
+
+msgid "Rodízio"
+msgstr "ロジージオ"
+
+msgid "Grilled cheese and endless pineapple."
+msgstr "やきチーズと パイナップル."
+
+msgid "Finger-licking good."
+msgstr "ゆびまで おいしい."
+
+msgid "Steakhouse"
+msgstr "ステーキハウス"
+
+msgid "Ribs with a golden gratin."
+msgstr "リブと こんがり グラタン."
+
+msgid "Recipes"
+msgstr "レシピ"
+
+msgid "New recipe: {0}"
+msgstr "あたらしい レシピ: {0}"
+
+msgid "Sales +{0}%"
+msgstr "うりあげ +{0}%"
+
+msgid "Sell the 3 foods of a recipe in the same store to earn more."
+msgstr "3つの りょうりを おなじ みせで うると もうかる."
+
+msgid "Undiscovered recipe"
+msgstr "みはっけんの レシピ"
+
+msgid "Try different foods together in a store to discover it."
+msgstr "いろいろな りょうりを おなじ みせで うると わかる."
+
+msgid "Recipes to discover: {0}"
+msgstr "みはっけんの レシピ: {0}"
+
+# Melhorias novas e gerentes
+
+msgid "Hearty mains"
+msgstr "たっぷり メイン"
+
+msgid "+3% main dishes"
+msgstr "+3% メイン"
+
+msgid "All main dishes sell for more."
+msgstr "すべての メインが たかく うれる."
+
+msgid "Generous sides"
+msgstr "たっぷり サイド"
+
+msgid "+3% sides"
+msgstr "+3% サイド"
+
+msgid "All sides sell for more."
+msgstr "すべての サイドが たかく うれる."
+
+msgid "Tall drinks"
+msgstr "たっぷり ドリンク"
+
+msgid "+3% drinks"
+msgstr "+3% ドリンク"
+
+msgid "All drinks sell for more."
+msgstr "すべての ドリンクが たかく うれる."
+
+msgid "Gala glove"
+msgstr "れいそうの てぶくろ"
+
+msgid "+1% by Attendant"
+msgstr "+1% てんいん"
+
+msgid "Everything the Attendant delivers pays more."
+msgstr "てんいんが とどけると たかく うれる."
+
+msgid "Full order"
+msgstr "フル オーダー"
+
+msgid "+1% full orders"
+msgstr "+1% フル"
+
+msgid "Customers who ask for a main dish, a side and a drink pay more."
+msgstr "メインと サイドと ドリンクを たのむ きゃくは たかく はらう."
+
+msgid "Double tray"
+msgstr "ダブル トレー"
+
+msgid "+0.3% chance"
+msgstr "+0.3% かくりつ"
+
+msgid "Chance that the Attendant carries 2 foods in the same trip."
+msgstr "てんいんが いちどに 2つ はこぶ かくりつ."
+
+msgid "Head chef"
+msgstr "シェフ"
+
+msgid "+0.5% on recipes"
+msgstr "+0.5% レシピ"
+
+msgid "The recipe this store is selling pays more. Without a recipe, it does nothing."
+msgstr "この みせの レシピが もっと もうかる. レシピが ないと こうかなし."
+
+msgid "Short wait"
+msgstr "みじかい まちじかん"
+
+msgid "After buying an event, you can buy it again 25% sooner."
+msgstr "イベントを かったあと つぎに かえるまでが 25% みじかい."
+
+msgid "Two hands"
+msgstr "りょうて"
+
+msgid "Every Attendant works with 2 hands, one food in each."
+msgstr "すべての てんいんが りょうてで はたらく."
+
+msgid "Manager I"
+msgstr "てんちょう 1"
+
+msgid "A mini manager walks on the counter and jumps from store to store. Every sale of the store they are in pays 10% more."
+msgstr "ミニ てんちょうが みせから みせへ とぶ. いる みせの うりあげは 10% ふえる."
+
+msgid "Manager II"
+msgstr "てんちょう 2"
+
+msgid "Now there are 2 mini managers, each in a store."
+msgstr "ミニ てんちょうが 2にんに なる."
+
+msgid "Manager III"
+msgstr "てんちょう 3"
+
+msgid "Now there are 3 mini managers, each in a store."
+msgstr "ミニ てんちょうが 3にんに なる."

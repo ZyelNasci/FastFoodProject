@@ -6,12 +6,19 @@
 [ext_resource type="Resource" path="res://_Data/Universes/Orcs.tres" id="Orcs"]
 [ext_resource type="Resource" path="res://_Data/Universes/Machines.tres" id="Machines"]
 [ext_resource type="Resource" path="res://_Data/Universes/Witches.tres" id="Witches"]
+[ext_resource type="Resource" path="res://_Data/Universes/Cyberpunk.tres" id="Cyberpunk"]
+[ext_resource type="Resource" path="res://_Data/Universes/Inferno.tres" id="Inferno"]
+[ext_resource type="Resource" path="res://_Data/Universes/Fairies.tres" id="Fairies"]
+[ext_resource type="Resource" path="res://_Data/Universes/IcePeople.tres" id="IcePeople"]
+[ext_resource type="Resource" path="res://_Data/Universes/Beholders.tres" id="Beholders"]
+[ext_resource type="Resource" path="res://_Data/Universes/YellowTown.tres" id="YellowTown"]
+[ext_resource type="Resource" path="res://_Data/Universes/AnimalPeople.tres" id="AnimalPeople"]
 
 [resource]
 script = ExtResource("1_script")
-Universes = Array[ExtResource("2_universe")]([ExtResource("Humans"), ExtResource("Orcs"), ExtResource("Machines"), ExtResource("Witches")])
+Universes = Array[ExtResource("2_universe")]([ExtResource("Humans"), ExtResource("Orcs"), ExtResource("Machines"), ExtResource("Witches"), ExtResource("Cyberpunk"), ExtResource("Inferno"), ExtResource("Fairies"), ExtResource("IcePeople"), ExtResource("Beholders"), ExtResource("YellowTown"), ExtResource("AnimalPeople")])
 FirstGoal = 10000000.0
-GoalMultiplier = 5.0
+GoalMultiplier = 6.0
 RoyaltyRatePerPrestige = 0.1
 FirstStars = 3
 ExtraStarsPerPrestige = 2

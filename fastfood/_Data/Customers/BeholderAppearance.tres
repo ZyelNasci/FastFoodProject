@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CustomerAppearanceData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/CustomerAppearanceData.cs" id="script"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Beholder/Body.png" id="Beholder_Body"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Beholder/Faces/Red.png" id="Beholder_Faces_Red"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Beholder/Faces/Green.png" id="Beholder_Faces_Green"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Beholder/Faces/Purple.png" id="Beholder_Faces_Purple"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Beholder/Details/BowTie.png" id="Beholder_Details_BowTie"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Beholder/Details/Tie.png" id="Beholder_Details_Tie"]
+
+[resource]
+script = ExtResource("script")
+Bodies = Array[Texture2D]([ExtResource("Beholder_Body")])
+Faces = Array[Texture2D]([ExtResource("Beholder_Faces_Red"), ExtResource("Beholder_Faces_Green"), ExtResource("Beholder_Faces_Purple")])
+SkinTones = PackedColorArray(0.8471, 0.4784, 0.5412, 1, 0.4784, 0.6039, 0.3137, 1, 0.4784, 0.4392, 0.7529, 1, 0.8784, 0.6275, 0.3137, 1, 0.3137, 0.6588, 0.6275, 1, 0.7216, 0.4157, 0.6902, 1, 0.5647, 0.6039, 0.6588, 1)
+ClothesColors = PackedColorArray(0.251, 0.3765, 0.7529, 1, 0.7529, 0.1882, 0.1882, 1, 0.9412, 0.7529, 0.251, 1, 0.2275, 0.2275, 0.2667, 1, 0.3137, 0.6588, 0.3765, 1)
+ClothesDetails = Array[Texture2D]([ExtResource("Beholder_Details_BowTie"), ExtResource("Beholder_Details_Tie")])
+ClothesDetailChance = 0.75

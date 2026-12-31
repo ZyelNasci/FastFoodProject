@@ -1,4 +1,4 @@
-// O que uma vantagem permanente faz
+// O que uma vantagem permanente faz. As novas entram no fim, porque os arquivos guardam o número
 public enum PerkType
 {
     Income,
@@ -9,5 +9,9 @@ public enum PerkType
     VipChance,
     EventDiscount,
     AttendantSpeed,
-    CustomerSpeed
+    CustomerSpeed,
+    RepeatOrder,
+    EventCooldown,
+    SecondHand,
+    Manager
 }

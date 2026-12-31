@@ -123,6 +123,14 @@ public partial class StoreGroupManager : Node
         return FindGroup(window)?.Members.Where(member => member != window) ?? Enumerable.Empty<FloatingWindow>();
     }
 
+    // As outras barracas encostadas nesta, direto ou através de outras. Vale também com os grupos desligados
+    public static IEnumerable<FoodStore> GetConnected(FoodStore store)
+    {
+        List<FloatingWindow> stores = store.GetTree().GetNodesInGroup(FoodStore.GroupName).OfType<FloatingWindow>().ToList();
+        List<FloatingWindow> cluster = FindClusters(stores).Find(cluster => cluster.Contains(store));
+        return cluster?.OfType<FoodStore>().Where(other => other != store) ?? Enumerable.Empty<FoodStore>();
+    }
+
     // Tira do grupo uma janela que vai fechar e guarda o lugar dela
     public void Park(FloatingWindow window)
     {
@@ -314,7 +322,7 @@ public partial class StoreGroupManager : Node
     }
 
     // Separa as barracas em conjuntos ligados, direto ou através de outra. Barraca sozinha não forma grupo
-    private static List<List<FloatingWindow>> FindClusters(List<FloatingWindow> stores)
+    public static List<List<FloatingWindow>> FindClusters(List<FloatingWindow> stores)
     {
         var clusters = new List<List<FloatingWindow>>();
         var remaining = new List<FloatingWindow>(stores);

@@ -8,6 +8,7 @@ public partial class MoneyManager : Node
     private const string CoinsKey = "coins";
     private const double Million = 1e6;
     private const double Billion = 1e9;
+    private const double Trillion = 1e12;
 
     // Gastar o dinheiro de uma barraca não mexe nos Royalties
     public Wallet Royalties { get; private set; }
@@ -80,15 +81,20 @@ public partial class MoneyManager : Node
         return FormatRoyalties(value, value < 1000.0 ? 2 : 0);
     }
 
-    // Encurta um valor a partir de um milhão (M) e de um bilhão (B), com o arredondamento pedido
+    // Encurta um valor a partir de um milhão (M), de um bilhão (B) e de um trilhão (T), com o arredondamento pedido
     private static string Shorten(double value, System.Func<double, double> round)
     {
         if (value < Million) return LanguageManager.FormatNumber(DropCents(value));
 
-        // Um valor quase em um bilhão, arredondado, já é um bilhão
-        bool isBillion = round(value / Million * 100.0) >= 100000.0;
-        double rounded = round(value / (isBillion ? Billion : Million) * 100.0) / 100.0;
-        return LanguageManager.FormatNumber(rounded, 2) + (isBillion ? "B" : "M");
+        // Um valor quase em um bilhão ou um trilhão, arredondado, já é um
+        foreach (var (unit, letter) in new[] { (Million, "M"), (Billion, "B") })
+        {
+            double rounded = round(value / unit * 100.0) / 100.0;
+            if (rounded < 1000.0)
+                return LanguageManager.FormatNumber(rounded, 2) + letter;
+        }
+
+        return LanguageManager.FormatNumber(round(value / Trillion * 100.0) / 100.0, 2) + "T";
     }
 
     // Tira os centavos. Arredondar para cima mostraria um dinheiro que ainda não dá para a compra

@@ -19,6 +19,10 @@
 [ext_resource type="PackedScene" path="res://_Prefabs/MoneyButton.tscn" id="17_button"]
 [ext_resource type="PackedScene" path="res://_Prefabs/PrestigeWindow.tscn" id="18_prestige"]
 [ext_resource type="PackedScene" path="res://_Prefabs/PrestigePortal.tscn" id="19_portal"]
+[ext_resource type="PackedScene" path="res://_Prefabs/AchievementsWindow.tscn" id="20_achievements"]
+[ext_resource type="PackedScene" path="res://_Prefabs/RecipesWindow.tscn" id="21_recipes"]
+[ext_resource type="Script" path="res://_Scripts/Stores/MiniManagerCrew.cs" id="22_crew"]
+[ext_resource type="PackedScene" path="res://_Prefabs/MiniManager.tscn" id="23_manager"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_fgbs7")
@@ -39,6 +43,10 @@ Settings = ExtResource("11_event_settings")
 BannerScene = ExtResource("12_banner")
 MoneyButtonScene = ExtResource("17_button")
 
+[node name="MiniManagerCrew" type="Node" parent="."]
+script = ExtResource("22_crew")
+ManagerScene = ExtResource("23_manager")
+
 [node name="MainMenuWindow" parent="." instance=ExtResource("2_menu")]
 position = Vector2(1000, 359)
 
@@ -53,6 +61,11 @@ position = Vector2(1000, 359)
 
 [node name="GeneralStatsWindow" parent="." instance=ExtResource("16_general")]
 position = Vector2(1000, 359)
+
+[node name="AchievementsWindow" parent="." instance=ExtResource("20_achievements")]
+position = Vector2(1000, 359)
+
+[node name="RecipesWindow" parent="." instance=ExtResource("21_recipes")]
 
 [node name="PrestigeWindow" parent="." instance=ExtResource("18_prestige")]
 position = Vector2(1000, 359)

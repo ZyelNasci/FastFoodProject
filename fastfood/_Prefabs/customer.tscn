@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://_Scripts/Customers/CustomerAppearance.cs" id="2_appearance"]
 [ext_resource type="Script" path="res://_Scripts/Customers/SpeechBubble.cs" id="4_bubble"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/SpeechBubble.png" id="5_panel"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/OrderCounts.png" id="10_count"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/SpeechBubbleTail.png" id="6_tail"]
 [ext_resource type="Texture2D" path="res://_Sprites/Customers/Body.png" id="7_body"]
 [ext_resource type="Texture2D" path="res://_Sprites/Customers/Face.png" id="8_face"]
@@ -67,6 +68,7 @@ hframes = 4
 [node name="SpeechBubble" type="Node2D" parent="."]
 position = Vector2(0, -42)
 script = ExtResource("4_bubble")
+CountTexture = ExtResource("10_count")
 
 [node name="Panel" type="PanelContainer" parent="SpeechBubble"]
 offset_left = -18.0

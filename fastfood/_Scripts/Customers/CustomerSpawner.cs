@@ -23,8 +23,8 @@ public partial class CustomerSpawner : Node2D
     // Multiplica o tempo de espera pelo próximo cliente: 0,5 é a metade
     public float DelayMultiplier { get; set; } = 1f;
 
-    // Chance de o cliente pedir um produto de cada categoria à venda, de 0 a 1
-    public float FullOrderChance { get; set; }
+    // Quantas vezes o cliente pode pedir o mesmo produto, no máximo. Com 1, ele nunca repete
+    public int MaxRepeat { get; set; } = 1;
 
     // Chance de o cliente ser VIP, de 0 a 1
     public float VipChance { get; set; }
@@ -131,11 +131,16 @@ public partial class CustomerSpawner : Node2D
         EmitSignal(SignalName.OrderFinished);
     }
 
-    // Sorteia quantos e quais produtos entram no pedido, sem repetir
+    // Sorteia quantos e quais produtos entram no pedido, e quantas vezes cada um
     private IEnumerable<FoodData> CreateOrder()
     {
         int max = Mathf.Min(_settings.MaxOrderSize, _menu.Count);
-        int size = GD.Randf() < FullOrderChance ? max : GD.RandRange(1, max);
-        return _menu.OrderBy(_ => GD.Randi()).Take(size);
+        return _menu.OrderBy(_ => GD.Randi()).Take(GD.RandRange(1, max)).SelectMany(item => Enumerable.Repeat(item, DrawRepeat()));
+    }
+
+    // Sorteia quantas vezes o cliente quer um produto
+    private int DrawRepeat()
+    {
+        return MaxRepeat > 1 && GD.Randf() < _settings.RepeatChance ? GD.RandRange(2, MaxRepeat) : 1;
     }
 }

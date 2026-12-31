@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AchievementData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/AchievementData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://_Sprites/Achievements/FoodLevel100.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Top recipe"
+Details = "Reach level {0} with any food."
+Icon = ExtResource("2_icon")
+Type = 13
+Order = 310
+Goal = 100.0

@@ -13,9 +13,12 @@ public partial class ContentCatalog : Node
     // Eventos, do mais barato para o mais caro
     public IReadOnlyList<GameEventData> Events { get; private set; }
 
-    // Vantagens permanentes, na ordem do Order de cada uma, e os combos de comidas
+    // Vantagens permanentes, na ordem do Order de cada uma, e os combos de comidas, do mais barato para o mais caro
     public IReadOnlyList<PerkData> Perks { get; private set; }
     public IReadOnlyList<ComboData> Combos { get; private set; }
+
+    // Conquistas, na ordem do Order de cada uma
+    public IReadOnlyList<AchievementData> Achievements { get; private set; }
 
     // Carrega tudo
     public override void _Ready()
@@ -25,7 +28,8 @@ public partial class ContentCatalog : Node
         Upgrades = Load<UpgradeData>("res://_Data/Upgrades/").OrderBy(upgrade => upgrade.Order).ThenBy(upgrade => upgrade.BasePrice).ToList();
         Events = Load<GameEventData>("res://_Data/Events/").OrderBy(gameEvent => gameEvent.BasePrice).ToList();
         Perks = Load<PerkData>("res://_Data/Perks/").OrderBy(perk => perk.Id).ToList();
-        Combos = Load<ComboData>("res://_Data/Combos/").OrderBy(combo => combo.Bonus).ToList();
+        Combos = Load<ComboData>("res://_Data/Combos/").OrderBy(combo => combo.UnlockPrice).ToList();
+        Achievements = Load<AchievementData>("res://_Data/Achievements/").OrderBy(achievement => achievement.Order).ThenBy(achievement => achievement.Id).ToList();
     }
 
     // Carrega os arquivos de um tipo que estão numa pasta

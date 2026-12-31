@@ -16,6 +16,16 @@
 [ext_resource type="Script" path="res://_Scripts/Windows/Shop/BulkBadge.cs" id="14_bulk"]
 [ext_resource type="Script" path="res://_Scripts/Effects/IncomeRate.cs" id="15_rate"]
 [ext_resource type="Script" path="res://_Scripts/Windows/PrestigeBadge.cs" id="16_prestige"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/MenuNewStore.png" id="i_NewStore"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/MenuUpgrades.png" id="i_Upgrades"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/MenuFoods.png" id="i_Foods"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/MenuRecipes.png" id="i_Recipes"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/MenuPrestige.png" id="i_Prestige"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/MenuAchievements.png" id="i_Achievements"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/MenuStatistics.png" id="i_Statistics"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/MenuSettings.png" id="i_Settings"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/MenuEvents.png" id="i_Events"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/MenuQuit.png" id="i_Quit"]
 
 [sub_resource type="RectangleShape2D" id="BarShape"]
 size = Vector2(144, 21)
@@ -110,13 +120,13 @@ texture_normal = ExtResource("9_close")
 script = ExtResource("5_button")
 
 [node name="Items" type="VBoxContainer" parent="."]
-offset_left = -64.0
+offset_left = -66.0
 offset_top = -73.0
-offset_right = 64.0
+offset_right = 66.0
 offset_bottom = 91.0
 mouse_filter = 2
 theme = ExtResource("10_theme")
-theme_override_constants/separation = 2
+theme_override_constants/separation = 0
 
 [node name="Money" type="PanelContainer" parent="Items"]
 layout_mode = 2
@@ -144,16 +154,20 @@ script = ExtResource("15_rate")
 [node name="NewStoreButton" type="Button" parent="Items"]
 layout_mode = 2
 focus_mode = 0
+theme_override_constants/h_separation = 2
 theme_override_colors/font_color = Color(0.55, 0.87, 1, 1)
 theme_override_colors/font_hover_color = Color(0.75, 0.94, 1, 1)
 text = "New store"
+icon = ExtResource("i_NewStore")
 alignment = 0
 script = ExtResource("6_text")
 
 [node name="UpgradesButton" type="Button" parent="Items"]
 layout_mode = 2
 focus_mode = 0
+theme_override_constants/h_separation = 2
 text = "Upgrades"
+icon = ExtResource("i_Upgrades")
 alignment = 0
 script = ExtResource("6_text")
 
@@ -171,7 +185,9 @@ Section = 1
 [node name="FoodsButton" type="Button" parent="Items"]
 layout_mode = 2
 focus_mode = 0
+theme_override_constants/h_separation = 2
 text = "Foods"
+icon = ExtResource("i_Foods")
 alignment = 0
 script = ExtResource("6_text")
 
@@ -186,10 +202,21 @@ texture = ExtResource("13_badge")
 script = ExtResource("14_bulk")
 Section = 0
 
+[node name="RecipesButton" type="Button" parent="Items"]
+layout_mode = 2
+focus_mode = 0
+theme_override_constants/h_separation = 2
+text = "Recipes"
+icon = ExtResource("i_Recipes")
+alignment = 0
+script = ExtResource("6_text")
+
 [node name="PrestigeButton" type="Button" parent="Items"]
 layout_mode = 2
 focus_mode = 0
+theme_override_constants/h_separation = 2
 text = "Prestige"
+icon = ExtResource("i_Prestige")
 alignment = 0
 script = ExtResource("6_text")
 
@@ -203,30 +230,47 @@ mouse_filter = 2
 texture = ExtResource("13_badge")
 script = ExtResource("16_prestige")
 
+[node name="AchievementsButton" type="Button" parent="Items"]
+layout_mode = 2
+focus_mode = 0
+theme_override_constants/h_separation = 2
+text = "Achievements"
+icon = ExtResource("i_Achievements")
+alignment = 0
+script = ExtResource("6_text")
+
 [node name="StatisticsButton" type="Button" parent="Items"]
 layout_mode = 2
 focus_mode = 0
+theme_override_constants/h_separation = 2
 text = "Statistics"
+icon = ExtResource("i_Statistics")
 alignment = 0
 script = ExtResource("6_text")
 
 [node name="SettingsButton" type="Button" parent="Items"]
 layout_mode = 2
 focus_mode = 0
+theme_override_constants/h_separation = 2
 text = "Settings"
+icon = ExtResource("i_Settings")
 alignment = 0
 script = ExtResource("6_text")
 
 [node name="EventsButton" type="Button" parent="Items"]
 layout_mode = 2
 focus_mode = 0
+theme_override_constants/h_separation = 2
 text = "Events"
+icon = ExtResource("i_Events")
 alignment = 0
 script = ExtResource("6_text")
 
 [node name="QuitButton" type="Button" parent="Items"]
 layout_mode = 2
 focus_mode = 0
+theme_override_constants/h_separation = 2
 text = "Quit"
+icon = ExtResource("i_Quit")
 alignment = 0
 script = ExtResource("6_text")

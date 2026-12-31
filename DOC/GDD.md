@@ -18,6 +18,7 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 - Cada loja atende até 3 clientes ao mesmo tempo. O primeiro fica no meio, na frente dos outros.
 - O próximo cliente chega de 3 a 10 segundos depois, com a loja vazia. Com 1 cliente nela, a espera dobra, e com 2, fica 4 vezes maior. **PENDENTE:** valores finais.
 - Na primeira vez que o jogador abre o jogo, os 3 primeiros clientes chegam mais rápido, de 2 a 5 segundos cada.
+- Com as vantagens do prestígio Double order e Triple order, cada produto do pedido tem 30% de chance de vir repetido: 2 vezes ou, com a segunda, 2 ou 3. O balão mostra um ícone só, com "2x" ou "3x", e cada entrega diminui a conta.
 - Num pedido de 3 produtos, os ícones ficam apertados no balão, com o do meio na frente. O balão nunca sai da janela.
 - Ao receber tudo, o cliente tem 2% de chance de dar uma gorjeta do mesmo valor do pedido, que sobe em dourado. Upgrades aumentam a chance e o valor.
 - A aparência é sorteada: tom de pele, rosto, cabelo, barba, óculos, chapéu, roupa e estampa. As peças e as cores são as do universo em que o jogador está.
@@ -46,12 +47,16 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 | Sushi | Prato principal | 110 | 28.000 |
 | Feijoada | Prato principal | 150 | 42.000 |
 | Costela com barbecue | Prato principal | 200 | 60.000 |
+| Picanha | Prato principal | 270 | 85.000 |
 | Batata | Acompanhamento | 8 | 50 |
 | Arroz | Acompanhamento | 12 | 250 |
 | Breadsticks | Acompanhamento | 20 | 1.200 |
 | Salada | Acompanhamento | 32 | 4.500 |
+| Farofa | Acompanhamento | 42 | 8.000 |
 | Purê de batata | Acompanhamento | 55 | 13.000 |
+| Queijos | Acompanhamento | 75 | 19.000 |
 | Nachos | Acompanhamento | 95 | 26.000 |
+| Legumes gratinados | Acompanhamento | 125 | 36.000 |
 | Onion rings | Acompanhamento | 160 | 48.000 |
 | Refrigerante de cola | Bebida | 6 | 30 |
 | Garrafa d'água | Bebida | 8 | 100 |
@@ -65,6 +70,7 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 | Suco de morango | Bebida | 74 | 22.000 |
 | Chocolate quente | Bebida | 95 | 30.000 |
 | Milkshake | Bebida | 120 | 40.000 |
+| Margarita | Bebida | 150 | 52.000 |
 
 Depois de comprada, a comida sobe de nível:
 - Cada nível soma 5% do valor dela, até o nível 100, em que ela vale 6 vezes mais.
@@ -108,7 +114,7 @@ A loja tem quatro botões de menu. Os três primeiros abrem um menu dela, só co
 - **Lista:** abre um dropdown com Skins e Statistics.
   - Skins vende as skins e escolhe quais a loja usa.
   - Statistics mostra o total que a loja já faturou, a média por segundo do último minuto, quantas comidas vendeu e quantos clientes atendeu.
-- **Casinha:** abre o menu principal, com os Royalties, a compra de lojas, Upgrades, Foods, Prestige, Statistics, Settings, Events e fechar o jogo. Embaixo do dinheiro, mostra quantos Royalties entram por segundo, somando todas as lojas, na média do último minuto. Tudo entre Upgrades e Events aparece no lugar dele, na mesma janela, com um botão de voltar em cima. Upgrades e Foods compram para todas as lojas de uma vez, cada uma com o dinheiro dela, e têm a mesma bolinha dos botões da loja.
+- **Casinha:** abre o menu principal, com os Royalties, a compra de lojas, Upgrades, Foods, Recipes, Prestige, Achievements, Statistics, Settings, Events e fechar o jogo, cada botão com o seu ícone. Embaixo do dinheiro, mostra quantos Royalties entram por segundo, somando todas as lojas, na média do último minuto. Tudo entre Upgrades e Events aparece no lugar dele, na mesma janela, com um botão de voltar em cima. Upgrades e Foods compram para todas as lojas de uma vez, cada uma com o dinheiro dela, e têm a mesma bolinha dos botões da loja.
 
 No menu principal, o X e o Esc fecham tudo, e a casinha volta para a lista do menu. Todas as telas têm o mesmo tamanho do menu. Statistics mostra os mesmos números da loja, somando todas.
 
@@ -152,10 +158,16 @@ A janela Foods do menu principal segue as mesmas regras:
 | Mais clientes | 20% mais clientes por nível | 25, sobe 25% a cada nível |
 | Preço melhor | Cada venda rende 20% a mais por nível | 40, sobe 25% a cada nível |
 | Gorjetas melhores | A chance de gorjeta sobe 0,5 ponto por nível | 1.000, sobe 20% a cada nível |
-| Fome grande | A chance de um pedido completo, com uma comida de cada categoria à venda, sobe 1 ponto por nível | 600, sobe 20% a cada nível |
 | Gorjeta gorda | A gorjeta cresce 5% do valor do pedido por nível | 3.000, sobe 20% a cada nível |
 | Mão de ouro | O que o jogador entrega na mão rende 10% a mais por nível | 2.000, sobe 20% a cada nível |
-| Praça de alimentação | A loja rende 0,5% a mais por nível para cada outra loja do mesmo grupo | 5.000, sobe 20% a cada nível |
+| Prato caprichado | Todos os pratos principais valem 3% a mais por nível | 500, sobe 25% a cada nível |
+| Porção caprichada | Todos os acompanhamentos valem 3% a mais por nível | 600, sobe 25% a cada nível |
+| Copo cheio | Todas as bebidas valem 3% a mais por nível | 700, sobe 25% a cada nível |
+| Luva de gala | O que o Atendente entrega rende 1% a mais por nível | 4.000, sobe 25% a cada nível |
+| Praça de alimentação | A loja rende 0,5% a mais por nível para cada outra loja conectada a ela | 5.000, sobe 20% a cada nível |
+| Pedido completo | Quem pede prato principal, acompanhamento e bebida paga 1% a mais por nível | 6.000, sobe 25% a cada nível |
+| Bandeja dupla | A chance de o Atendente levar 2 comidas na mesma viagem sobe 0,3 ponto por nível | 10.000, sobe 25% a cada nível |
+| Chef de cozinha | O bônus da receita à venda sobe 0,5 ponto por nível: no nível 100, 25% viram 75% | 12.000, sobe 25% a cada nível |
 | Sequência | Cada entrega seguida na mão rende 0,5% a mais por nível que a anterior, até 10 entregas | 8.000, sobe 20% a cada nível |
 | Cliente VIP | A chance de vir um cliente dourado, que paga 5 vezes mais, sobe 0,2 ponto por nível | 15.000, sobe 20% a cada nível |
 | Atendente | Entrega os pedidos sozinho, só com o jogo aberto. Depois do primeiro nível, cada um soma 5% de velocidade | 1.000 o primeiro, 150 o segundo, e sobe 20% a cada nível |
@@ -163,9 +175,12 @@ A janela Foods do menu principal segue as mesmas regras:
 - Todos os upgrades vão até o nível 100.
 - O Atendente é o primeiro da lista, e os outros seguem do mais barato para o mais caro.
 - O Atendente leva um produto a cada 2,5 segundos no primeiro nível. O tempo é provisório.
+- O jogador pode pegar o produto da mão do Atendente, com um clique. A mão dele solta e volta, e a venda passa a ser do jogador, se ele entregar.
 - Ele aparece como uma mão de luva branca e manga vermelha, que descansa no balcão. Quando uma comida cai fora da janela, o braço se estica até ela e traz de volta, no dobro do tempo.
 - A sequência é de cada loja e acaba depois de 8 segundos com cliente esperando sem entrega na mão. Sem cliente esperando, o tempo não passa. O valor que sobe mostra quantas entregas ela tem, como "x3".
-- Mão de ouro e Sequência se somam, e não valem para o Atendente. O menu principal não conta como loja na Praça de alimentação.
+- Mão de ouro e Sequência se somam, e não valem para o Atendente.
+- **Praça de alimentação:** contam as lojas encostadas, direto ou através de outras, com os grupos ligados ou desligados. O menu principal não conta nem faz a ligação entre duas lojas.
+- **Bandeja dupla:** a segunda comida pula para a bandeja no caminho. Ela é do mesmo cliente ou, se ele não quer mais nada do balcão, de outro da mesma loja. Não vale para a ajuda a outras lojas no Three arms.
 - A gorjeta do cliente VIP também é maior, porque segue o valor que ele pagou.
 - As vendas contam até os centavos, para todo nível fazer diferença, mas a tela mostra números inteiros. Os centavos aparecem só no balão da comida e no ganho por segundo.
 
@@ -173,9 +188,9 @@ A janela Foods do menu principal segue as mesmas regras:
 A cada 10 a 20 minutos, com o jogo aberto, um dos quatro eventos acontece em todas as lojas. O nome dele aparece no alto da tela. Vários eventos podem acontecer ao mesmo tempo: um não para o outro. Se o mesmo evento começa de novo, o tempo dele aumenta.
 - **Rush hour (45 segundos):** as lojas ficam sempre com 3 clientes. Quando um sai, o próximo já vem. Lâmpadas coloridas correm em volta das janelas, com brilho, faíscas e confete.
 - **Earthquake (6 segundos):** as lojas tremem, e as comidas do balcão voam para fora num arco, quicam e param no fim da tela, nunca no balcão de outra loja. Elas se espalham pela tela toda, sem cair uma em cima da outra. O Atendente busca as dele, e nas lojas sem ele quem recolhe é o jogador.
-- **Three arms (45 segundos):** toda loja fica com 3 braços, até as que não têm Atendente. Cada braço dá preferência à própria loja. Ele só sai quando os outros braços dela já bastam para os pedidos, só ajuda quem tem mais pedidos que braços prontos, da mais perto para a mais longe, e volta no meio do caminho se fizer falta. Quem recebe é a loja do cliente.
+- **Three arms (45 segundos):** toda loja fica com 3 braços, até as que não têm Atendente, ou 4 se o Atendente já tem 2 mãos. Cada braço dá preferência à própria loja. Ele só sai quando os outros braços dela já bastam para os pedidos, só ajuda quem tem mais pedidos que braços prontos, da mais perto para a mais longe, e volta no meio do caminho se fizer falta. Quem recebe é a loja do cliente.
 - **Money button (20 segundos):** aparece um botão grande, no espaço livre mais perto do meio da tela. Cada aperto dá um quarto da venda média da loja. Quando o jogador aperta, todas as lojas ganham. As mãos dos Atendentes param de atender e apertam também, e aí só ganha a loja dona da mão. Os clientes continuam esperando.
-- **Loja de eventos:** a janela Events, no menu principal, mostra o tempo até o próximo evento sorteado e vende os eventos por Royalties. O evento comprado começa na hora, não muda o próximo sorteio e só pode ser comprado de novo depois de uma espera, que é só dele e conta com o jogo aberto. Cada compra deixa o evento 1,5 vez mais caro. O prestígio zera os preços e as esperas.
+- **Loja de eventos:** a janela Events, no menu principal, mostra o tempo até o próximo evento sorteado e vende os eventos por Royalties. O evento comprado começa na hora, não muda o próximo sorteio e só pode ser comprado de novo depois de uma espera, que é só dele e conta com o jogo aberto. A bolha Short wait diminui essa espera em 25%. Cada compra deixa o evento 1,5 vez mais caro. O prestígio zera os preços e as esperas.
 
 | Evento | Primeiro preço | Espera |
 |---|---|---|
@@ -188,14 +203,15 @@ A cada 10 a 20 minutos, com o jogo aberto, um dos quatro eventos acontece em tod
 - **PENDENTE:** tempos finais.
 
 ## Prestígio
-Leva as lojas para outro universo e recomeça tudo: lojas, dinheiro, Royalties, comidas, upgrades, skins e estatísticas. Só ficam as estrelas, as vantagens permanentes, as opções e o lugar do menu principal.
-- **Universos:** humanos, no começo, e depois orcs, máquinas e bruxas. A única diferença são os clientes. Por enquanto são 3 prestígios, e nas bruxas não há próximo.
+Leva as lojas para outro universo e recomeça tudo: lojas, dinheiro, Royalties, comidas, upgrades, skins e estatísticas. Só ficam as estrelas, as vantagens permanentes, as conquistas, as opções e o lugar do menu principal.
+- **Universos:** humanos, no começo, e depois orcs, máquinas, bruxas, cyberpunk, inferno, fadas, pessoas de gelo, beholders, cidade amarela (uma sátira dos Simpsons) e pessoas animais. O que muda são os clientes e o clima dentro das lojas. São 10 prestígios, e nas pessoas animais não há próximo.
+- **Clima:** cada universo tinge a parede das lojas, com uma luz própria e partículas atrás dos clientes. Orcs: folhas. Máquinas: faíscas. Bruxas: estrelas roxas e verdes. Cyberpunk: chuva neon. Inferno: brasas, com a luz vindo de baixo. Fadas: brilhos. Pessoas de gelo: neve. Beholders: olhos que abrem no escuro. Cidade amarela: nuvens. Pessoas animais: patas. Os humanos não têm efeito.
 - **Portal:** ao confirmar o prestígio, os menus fecham, todos os eventos acabam e os clientes vão embora. Um portal abre no meio da tela e suga as lojas, uma por uma, da mais perto para a mais longe, cada uma com as comidas dela, até as caídas fora. Quando ele some, a primeira loja aparece no universo novo. Dura de 3 a 11 segundos, conforme o número de lojas, e nesse tempo o jogador não mexe em nada.
-- **Meta:** ganhar 10 milhões de Royalties no universo, contando os que já foram gastos. Cada meta é 5 vezes a anterior: 10, 50 e 250 milhões. Uma bolinha acende no menu principal quando dá para ir.
-- **Royalties:** a parte do jogador sobe 10 pontos a cada prestígio: 50%, 60%, 70% e 80%.
-- **Estrelas:** 3 no primeiro prestígio, 5 no segundo e 7 no terceiro. Passar da meta dá mais: com 4 vezes a meta, são o dobro.
-- **Tela de prestígio:** uma janela grande no meio da tela, com um céu estrelado, que abre no lugar do menu principal. Em cima ficam o universo, a meta, as estrelas e o botão de prestígio.
-- **Vantagens permanentes:** ocupam a tela como uma árvore de 14 bolhas, compradas com estrelas. No começo só estão abertas as ligadas à estrela do meio. Comprar uma bolha acende as linhas e abre as ligadas a ela. O mouse em cima mostra o que ela faz. As 14 custam 31 estrelas, e os 3 prestígios dão pelo menos 15.
+- **Meta:** ganhar 10 milhões de Royalties no universo, contando os que já foram gastos. Cada meta é 6 vezes a anterior: 10, 60 e 360 milhões, até 100,8 trilhões no décimo prestígio. Numa simulação de quem compra sempre o melhor, sem parar, os 10 levam de 45 a 50 horas. Uma bolinha acende no menu principal e na casinha de todas as lojas quando dá para ir.
+- **Royalties:** a parte do jogador sobe 10 pontos a cada prestígio: 50% no começo, 60% nos orcs, até 150% nas pessoas animais.
+- **Estrelas:** 3 no primeiro prestígio e 2 a mais em cada um dos seguintes, até 21 no décimo. Passar da meta dá mais: com 4 vezes a meta, são o dobro.
+- **Tela de prestígio:** uma janela grande no meio da tela, com um céu estrelado, que abre no lugar do menu principal. Começa sempre no tamanho 2, e dá para mudar nos botões dela. À esquerda fica a viagem: o planeta de agora, a meta e o próximo planeta, com o botão de prestígio embaixo dele. Os planetas giram. O caminho entre eles acende conforme a meta, e o próximo fica apagado até ela ser batida. Cada universo tem o seu planeta. À direita ficam as estrelas e a árvore.
+- **Vantagens permanentes:** ocupam a tela como uma árvore de 21 bolhas, compradas com estrelas. No começo só estão abertas as ligadas à estrela do meio. Comprar uma bolha acende as linhas e abre as ligadas a ela. O mouse em cima mostra o que ela faz. As 21 custam 55 estrelas, e os 10 prestígios dão pelo menos 120.
 
 | Bolha | O que faz | Estrelas | Abre depois de |
 |---|---|---|---|
@@ -212,22 +228,79 @@ Leva as lojas para outro universo e recomeça tudo: lojas, dinheiro, Royalties, 
 | Branch II | Começa cada universo com mais uma loja, e dá uma na hora | 3 | Branch I |
 | Staff | Toda loja já vem com o Atendente. As abertas também recebem | 2 | começo |
 | Quick hands | Atendentes 25% mais rápidos | 2 | Staff |
+| Two hands | Todo Atendente tem 2 mãos, cada uma com a sua entrega | 5 | Quick hands |
+| Manager I | Um mini gerente, que dá 10% a mais em cada venda da loja em que está | 3 | Branch I |
+| Manager II | Mais um mini gerente | 4 | Manager I |
+| Manager III | Mais um mini gerente | 5 | Manager II |
+| Short wait | A espera para comprar de novo um evento é 25% menor | 2 | Discount |
 | Fame | Clientes chegam 25% mais rápido | 2 | começo |
+| Double order | Cada comida do pedido tem 30% de chance de vir 2 vezes | 2 | Fame |
+| Triple order | A comida repetida pode vir até 3 vezes | 3 | Double order |
 
-- **PENDENTE:** valores finais, os outros universos e o que acontece depois do último.
+- **Mini gerentes:** andam em cima do balcão, na frente das comidas, sem atrapalhar o mouse. De 25 a 50 segundos depois, pulam num arco para outra loja, e um "+10%" aparece na chegada. No ar, nenhuma loja ganha com eles. No Earthquake, eles caem no fim da tela, ficam deitados até acabar e pulam de volta para a mesma loja, que só então volta a ganhar. Cada um procura uma loja sem gerente e, se todas já têm, troca de lugar com o de lá. Com uma loja só, ficam nela, e os bônus se somam.
+- **PENDENTE:** valores finais, o que acontece depois do último universo e o que fazer com as estrelas que sobram: a partir do sétimo prestígio já dá para ter a árvore inteira.
 
-## Combos
-Uma loja que vende as 3 comidas de um combo ao mesmo tempo ganha mais em todas as vendas. Os combos de cada comida aparecem no balão dela, e a loja mostra o nome ao formar um.
+## Conquistas
+Ficam em Achievements, no menu principal: uma estante de troféus grande, no meio da tela, com um nicho para cada conquista. As 50 aparecem de uma vez, 10 por prateleira, separadas por assunto. Em cima ficam quantas já foram desbloqueadas e uma barra. Trancada, o nicho fica escuro e só dá para ver o formato. Desbloqueada, ele acende e brilha. Com o mouse em cima, a imagem cresce e um balão mostra o que é preciso fazer, quanto falta e o prêmio, se houver. Ao desbloquear, um aviso aparece no alto da tela. Se forem várias de uma vez, o aviso diz quantas são, com os nomes embaixo, um pouco menores.
 
-| Combo | Comidas | Bônus |
-|---|---|---|
-| Classic | Hamburger, Fries, Cola | +15% |
-| Trattoria | Pizza, Breadsticks, Grape soda | +35% |
-| Taco night | Tacos, Nachos, Lemon soda | +35% |
-| Family dinner | Chicken bucket, Mashed potatoes, Orange soda | +40% |
-| Light lunch | Sushi, Salad, Water | +60% |
-| Sunday lunch | Feijoada, Rice, Orange juice | +60% |
-| Barbecue | BBQ ribs, Onion rings, Milkshake | +25% |
+| Conquista | O que é preciso fazer |
+|---|---|
+| Service I a IV | Atender 1.000, 10.000, 100.000 e 500.000 clientes |
+| Kitchen I a IV | Vender 10.000, 100.000, 200.000 e 1 milhão de comidas |
+| Earnings I a IV | Faturar 100 mil, 1 milhão, 10 milhões e 1 bilhão com uma só loja |
+| Prestige I a X | Uma para cada prestígio |
+| Stores I e II | Comprar 1 e 5 lojas |
+| Stores III | Ter o máximo de lojas, que é o limite do `ExpansionSettings` (hoje 10) |
+| Main dishes I e II | Desbloquear 5 e 10 pratos principais |
+| Sides I e II | Desbloquear 5 e 10 acompanhamentos |
+| Drinks I e II | Desbloquear 5 e 10 bebidas |
+| Frames I e II | Comprar 5 e 10 molduras diferentes. Hoje só existem 5 pagas |
+| Backgrounds I e II | Comprar 5 e 10 fundos diferentes. Hoje só existem 5 pagos |
+| Top upgrade | Chegar ao nível 100 em qualquer upgrade |
+| Top recipe | Chegar ao nível 100 com qualquer comida |
+| Perks I, II e III | Comprar 5, 10 e 15 vantagens permanentes |
+| Events I, II e III | Ver 10, 50 e 200 eventos, sorteados ou comprados |
+| VIPs I, II e III | Atender 10, 100 e 1.000 clientes VIP |
+| Combos I e II | Descobrir 3 e 7 receitas |
+| Food square (Quadradão) | Encaixar 4 lojas num quadrado de 2 por 2, sem nenhuma outra encaixada |
+| Make the L (Faz o L) | Encaixar as lojas em forma de L. Dá 50% de desconto para comprar a Picanha, para sempre |
+
+- São 50 conquistas. Clientes, VIPs, comidas vendidas, eventos, combos e lojas compradas somam todos os universos. O faturamento é o de uma loja num universo.
+- A loja do começo e as que o prestígio dá não contam como compradas, mas contam para ter o máximo de lojas. Comidas e skins contam uma vez cada, mesmo em várias lojas, e continuam contando depois do prestígio. A comida que vem de graça conta, e as skins grátis não.
+- **Faz o L:** uma coluna de 3 lojas ou mais e, saindo da base dela para a direita, uma fileira de mais 2 ou mais, como 3 de altura e 3 de largura. Nenhuma outra loja pode estar encaixada nelas. O menu principal não conta.
+- Só apagar o progresso, em Settings, tranca as conquistas de novo.
+
+## Combos e receitas
+Uma loja que vende as 3 comidas de um combo ao mesmo tempo ganha 25% a mais em todas as vendas. Os combos são secretos: o jogador descobre um ao colocar as 3 comidas à venda na mesma loja. Um aviso no alto da tela mostra o nome, as comidas e o bônus, e a receita entra na tela de Receitas.
+
+- A tela fica em Recipes, no menu principal: um cardápio de restaurante aberto, no meio da tela, com um item para cada receita, das mais baratas para as mais caras, e quantas já foram descobertas.
+- Linhas douradas separam as receitas. A rolagem é livre, como nas outras telas.
+- No lugar de cada uma que falta há uma cloche fechada, a tampa de prato de restaurante, sem nenhuma pista das comidas. As descobertas mostram o nome, as 3 comidas, uma frase e o bônus.
+- O balão de uma comida mostra as receitas dela que já foram descobertas e quantas faltam.
+- As receitas continuam depois de um prestígio. Só apagar o progresso esconde de novo.
+
+| Receita | Prato principal | Acompanhamento | Bebida |
+|---|---|---|---|
+| Clássico | Hambúrguer | Batata | Refrigerante de cola |
+| Lanchonete | Hambúrguer | Onion rings | Milkshake |
+| Dia de jogo | Hot dog | Nachos | Refrigerante de cola |
+| Dogão paulista | Hot dog | Purê de batata | Refrigerante de uva |
+| Padaria | Esfiha | Queijos | Café |
+| Mesa árabe | Esfiha | Salada | Suco de morango |
+| Noite mexicana | Tacos | Nachos | Margarita |
+| Almoço mexicano | Burrito | Arroz | Refrigerante de limão |
+| Cantina | Pizza | Breadsticks | Refrigerante de uva |
+| Noite da pizza | Pizza | Queijos | Refrigerante de cola |
+| Jantar em família | Balde de frango | Purê de batata | Refrigerante de laranja |
+| Almoço caseiro | Balde de frango | Legumes gratinados | Suco de morango |
+| Dia de praia | Balde de frango | Farofa | Suco de abacaxi |
+| Almoço leve | Sushi | Salada | Garrafa d'água |
+| Almoço de domingo | Feijoada | Arroz | Suco de laranja |
+| Feijoada completa | Feijoada | Farofa | Suco de laranja |
+| Churrasco | Picanha | Farofa | Margarita |
+| Rodízio | Picanha | Queijos | Suco de abacaxi |
+| Barbecue | Costela com barbecue | Onion rings | Milkshake |
+| Casa de carnes | Costela com barbecue | Legumes gratinados | Refrigerante de limão |
 
 - **PENDENTE:** bônus finais.
 
@@ -264,3 +337,7 @@ Só mudam o que se vê e se ouve, nunca as regras.
 - O acompanhamento e a bebida rendem perto do prato principal da mesma fase, para compensar vender os três quando o atendimento é rápido.
 - O progresso é salvo sozinho a cada pagamento, ao mover ou mudar o tamanho de uma janela e ao fechar: Royalties, barracas, grupos, e de cada loja o dinheiro, as estatísticas, as comidas, os upgrades e as skins, e lugar e tamanho das janelas.
 - A parte idle é o Atendente, que entrega os pedidos sozinho.
+
+## Peso do jogo
+- Medido em 2026-12-31 num i7-13650HX com RTX 4060, com 10 lojas: cerca de 35% de um núcleo do processador a 60 FPS, e 70% a 143 FPS na Rush hour. Usa uns 300 MB de memória, e a build ocupa 190 MB.
+- **PENDENTE:** requisitos mínimos, a testar num notebook simples, sem placa de vídeo dedicada.

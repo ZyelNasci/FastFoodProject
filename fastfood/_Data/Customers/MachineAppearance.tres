@@ -14,7 +14,7 @@
 
 [resource]
 script = ExtResource("script")
-Body = ExtResource("Machine_Body")
+Bodies = Array[Texture2D]([ExtResource("Machine_Body")])
 Faces = Array[Texture2D]([ExtResource("Machine_Faces_Screen"), ExtResource("Machine_Faces_Lens"), ExtResource("Machine_Faces_Bulbs")])
 SkinTones = PackedColorArray(0.7843, 0.8314, 0.8941, 1, 0.9098, 0.7529, 0.5412, 1, 0.6588, 0.7843, 0.7059, 1, 0.9098, 0.6588, 0.6275, 1, 0.7216, 0.7216, 0.8471, 1, 0.9412, 0.8784, 0.6275, 1)
 ClothesColors = PackedColorArray(0.3529, 0.5412, 0.7529, 1, 0.7843, 0.4784, 0.2902, 1, 0.5412, 0.5412, 0.6039, 1, 0.7529, 0.3137, 0.3137, 1, 0.3529, 0.6275, 0.502, 1, 0.8471, 0.6588, 0.251, 1)

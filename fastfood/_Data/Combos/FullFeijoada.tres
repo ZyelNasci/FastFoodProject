@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ComboData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/ComboData.cs" id="1_script"]
+[ext_resource type="Script" path="res://_Scripts/Data/FoodData.cs" id="2_food"]
+[ext_resource type="Resource" path="res://_Data/Foods/Feijoada.tres" id="Feijoada"]
+[ext_resource type="Resource" path="res://_Data/Foods/Farofa.tres" id="Farofa"]
+[ext_resource type="Resource" path="res://_Data/Foods/JuiceOrange.tres" id="JuiceOrange"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Full feijoada"
+Details = "Crunchy farofa and fresh orange."
+Foods = Array[ExtResource("2_food")]([ExtResource("Feijoada"), ExtResource("Farofa"), ExtResource("JuiceOrange")])
+Bonus = 0.25

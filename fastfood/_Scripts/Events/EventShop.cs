@@ -28,6 +28,12 @@ public class EventShop
         return Math.Round(price * (1.0 - _prestige.GetBonus(PerkType.EventDiscount)));
     }
 
+    // Espera entre uma compra e outra, em segundos, já com a vantagem permanente
+    public double GetFullCooldown(GameEventData gameEvent)
+    {
+        return gameEvent.Cooldown * (1.0 - _prestige.GetBonus(PerkType.EventCooldown));
+    }
+
     // Quanto falta para poder comprar de novo, em segundos
     public double GetCooldown(GameEventData gameEvent)
     {
@@ -46,7 +52,7 @@ public class EventShop
         if (GetCooldown(gameEvent) > 0.0 || !_royalties.TrySpend(GetPrice(gameEvent))) return false;
 
         _counts[gameEvent.Id] = _counts.GetValueOrDefault(gameEvent.Id) + 1;
-        _cooldowns[gameEvent.Id] = gameEvent.Cooldown;
+        _cooldowns[gameEvent.Id] = GetFullCooldown(gameEvent);
         return true;
     }
 
