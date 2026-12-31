@@ -22,6 +22,8 @@
 [ext_resource type="Texture2D" path="res://_Sprites/Placeholder/Attendant/Tray.png" id="24_tray"]
 
 [ext_resource type="Script" path="res://_Scripts/Effects/UniverseMood.cs" id="25_mood"]
+[ext_resource type="Texture2D" path="res://_Sprites/Placeholder/Attendant/HandOpenLeft.png" id="26_open_left"]
+[ext_resource type="Texture2D" path="res://_Sprites/Placeholder/Attendant/HandClosedLeft.png" id="27_closed_left"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_68vxo"]
 size = Vector2(144, 21)
@@ -176,8 +178,9 @@ visible = false
 texture_filter = 1
 position = Vector2(70, 83)
 script = ExtResource("18_hand")
-OpenHand = ExtResource("19_open")
-ClosedHand = ExtResource("20_closed")
+OpenHand = ExtResource("26_open_left")
+ClosedHand = ExtResource("27_closed_left")
+IsLeftHand = true
 Sleeve = ExtResource("21_sleeve")
 RestPosition = Vector2(-20, 47)
 Tray = ExtResource("24_tray")
@@ -197,8 +200,9 @@ visible = false
 texture_filter = 1
 position = Vector2(70, 83)
 script = ExtResource("18_hand")
-OpenHand = ExtResource("19_open")
-ClosedHand = ExtResource("20_closed")
+OpenHand = ExtResource("26_open_left")
+ClosedHand = ExtResource("27_closed_left")
+IsLeftHand = true
 Sleeve = ExtResource("21_sleeve")
 RestPosition = Vector2(-20, 47)
 CrowdedRestPosition = Vector2(-57, 47)

@@ -298,7 +298,7 @@ public partial class FoodStore : FloatingWindow
     {
         const float step = 8f;
 
-        Vector2 screen = GetViewportRect().Size;
+        Rect2 screen = Screens.At(VisibleRect);
         List<FoodStore> stores = GetTree().GetNodesInGroup(GroupName).OfType<FoodStore>().ToList();
         List<Rect2> windows = stores.Select(store => store.VisibleRect).ToList();
         List<(float X, float HalfWidth)> fallen = stores
@@ -309,17 +309,17 @@ public partial class FoodStore : FloatingWindow
 
         // Em cada lugar, quanto espaço sobra até o que caiu mais perto
         var places = new List<(float X, float Space)>();
-        for (float x = halfSize.X; x <= screen.X - halfSize.X; x += step)
+        for (float x = screen.Position.X + halfSize.X; x <= screen.End.X - halfSize.X; x += step)
         {
-            var landing = new Rect2(x - halfSize.X, screen.Y - halfSize.Y * 2f, halfSize * 2f);
+            var landing = new Rect2(x - halfSize.X, screen.End.Y - halfSize.Y * 2f, halfSize * 2f);
             bool isInFront = x > VisibleRect.Position.X && x < VisibleRect.End.X;
             if (isInFront || windows.Any(window => window.Intersects(landing))) continue;
 
-            float space = fallen.Select(other => Mathf.Abs(other.X - x) - other.HalfWidth - halfSize.X).DefaultIfEmpty(screen.X).Min();
+            float space = fallen.Select(other => Mathf.Abs(other.X - x) - other.HalfWidth - halfSize.X).DefaultIfEmpty(screen.Size.X).Min();
             places.Add((x, space));
         }
 
-        if (places.Count == 0) return (float)GD.RandRange(halfSize.X, screen.X - halfSize.X);
+        if (places.Count == 0) return (float)GD.RandRange(screen.Position.X + halfSize.X, screen.End.X - halfSize.X);
 
         List<(float X, float Space)> roomy = places.Where(place => place.Space >= halfSize.X).ToList();
         return roomy.Count > 0 ? roomy[GD.RandRange(0, roomy.Count - 1)].X : places.MaxBy(place => place.Space).X;

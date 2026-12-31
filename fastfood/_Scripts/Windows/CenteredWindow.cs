@@ -27,11 +27,12 @@ public abstract partial class CenteredWindow : PopupWindow
         GetNode<PixelButton>("TopBar/BackButton").Pressed += GoBack;
     }
 
-    // Fecha o menu principal e abre no meio da tela
+    // Fecha o menu principal e abre no meio do monitor em que ele estava
     public virtual void OpenFor(MainMenuWindow menu)
     {
+        Rect2 screen = Screens.At(menu.VisibleRect);
         menu.Close();
-        CenterOnScreen();
+        CenterOnScreen(screen);
         Open();
     }
 
@@ -42,15 +43,14 @@ public abstract partial class CenteredWindow : PopupWindow
         MainMenuWindow.Find(GetTree()).Open();
     }
 
-    // Vai para o meio da tela, no tamanho de abertura ou no maior que couber abaixo dele
-    private void CenterOnScreen()
+    // Vai para o meio do monitor, no tamanho de abertura ou no maior que couber abaixo dele
+    private void CenterOnScreen(Rect2 screen)
     {
-        Vector2 screen = GetViewportRect().Size;
         int index = Mathf.Min(OpeningSize, WindowSettings.Scales.Length - 1);
-        while (index > 0 && !Fits(index, screen))
+        while (index > 0 && !Fits(index, screen.Size))
             index--;
 
-        PlaceAt(index, (screen - GetSnapSize(index)) / 2f);
+        PlaceAt(index, screen.Position + (screen.Size - GetSnapSize(index)) / 2f);
     }
 
     // Diz se a janela cabe na tela em um dos tamanhos da lista

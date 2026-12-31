@@ -17,8 +17,6 @@
 [resource]
 script = ExtResource("1_script")
 Universes = Array[ExtResource("2_universe")]([ExtResource("Humans"), ExtResource("Orcs"), ExtResource("Machines"), ExtResource("Witches"), ExtResource("Cyberpunk"), ExtResource("Inferno"), ExtResource("Fairies"), ExtResource("IcePeople"), ExtResource("Beholders"), ExtResource("YellowTown"), ExtResource("AnimalPeople")])
-FirstGoal = 10000000.0
-GoalMultiplier = 6.0
+Goals = PackedFloat64Array(150000000, 1500000000, 8000000000, 35000000000, 100000000000, 250000000000, 600000000000, 1600000000000, 3500000000000, 6000000000000)
 RoyaltyRatePerPrestige = 0.1
-FirstStars = 3
-ExtraStarsPerPrestige = 2
+StarGrowth = 0.55

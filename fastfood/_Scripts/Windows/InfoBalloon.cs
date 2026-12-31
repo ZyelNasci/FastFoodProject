@@ -173,16 +173,16 @@ public partial class InfoBalloon : PanelContainer
         Scale = window.Scale;
         Size = GetCombinedMinimumSize();
 
-        Vector2 screen = GetViewportRect().Size;
+        Rect2 screen = Screens.At(source.GetGlobalRect());
         Vector2 size = Size * Scale;
         float gap = (TailLength + 1) * Scale.X;
         Rect2 area = window.HasInfoBesideItem ? source.GetGlobalRect() : window.VisibleRect;
         float centerY = source.GetGlobalRect().GetCenter().Y;
 
-        _isOnLeft = area.End.X + gap + size.X > screen.X;
+        _isOnLeft = area.End.X + gap + size.X > screen.End.X;
         float x = _isOnLeft ? area.Position.X - gap - size.X : area.End.X + gap;
-        float y = Mathf.Clamp(centerY - size.Y / 2f, 0f, Mathf.Max(screen.Y - size.Y, 0f));
-        GlobalPosition = new Vector2(Mathf.Max(x, 0f), y).Round();
+        float y = Mathf.Clamp(centerY - size.Y / 2f, screen.Position.Y, Mathf.Max(screen.End.Y - size.Y, screen.Position.Y));
+        GlobalPosition = new Vector2(Mathf.Max(x, screen.Position.X), y).Round();
 
         // A ponta segue o item, sem chegar nos cantos do balão
         const float corner = TailLength + 2f;
@@ -191,12 +191,12 @@ public partial class InfoBalloon : PanelContainer
         QueueRedraw();
     }
 
-    // Diz se a posição está na parte visível da lista com rolagem, quando o controle está em uma
+    // Diz se a posição está na parte visível da lista com rolagem ou da área que se arrasta, quando o controle está em uma
     private static bool IsInsideScroll(Control source, Vector2 position)
     {
         for (Node node = source.GetParent(); node is Control parent; node = node.GetParent())
         {
-            if (parent is ScrollContainer && !parent.GetGlobalRect().HasPoint(position)) return false;
+            if (parent.ClipContents && !parent.GetGlobalRect().HasPoint(position)) return false;
         }
 
         return true;

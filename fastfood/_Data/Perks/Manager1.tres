@@ -12,5 +12,5 @@ Icon = ExtResource("2_icon")
 Type = 12
 Bonus = 1
 Cost = 3
-Position = Vector2(80, -80)
+Position = Vector2(100, -103)
 Parents = Array[ExtResource("1_script")]([ExtResource("3_parent")])

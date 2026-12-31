@@ -10,7 +10,7 @@ public partial class PrestigeManager : Node
     public const string Section = "prestige";
 
     private const string CountKey = "count";
-    private const string StarsKey = "stars";
+    private const string OldStarsKey = "stars";
     private const string PerksKey = "unlocked_perks";
     private const string OldPerksKey = "perks";
     private const string EarnedKey = "run_royalties";
@@ -33,8 +33,9 @@ public partial class PrestigeManager : Node
     // Quantas vezes o jogador já fez prestígio
     public int Count { get; private set; }
 
-    // Estrelas para gastar
-    public int Stars { get; private set; }
+    // Estrelas para gastar: as de todos os prestígios já feitos, menos o preço das vantagens compradas. Nunca é guardado no save, para a conta
+    // fechar no último prestígio mesmo se os preços mudarem
+    public int Stars => Mathf.Max(GetStarsUpTo(Count) - Perks.Where(IsOwned).Sum(perk => perk.Cost), 0);
 
     // Royalties ganhos neste universo, até os que já foram gastos
     public double Earned { get; private set; }
@@ -50,7 +51,7 @@ public partial class PrestigeManager : Node
     public bool IsTraveling { get; set; }
 
     // Quantos Royalties é preciso ganhar neste universo para o próximo prestígio
-    public double Goal => _settings.FirstGoal * Math.Pow(_settings.GoalMultiplier, Count);
+    public double Goal => _settings.Goals[Mathf.Min(Count, _settings.Goals.Length - 1)];
 
     // Diz se já dá para ir para o próximo universo
     public bool CanPrestige => Next != null && Earned >= Goal;
@@ -59,8 +60,11 @@ public partial class PrestigeManager : Node
     public double RoyaltyBonus => _settings.RoyaltyRatePerPrestige * Count;
     public double NextRoyaltyBonus => _settings.RoyaltyRatePerPrestige;
 
-    // Estrelas que o prestígio dá agora. Passar da meta dá mais, só que cada vez menos
-    public int StarReward => Mathf.FloorToInt((_settings.FirstStars + _settings.ExtraStarsPerPrestige * Count) * Math.Sqrt(Math.Max(Earned / Goal, 1.0)));
+    // Estrelas que o próximo prestígio dá
+    public int StarReward => Next == null ? 0 : GetStarsUpTo(Count + 1) - GetStarsUpTo(Count);
+
+    // Todas as vantagens da árvore
+    private IReadOnlyList<PerkData> Perks => GetNode<ContentCatalog>("/root/ContentCatalog").Perks;
 
     private readonly HashSet<string> _perks = new();
 
@@ -80,6 +84,20 @@ public partial class PrestigeManager : Node
         _save.ProgressReset += Clear;
     }
 
+    // Soma das estrelas dos primeiros prestígios. A de todos é exatamente o preço da árvore inteira, e cada um dá um pouco mais que o anterior
+    private int GetStarsUpTo(int prestiges)
+    {
+        int last = _settings.Universes.Length - 1;
+        double share = GetStarWeight(Mathf.Min(prestiges, last)) / GetStarWeight(last);
+        return (int)Math.Round(Perks.Sum(perk => perk.Cost) * share, MidpointRounding.AwayFromZero);
+    }
+
+    // Peso dos primeiros prestígios na divisão das estrelas
+    private double GetStarWeight(int prestiges)
+    {
+        return prestiges + _settings.StarGrowth * prestiges * (prestiges - 1) / 2.0;
+    }
+
     // Conta os Royalties que entraram, para a meta
     public void AddEarned(double royalties)
     {
@@ -92,7 +110,6 @@ public partial class PrestigeManager : Node
     {
         if (!CanPrestige) return;
 
-        Stars += StarReward;
         Count++;
         Earned = 0;
         _hasArrived = true;
@@ -129,7 +146,7 @@ public partial class PrestigeManager : Node
     public float GetBonus(PerkType type)
     {
         if (!_bonuses.TryGetValue(type, out float bonus))
-            _bonuses[type] = bonus = GetNode<ContentCatalog>("/root/ContentCatalog").Perks.Where(perk => perk.Type == type && IsOwned(perk)).Sum(perk => perk.Bonus);
+            _bonuses[type] = bonus = Perks.Where(perk => perk.Type == type && IsOwned(perk)).Sum(perk => perk.Bonus);
 
         return bonus;
     }
@@ -139,7 +156,6 @@ public partial class PrestigeManager : Node
     {
         if (!CanBuy(perk)) return;
 
-        Stars -= perk.Cost;
         _perks.Add(perk.Id);
         _bonuses.Clear();
         _save.RequestSave();
@@ -157,9 +173,12 @@ public partial class PrestigeManager : Node
     private void Load(ConfigFile data)
     {
         Count = Mathf.Max(data.GetValue(Section, CountKey, 0).AsInt32(), 0);
-        Stars = Mathf.Max(data.GetValue(Section, StarsKey, 0).AsInt32(), 0);
         _perks.UnionWith(data.GetValue(Section, PerksKey, System.Array.Empty<string>()).AsStringArray());
         LoadOldPerks(data);
+
+        // As estrelas já foram guardadas no save. Agora são calculadas
+        if (data.HasSectionKey(Section, OldStarsKey))
+            data.EraseSectionKey(Section, OldStarsKey);
 
         Earned = data.HasSectionKey(Section, EarnedKey)
             ? data.GetValue(Section, EarnedKey).AsDouble()
@@ -184,7 +203,6 @@ public partial class PrestigeManager : Node
     private void WriteSave(ConfigFile data)
     {
         data.SetValue(Section, CountKey, Count);
-        data.SetValue(Section, StarsKey, Stars);
         data.SetValue(Section, PerksKey, _perks.ToArray());
         data.SetValue(Section, EarnedKey, Earned);
     }
@@ -193,7 +211,6 @@ public partial class PrestigeManager : Node
     private void Clear()
     {
         Count = 0;
-        Stars = 0;
         Earned = 0;
         _perks.Clear();
         _bonuses.Clear();

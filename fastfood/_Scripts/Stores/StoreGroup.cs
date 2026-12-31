@@ -148,6 +148,7 @@ public partial class StoreGroup : Draggable
     public override void StartDragging()
     {
         base.StartDragging();
+        SetCarried(true);
         _isSnapped = true;
         BringToFront();
         foreach (FloatingWindow store in _members)
@@ -156,12 +157,21 @@ public partial class StoreGroup : Draggable
         SoundManager.Play(Sfx.Grab, 0.65f, -6f);
     }
 
-    // Salva os lugares novos ao soltar
+    // Encaixa o grupo no monitor em que ele foi solto e salva os lugares novos
     public override void StopDragging()
     {
         base.StopDragging();
+        SetCarried(false);
+        MoveBy(Vector2.Zero);
         GetNode<SaveManager>("/root/SaveManager").RequestSave();
         SoundManager.Play(Sfx.Drop, 0.65f, -6f);
+    }
+
+    // Avisa as barracas que o grupo está na mão do jogador, para elas poderem passar de um monitor para o outro
+    private void SetCarried(bool carried)
+    {
+        foreach (FloatingWindow store in _members)
+            store.IsCarriedByGroup = carried;
     }
 
     // Move todas as barracas juntas, encaixando o grupo na moldura de outro ou em uma barraca solta
@@ -192,8 +202,9 @@ public partial class StoreGroup : Draggable
         float scale = GetBarScale(plan.Sizes);
         Rect2 bounds = StoreArranger.GetBounds(plan.Areas);
         Vector2 size = bounds.Size + new Vector2(0f, BarHeight * scale);
+        Rect2 screen = Screens.At(Frame);
         Vector2 corner = center - place * scale - new Vector2(size.X, 0f);
-        corner = corner.Clamp(Vector2.Zero, (GetViewportRect().Size - size).Max(Vector2.Zero)).Round();
+        corner = corner.Clamp(screen.Position, (screen.End - size).Max(screen.Position)).Round();
 
         BringToFront();
         Vector2 offset = corner + new Vector2(0f, BarHeight * scale) - bounds.Position;
@@ -209,7 +220,7 @@ public partial class StoreGroup : Draggable
     private void UpdatePlans()
     {
         var key = new System.HashCode();
-        key.Add(GetViewportRect().Size);
+        key.Add(Screens.At(Frame).Size);
         foreach (FloatingWindow member in _members)
         {
             key.Add(member.GetInstanceId());
@@ -235,7 +246,7 @@ public partial class StoreGroup : Draggable
         List<int> sizes = _members.Select(member => member is FoodStore ? StepIndex(member, direction) : member.SizeIndex).ToList();
         if (!_members.Where((member, i) => member.SizeIndex != sizes[i]).Any()) return null;
 
-        Vector2 space = GetViewportRect().Size - new Vector2(0f, BarHeight * GetBarScale(sizes));
+        Vector2 space = Screens.At(Frame).Size - new Vector2(0f, BarHeight * GetBarScale(sizes));
         List<Rect2> areas = StoreArranger.Arrange(_members.Select(member => member.SnapRect).ToList(),
             _members.Select((member, i) => member.GetSnapSize(sizes[i])).ToList(), space);
         return areas == null ? null : new Plan(sizes, areas);
@@ -285,10 +296,10 @@ public partial class StoreGroup : Draggable
         Rect2 stores = _members.Select(store => store.OuterRect)
             .Aggregate((a, b) => a.Merge(b));
         Rect2 area = Frame.Merge(stores);
-        Vector2 screen = GetViewportRect().Size;
+        Rect2 screen = GetLimits(area);
         offset = new Vector2(
-            LimitOffset(offset.X, area.Position.X, area.End.X, stores.Position.X, stores.End.X, screen.X),
-            LimitOffset(offset.Y, area.Position.Y, area.End.Y, stores.Position.Y, stores.End.Y, screen.Y)).Round();
+            LimitOffset(offset.X, area.Position.X, area.End.X, stores.Position.X, stores.End.X, screen.Position.X, screen.End.X),
+            LimitOffset(offset.Y, area.Position.Y, area.End.Y, stores.Position.Y, stores.End.Y, screen.Position.Y, screen.End.Y)).Round();
         if (offset == Vector2.Zero) return false;
 
         foreach (FloatingWindow store in _members)
@@ -299,12 +310,24 @@ public partial class StoreGroup : Draggable
     }
 
     // Limita o movimento numa direção. Se o grupo com a barra não cabe na tela, só as barracas contam, e se nem elas cabem, não move
-    private static float LimitOffset(float offset, float start, float end, float storesStart, float storesEnd, float screen)
+    private static float LimitOffset(float offset, float start, float end, float storesStart, float storesEnd, float screenStart, float screenEnd)
     {
+        float screen = screenEnd - screenStart;
         if (end - start > screen)
             (start, end) = (storesStart, storesEnd);
 
-        return end - start > screen ? 0f : Mathf.Clamp(offset, -start, screen - end);
+        return end - start > screen ? 0f : Mathf.Clamp(offset, screenStart - start, screenEnd - end);
+    }
+
+    // Área em que o grupo pode ficar: o monitor dele ou, na mão do jogador, todos. Também vale para todos se ele não cabe em um só,
+    // ou se tem barracas inteiras em mais de um
+    private Rect2 GetLimits(Rect2 area)
+    {
+        Rect2 screen = Screens.At(area);
+        bool fits = area.Size.X <= screen.Size.X && area.Size.Y <= screen.Size.Y;
+        bool isSplit = _members.Any(member => Screens.At(member.OuterRect) != screen)
+            && _members.All(member => Screens.At(member.OuterRect).Encloses(member.OuterRect));
+        return IsDragging || !fits || isSplit ? Screens.All : screen;
     }
 
     // Área da moldura na tela

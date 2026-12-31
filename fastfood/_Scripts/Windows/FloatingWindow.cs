@@ -65,6 +65,12 @@ public partial class FloatingWindow : Draggable
     // Meio da janela, dentro dela. Uma janela esticada cresce para a direita e para baixo do centro original
     public Vector2 Middle => Extra / 2f;
 
+    // Diz se o grupo desta janela está na mão do jogador
+    public bool IsCarriedByGroup { get; set; }
+
+    // Diz se ela pode ficar entre dois monitores, o que só acontece no meio de um arrasto
+    public virtual bool CanCrossScreens => IsBeingMoved || IsCarriedByGroup;
+
     protected SaveManager SaveManager { get; private set; }
 
     // Seção desta janela no save
@@ -130,6 +136,8 @@ public partial class FloatingWindow : Draggable
         if (SaveId == "")
             GD.PushError($"A janela '{Name}' está sem SaveId.");
 
+        // Vai logo para o lugar salvo, porque o tamanho máximo depende do monitor
+        GlobalPosition = SaveManager.Data.GetValue(SaveSection, PositionKey, GlobalPosition).AsVector2();
         int savedSize = SaveManager.Data.GetValue(SaveSection, SizeKey, DefaultSizeIndex).AsInt32();
         SetSizeIndex(Mathf.Clamp(savedSize, MinSizeIndex, WindowSettings.Scales.Length - 1));
         if (CanStretch)
@@ -139,7 +147,7 @@ public partial class FloatingWindow : Draggable
                 SaveManager.Data.GetValue(SaveSection, SlackKey, Vector2.Zero).AsVector2());
         }
 
-        DragTo(SaveManager.Data.GetValue(SaveSection, PositionKey, GlobalPosition).AsVector2());
+        DragTo(GlobalPosition);
     }
 
     // Desenha o contorno extra atrás da janela, com os cantos arredondados iguais aos da imagem
@@ -170,12 +178,40 @@ public partial class FloatingWindow : Draggable
     {
         SaveManager = GetNode<SaveManager>("/root/SaveManager");
         SaveManager.Saving += WriteSave;
+        Screens.Changed += OnScreensChanged;
     }
 
     // Deixa de participar do save
     public override void _ExitTree()
     {
         SaveManager.Saving -= WriteSave;
+        Screens.Changed -= OnScreensChanged;
+    }
+
+    // Um monitor que sumiu pode ter deixado a janela fora da tela
+    private void OnScreensChanged()
+    {
+        if (IsNodeReady())
+            SettleOnScreen();
+    }
+
+    // Fica inteira no monitor em que está. Se for grande demais para ele, diminui
+    public void SettleOnScreen()
+    {
+        if (CanStretch)
+            SetImageSize(_imageSize, _slack);
+
+        while (!FitsScreen() && CanStepSize(-1))
+            StepSize(-1, GlobalPosition);
+
+        DragTo(GlobalPosition);
+    }
+
+    // Diz se ela cabe no monitor em que está
+    private bool FitsScreen()
+    {
+        Vector2 space = Screens.At(OuterRect).Size;
+        return OuterRect.Size.X <= space.X && OuterRect.Size.Y <= space.Y;
     }
 
     // Ao pegar a janela, a que está colada também vem para a frente
@@ -187,16 +223,18 @@ public partial class FloatingWindow : Draggable
         Bounce(0.02f);
     }
 
-    // Salva o lugar novo ao terminar o arrasto
+    // Ao terminar o arrasto, fica inteira no monitor em que foi solta e salva o lugar novo
     public override void StopDragging()
     {
         base.StopDragging();
+        SettleOnScreen();
         SaveManager.RequestSave();
         SoundManager.Play(Sfx.Drop, 0.75f, -6f);
         Juice.Squash(0.02f);
     }
 
-    // Move a janela, sem sair da tela, e leva junto a que está colada. Na mão do jogador, também encaixa nas outras
+    // Move a janela, sem sair do monitor, e leva junto a que está colada. Na mão do jogador, ela passa de um monitor para o outro
+    // e encaixa nas outras
     public override void DragTo(Vector2 target)
     {
         if (CanGroup && IsBeingMoved)
@@ -204,8 +242,9 @@ public partial class FloatingWindow : Draggable
 
         // O canto fica sempre num pixel inteiro, para os espaços entre as janelas saírem iguais
         Rect2 area = OuterRect;
-        Vector2 limit = (GetViewportRect().Size - area.Size).Max(Vector2.Zero);
-        Vector2 corner = (area.Position + target - GlobalPosition).Clamp(Vector2.Zero, limit).Round();
+        var moved = new Rect2(area.Position + target - GlobalPosition, area.Size);
+        Rect2 screen = CanCrossScreens ? Screens.All : Screens.At(moved);
+        Vector2 corner = moved.Position.Clamp(screen.Position, (screen.End - area.Size).Max(screen.Position)).Round();
         GlobalPosition += corner - area.Position;
         Attached?.FollowHost();
     }
@@ -276,7 +315,7 @@ public partial class FloatingWindow : Draggable
         // Uma janela esticada encolhe o que precisar para caber
         float scale = WindowSettings.Scales[index];
         Vector2 size = (CanStretch ? WindowSettings.MinStretchSize : BaseSize) * scale + Vector2.One * GetRim(scale) * 2f;
-        Vector2 screen = GetViewportRect().Size;
+        Vector2 screen = Screens.At(VisibleRect).Size;
         return size.X <= screen.X && size.Y <= screen.Y;
     }
 
@@ -332,8 +371,9 @@ public partial class FloatingWindow : Draggable
         Rect2 outer = OuterRect;
         float gap = WindowSettings.SnapGap;
         Vector2 minSize = (WindowSettings.MinStretchSize - BaseSize + _visibleArea.Size) * Scale + Vector2.One * (GetRim(Scale.X) * 2f + gap);
-        Vector2 start = snapArea.Position - outer.Position;
-        Vector2 end = GetViewportRect().Size + snapArea.End - outer.End;
+        Rect2 screen = Screens.At(outer);
+        Vector2 start = screen.Position + snapArea.Position - outer.Position;
+        Vector2 end = screen.End + snapArea.End - outer.End;
         var limits = new Rect2(start, end - start);
 
         Rect2 area = WindowStretcher.MoveEdges(_stretchStart, edges, offset, minSize, limits, targets, walls, WindowSettings.SnapDistance);
@@ -494,7 +534,7 @@ public partial class FloatingWindow : Draggable
     // Aplica o tamanho da imagem, entre o mínimo e a tela
     private void SetImageSize(Vector2 size, Vector2 slack)
     {
-        Vector2 max = ((GetViewportRect().Size - Vector2.One * GetRim(Scale.X) * 2f) / Scale).Floor().Max(WindowSettings.MinStretchSize);
+        Vector2 max = ((Screens.At(OuterRect).Size - Vector2.One * GetRim(Scale.X) * 2f) / Scale).Floor().Max(WindowSettings.MinStretchSize);
         Vector2 clamped = size.Floor().Clamp(WindowSettings.MinStretchSize, max);
         _imageSize = clamped;
 

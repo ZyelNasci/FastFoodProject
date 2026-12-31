@@ -157,7 +157,7 @@ public partial class StoreGroupManager : Node
         List<Rect2> obstacles = _groups.Where(other => other != group).Select(other => other.SnapRect)
             .Concat(GetLoose().Where(other => other != window && other != anchor).Select(other => other.SnapRect)).ToList();
 
-        var screen = new Rect2(Vector2.Zero, window.GetViewportRect().Size);
+        var screen = Screens.At(anchor.SnapRect);
         var place = new Rect2(anchor.SnapRect.Position + _parkedOffset, window.SnapRect.Size);
         bool isFree = screen.Encloses(place) && !StoreSnapper.CoversAny(place, members) && !StoreSnapper.CoversAny(place, obstacles)
             && members.Any(member => StoreSnapper.AreJoined(place, member));
@@ -218,7 +218,7 @@ public partial class StoreGroupManager : Node
         if (members.Any(member => StoreSnapper.AreJoined(store.SnapRect, member)) && !StoreSnapper.CoversAny(store.SnapRect, members)) return;
 
         List<Rect2> obstacles = GetSnapTargets(store).Except(members).ToList();
-        var screen = new Rect2(Vector2.Zero, store.GetViewportRect().Size);
+        var screen = Screens.At(store.SnapRect);
         Vector2? slot = StoreSnapper.FindSlot(store.SnapRect, members, obstacles, screen)
             ?? StoreSnapper.FindSlot(store.SnapRect, members, new List<Rect2>(), screen);
         if (slot == null) return;

@@ -16,17 +16,14 @@ public partial class UniverseData : Resource
 
     [ExportGroup("Mood")]
 
-    /// <summary>Cor que tinge a parede. Branco não muda nada.</summary>
-    [Export] public Color WallTint { get; private set; } = Colors.White;
-
-    /// <summary>Luz colorida na parede, atrás dos clientes. A transparência da cor é a força dela.</summary>
+    /// <summary>Luz colorida que sobe do balcão, atrás dos clientes. A transparência da cor é a força dela.</summary>
     [Export] public Color LightColor { get; private set; } = Colors.Transparent;
-
-    /// <summary>Ligado, a luz vem do balcão, como fogo. Desligado, vem do teto.</summary>
-    [Export] public bool IsLightFromBelow { get; private set; }
 
     /// <summary>Quanto a luz pulsa, de 0 a 1.</summary>
     [Export(PropertyHint.Range, "0,1,0.05")] public float LightPulse { get; private set; }
+
+    /// <summary>Força da estática de TV na parede, de 0 a 1. Em 0, não tem. Os riscos dela usam as cores das partículas.</summary>
+    [Export(PropertyHint.Range, "0,1,0.05")] public float StaticStrength { get; private set; }
 
     /// <summary>Quantas partículas flutuam em cada barraca. Em 0, nenhuma.</summary>
     [Export(PropertyHint.Range, "0,40,1")] public int MoteCount { get; private set; }

@@ -32,7 +32,7 @@ public partial class EventBanner : Label
         Text = text;
         Size = GetMinimumSize();
         _list.Position = new Vector2((Size.X - _list.Size.X * _list.Scale.X) / 2f, Size.Y).Round();
-        Position = new Vector2((GetViewportRect().Size.X - Size.X * Scale.X) / 2f, FindFreeTop()).Round();
+        Position = new Vector2((Screens.Main.Size.X - Size.X * Scale.X) / 2f, FindFreeTop()).Round();
         Juice.Of(this).PopIn();
         Juice.Of(this).Twist(0.15f);
 

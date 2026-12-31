@@ -9,6 +9,13 @@
 [ext_resource type="Texture2D" path="res://_Sprites/Planets/Orcs.png" id="orcs"]
 [ext_resource type="Texture2D" path="res://_Sprites/Planets/Unknown.png" id="unknown"]
 [ext_resource type="Script" path="res://_Scripts/Windows/PerkTree.cs" id="4_tree"]
+[ext_resource type="Script" path="res://_Scripts/Windows/PanView.cs" id="view"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ZoomOut.png" id="zoom_out"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/ZoomIn.png" id="zoom_in"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/PanLeft.png" id="pan_left"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/PanRight.png" id="pan_right"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/PanUp.png" id="pan_up"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/PanDown.png" id="pan_down"]
 [ext_resource type="PackedScene" path="res://_Prefabs/PerkBubble.tscn" id="5_bubble"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/BubbleStart.png" id="6_start"]
 [ext_resource type="Script" path="res://_Scripts/Windows/WindowTopBar.cs" id="bar"]
@@ -25,6 +32,15 @@ size = Vector2(616, 21)
 
 [sub_resource type="RectangleShape2D" id="BodyShape"]
 size = Vector2(616, 308)
+
+[sub_resource type="StyleBoxFlat" id="StarsBack"]
+bg_color = Color(0.09, 0.05, 0.2, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.27, 0.62, 1)
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="BarBack"]
 bg_color = Color(0.09, 0.05, 0.2, 1)
@@ -114,30 +130,94 @@ focus_mode = 0
 texture_normal = ExtResource("increase")
 script = ExtResource("pixel_button")
 
-[node name="Tree" type="Control" parent="."]
+[node name="Sky" type="Control" parent="."]
+clip_contents = true
 layout_mode = 3
 anchors_preset = 0
-offset_left = 74.0
-offset_right = 74.0
+offset_left = -160.0
+offset_top = -139.0
+offset_right = 302.0
+offset_bottom = 157.0
+script = ExtResource("view")
+ZoomOutTexture = ExtResource("zoom_out")
+ZoomInTexture = ExtResource("zoom_in")
+
+[node name="Tree" type="Control" parent="Sky"]
+anchors_preset = 0
 mouse_filter = 2
 theme = ExtResource("theme")
 script = ExtResource("4_tree")
 BubbleScene = ExtResource("5_bubble")
 
-[node name="Start" type="Sprite2D" parent="Tree"]
-position = Vector2(0, 25)
+[node name="Start" type="Sprite2D" parent="Sky/Tree"]
 texture = ExtResource("6_start")
 
+[node name="PanLeft" type="TextureButton" parent="Sky"]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 157.0
+offset_right = 18.0
+offset_bottom = 171.0
+focus_mode = 0
+texture_normal = ExtResource("pan_left")
+script = ExtResource("pixel_button")
+
+[node name="PanRight" type="TextureButton" parent="Sky"]
+visible = false
+layout_mode = 0
+offset_left = 444.0
+offset_top = 157.0
+offset_right = 458.0
+offset_bottom = 171.0
+focus_mode = 0
+texture_normal = ExtResource("pan_right")
+script = ExtResource("pixel_button")
+
+[node name="PanUp" type="TextureButton" parent="Sky"]
+visible = false
+layout_mode = 0
+offset_left = 224.0
+offset_top = 4.0
+offset_right = 238.0
+offset_bottom = 18.0
+focus_mode = 0
+texture_normal = ExtResource("pan_up")
+script = ExtResource("pixel_button")
+
+[node name="PanDown" type="TextureButton" parent="Sky"]
+visible = false
+layout_mode = 0
+offset_left = 224.0
+offset_top = 278.0
+offset_right = 238.0
+offset_bottom = 292.0
+focus_mode = 0
+texture_normal = ExtResource("pan_down")
+script = ExtResource("pixel_button")
+
+[node name="ZoomButton" type="TextureButton" parent="Sky"]
+layout_mode = 0
+offset_left = 442.0
+offset_top = 277.0
+offset_right = 456.0
+offset_bottom = 291.0
+focus_mode = 0
+texture_normal = ExtResource("zoom_out")
+script = ExtResource("pixel_button")
+
 [node name="Stars" type="Label" parent="."]
-offset_left = 150.0
-offset_top = -134.0
-offset_right = 298.0
-offset_bottom = -120.0
+offset_left = 168.0
+offset_top = -133.0
+offset_right = 296.0
+offset_bottom = -117.0
 theme = ExtResource("theme")
 auto_translate_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_styles/normal = SubResource("StarsBack")
 text = "Stars"
-horizontal_alignment = 2
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Journey" type="Control" parent="."]
 layout_mode = 3

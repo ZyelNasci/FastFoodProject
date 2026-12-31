@@ -7,6 +7,7 @@ public partial class PrestigeWindow : CenteredWindow
 
     private PrestigeManager _prestige;
     private MoneyManager _money;
+    private PanView _sky;
     private PerkTree _tree;
     private PrestigeJourney _journey;
     private Label _stars;
@@ -26,7 +27,9 @@ public partial class PrestigeWindow : CenteredWindow
         AddToGroup(GroupName);
         _prestige = GetNode<PrestigeManager>("/root/PrestigeManager");
         _money = GetNode<MoneyManager>("/root/MoneyManager");
-        _tree = GetNode<PerkTree>("Tree");
+        _sky = GetNode<PanView>("Sky");
+        _tree = GetNode<PerkTree>("Sky/Tree");
+        Resized += _sky.RefreshZoom;
         _journey = GetNode<PrestigeJourney>("Journey");
         _stars = GetNode<Label>("Stars");
         _confirm = GetNode<Control>("Confirm");
@@ -84,7 +87,7 @@ public partial class PrestigeWindow : CenteredWindow
     {
         _journey.ShowButton(!ask);
         _stars.Visible = !ask;
-        _tree.Visible = !ask;
+        _sky.Visible = !ask;
         _confirm.Visible = ask;
     }
 
@@ -102,7 +105,7 @@ public partial class PrestigeWindow : CenteredWindow
     {
         return new InfoText(
             LanguageManager.Translate("Prestige"),
-            LanguageManager.Translate("Your stores move to another universe, with new customers, and start from zero. Earn more Royalties than the goal to receive more stars."),
+            LanguageManager.Translate("Your stores move to another universe, with new customers, and start from zero. Every prestige gives stars, and all of them together unlock the whole tree."),
             GetReward());
     }
 

@@ -74,7 +74,7 @@ Jogo idle infinito de administração de fast food, com janelas flutuantes na á
 
 Depois de comprada, a comida sobe de nível:
 - Cada nível soma 5% do valor dela, até o nível 100, em que ela vale 6 vezes mais.
-- O primeiro nível custa 10 vezes o valor da comida, e cada um dos seguintes sobe 15%.
+- O primeiro nível custa 10 vezes o valor da comida, e cada um dos seguintes sobe 18%.
 - O nível é de cada comida em cada loja. Trocar de comida não perde os níveis da outra.
 - **PENDENTE:** preços finais das comidas e dos níveis.
 - A arte das comidas é provisória.
@@ -96,10 +96,12 @@ Depois de comprada, a comida sobe de nível:
 - São 3 tamanhos de janela: 1x, 2x e 3x. Toda loja começa em 2x, a primeira e as compradas. O menu principal tem tamanho próprio, só em 2x e 3x, e começa em 3x. Nele, esses botões mudam as letras, e a janela muda junto.
 - O menu principal também estica pelas beiradas e pelos cantos, como uma janela do Windows, e o lado oposto fica parado. As letras continuam do mesmo tamanho, e as listas mostram mais itens. O mínimo é o tamanho inicial, e o máximo é a tela. A beirada encaixa nas janelas vizinhas e, dentro de um grupo, para ao encostar em outra. O tamanho fica salvo.
 - Os tamanhos se completam: uma loja 2x tem o tamanho exato de 2 lojas 1x mais o espaço entre elas, e uma 3x o de 3 lojas mais os 2 espaços. Vale na largura e na altura.
-- As janelas ficam dentro de uma tela transparente única.
+- As janelas ficam dentro de uma tela transparente única, que cobre todos os monitores, menos a barra de tarefas.
+- As lojas, os grupos e os menus podem ir de um monitor para o outro. Soltos entre dois, vão inteiros para o que tem mais deles. Uma janela grande demais para o monitor diminui, e as de um monitor desligado voltam para o mais perto.
+- Os avisos, o Botão de dinheiro e o portal aparecem no monitor principal, e o prestígio e os troféus, no monitor em que o menu principal estava.
 - Com "Always on top" ligado, o jogo continua na tela com o Windows + D e não pode ser minimizado. Desligado, ele minimiza como qualquer programa.
 - Ao arrastar uma loja para perto de outra, ela encaixa: encosta pelas laterais, por cima ou por baixo, e alinha as pontas. O espaço entre elas é igual em todos os lados. Puxar mais solta.
-- Num jogo novo e depois de um prestígio, a primeira loja aparece no meio da tela.
+- Num jogo novo e depois de um prestígio, a primeira loja aparece no meio do monitor principal.
 - A loja nova aparece encaixada num espaço livre ao lado das outras.
 - Duas lojas soltas que se encaixam formam um grupo, com uma moldura em volta, de fundo bem transparente, e uma barra "Group" em cima. Arrastar a barra move todas juntas, e arrastar uma loja separa só ela. As outras continuam no mesmo grupo, a não ser que sobre só uma.
 - Um grupo encaixa em outro pela moldura, e os dois continuam separados, cada um com a sua barra. Uma loja solta também encaixa por fora de um grupo sem entrar nele. Para entrar, ela precisa ser puxada para dentro da área do grupo, e ao soltar vai para o lugar livre mais perto. A moldura se ajusta durante o arrasto, quando uma loja entra, sai ou anda dentro dele. O grupo para inteiro na borda da tela.
@@ -136,7 +138,7 @@ Compras:
 - Com o mouse no botão de compra do menu principal, a etiqueta fica verde nas lojas que vão receber, e apagada nas outras. Num upgrade, a verde mostra o nível de agora e o próximo, como "8 > 9". Numa comida, mostra também os níveis, ou um "+" em quem vai comprar ela. Sem dinheiro para nenhuma loja, a etiqueta não muda.
 
 - **PENDENTE:** preços finais de upgrades e skins.
-- Barraca nova se compra no menu principal, com Royalties. Começa zerada: sem dinheiro, sem upgrades e só com o hambúrguer. Preço provisório: a segunda custa 1.000, e cada próxima custa 5 vezes mais. O limite é 10.
+- Barraca nova se compra no menu principal, com Royalties. Começa zerada: sem dinheiro, sem upgrades e só com o hambúrguer. Preço provisório: a segunda custa 1.000, e cada próxima custa 7 vezes mais. O limite é 10.
 - Settings tem idioma (português do Brasil, espanhol, inglês e japonês), volume, "sempre no topo", ligar ou desligar os grupos de lojas (ligados por padrão) e apagar o progresso, com confirmação.
 - O Esc abre e fecha o menu principal.
 
@@ -155,22 +157,22 @@ A janela Foods do menu principal segue as mesmas regras:
 
 | Item | O que faz | Preço |
 |---|---|---|
-| Mais clientes | 20% mais clientes por nível | 25, sobe 25% a cada nível |
-| Preço melhor | Cada venda rende 20% a mais por nível | 40, sobe 25% a cada nível |
-| Gorjetas melhores | A chance de gorjeta sobe 0,5 ponto por nível | 1.000, sobe 20% a cada nível |
-| Gorjeta gorda | A gorjeta cresce 5% do valor do pedido por nível | 3.000, sobe 20% a cada nível |
-| Mão de ouro | O que o jogador entrega na mão rende 10% a mais por nível | 2.000, sobe 20% a cada nível |
-| Prato caprichado | Todos os pratos principais valem 3% a mais por nível | 500, sobe 25% a cada nível |
-| Porção caprichada | Todos os acompanhamentos valem 3% a mais por nível | 600, sobe 25% a cada nível |
-| Copo cheio | Todas as bebidas valem 3% a mais por nível | 700, sobe 25% a cada nível |
-| Luva de gala | O que o Atendente entrega rende 1% a mais por nível | 4.000, sobe 25% a cada nível |
-| Praça de alimentação | A loja rende 0,5% a mais por nível para cada outra loja conectada a ela | 5.000, sobe 20% a cada nível |
-| Pedido completo | Quem pede prato principal, acompanhamento e bebida paga 1% a mais por nível | 6.000, sobe 25% a cada nível |
-| Bandeja dupla | A chance de o Atendente levar 2 comidas na mesma viagem sobe 0,3 ponto por nível | 10.000, sobe 25% a cada nível |
-| Chef de cozinha | O bônus da receita à venda sobe 0,5 ponto por nível: no nível 100, 25% viram 75% | 12.000, sobe 25% a cada nível |
-| Sequência | Cada entrega seguida na mão rende 0,5% a mais por nível que a anterior, até 10 entregas | 8.000, sobe 20% a cada nível |
-| Cliente VIP | A chance de vir um cliente dourado, que paga 5 vezes mais, sobe 0,2 ponto por nível | 15.000, sobe 20% a cada nível |
-| Atendente | Entrega os pedidos sozinho, só com o jogo aberto. Depois do primeiro nível, cada um soma 5% de velocidade | 1.000 o primeiro, 150 o segundo, e sobe 20% a cada nível |
+| Mais clientes | 20% mais clientes por nível | 25, sobe 28% a cada nível |
+| Preço melhor | Cada venda rende 20% a mais por nível | 40, sobe 28% a cada nível |
+| Gorjetas melhores | A chance de gorjeta sobe 0,5 ponto por nível | 1.000, sobe 23% a cada nível |
+| Gorjeta gorda | A gorjeta cresce 5% do valor do pedido por nível | 3.000, sobe 23% a cada nível |
+| Mão de ouro | O que o jogador entrega na mão rende 10% a mais por nível | 2.000, sobe 23% a cada nível |
+| Prato caprichado | Todos os pratos principais valem 3% a mais por nível | 500, sobe 28% a cada nível |
+| Porção caprichada | Todos os acompanhamentos valem 3% a mais por nível | 600, sobe 28% a cada nível |
+| Copo cheio | Todas as bebidas valem 3% a mais por nível | 700, sobe 28% a cada nível |
+| Luva de gala | O que o Atendente entrega rende 1% a mais por nível | 4.000, sobe 28% a cada nível |
+| Praça de alimentação | A loja rende 0,5% a mais por nível para cada outra loja conectada a ela | 5.000, sobe 23% a cada nível |
+| Pedido completo | Quem pede prato principal, acompanhamento e bebida paga 1% a mais por nível | 6.000, sobe 28% a cada nível |
+| Bandeja dupla | A chance de o Atendente levar 2 comidas na mesma viagem sobe 0,3 ponto por nível | 10.000, sobe 28% a cada nível |
+| Chef de cozinha | O bônus da receita à venda sobe 0,5 ponto por nível: no nível 100, 25% viram 75% | 12.000, sobe 28% a cada nível |
+| Sequência | Cada entrega seguida na mão rende 0,5% a mais por nível que a anterior, até 10 entregas | 8.000, sobe 23% a cada nível |
+| Cliente VIP | A chance de vir um cliente dourado, que paga 5 vezes mais, sobe 0,2 ponto por nível | 15.000, sobe 23% a cada nível |
+| Atendente | Entrega os pedidos sozinho, só com o jogo aberto. Depois do primeiro nível, cada um soma 5% de velocidade | 1.000 o primeiro, 150 o segundo, e sobe 23% a cada nível |
 
 - Todos os upgrades vão até o nível 100.
 - O Atendente é o primeiro da lista, e os outros seguem do mais barato para o mais caro.
@@ -205,40 +207,43 @@ A cada 10 a 20 minutos, com o jogo aberto, um dos quatro eventos acontece em tod
 ## Prestígio
 Leva as lojas para outro universo e recomeça tudo: lojas, dinheiro, Royalties, comidas, upgrades, skins e estatísticas. Só ficam as estrelas, as vantagens permanentes, as conquistas, as opções e o lugar do menu principal.
 - **Universos:** humanos, no começo, e depois orcs, máquinas, bruxas, cyberpunk, inferno, fadas, pessoas de gelo, beholders, cidade amarela (uma sátira dos Simpsons) e pessoas animais. O que muda são os clientes e o clima dentro das lojas. São 10 prestígios, e nas pessoas animais não há próximo.
-- **Clima:** cada universo tinge a parede das lojas, com uma luz própria e partículas atrás dos clientes. Orcs: folhas. Máquinas: faíscas. Bruxas: estrelas roxas e verdes. Cyberpunk: chuva neon. Inferno: brasas, com a luz vindo de baixo. Fadas: brilhos. Pessoas de gelo: neve. Beholders: olhos que abrem no escuro. Cidade amarela: nuvens. Pessoas animais: patas. Os humanos não têm efeito.
+- **Clima:** cada universo tem uma luz própria, que sobe do balcão e some antes do alto da parede, para o fundo original continuar aparecendo, e partículas atrás dos clientes. Orcs: folhas. Máquinas: faíscas. Bruxas: estrelas roxas e verdes. Cyberpunk: estática de TV, com uma faixa que sobe e uma falha rápida a cada 7 segundos, no lugar das partículas. Inferno: brasas. Fadas: brilhos. Pessoas de gelo: neve. Beholders: olhos que abrem no escuro. Cidade amarela: nuvens. Pessoas animais: patas. Os humanos não têm efeito.
 - **Portal:** ao confirmar o prestígio, os menus fecham, todos os eventos acabam e os clientes vão embora. Um portal abre no meio da tela e suga as lojas, uma por uma, da mais perto para a mais longe, cada uma com as comidas dela, até as caídas fora. Quando ele some, a primeira loja aparece no universo novo. Dura de 3 a 11 segundos, conforme o número de lojas, e nesse tempo o jogador não mexe em nada.
-- **Meta:** ganhar 10 milhões de Royalties no universo, contando os que já foram gastos. Cada meta é 6 vezes a anterior: 10, 60 e 360 milhões, até 100,8 trilhões no décimo prestígio. Numa simulação de quem compra sempre o melhor, sem parar, os 10 levam de 45 a 50 horas. Uma bolinha acende no menu principal e na casinha de todas as lojas quando dá para ir.
+- **Meta:** ganhar 150 milhões de Royalties no universo, contando os que já foram gastos. As seguintes são 1,5, 8, 35, 100, 250 e 600 bilhões e 1,6, 3,5 e 6 trilhões. Numa simulação sem os eventos, um jogador comum, que compra a cada minuto e nem sempre o melhor, leva 2 horas e 15 no primeiro prestígio e umas 75 horas nos 10. Quem compra sempre o melhor, sem parar, leva 1 hora e meia e 44 horas. Uma bolinha acende no menu principal e na casinha de todas as lojas quando dá para ir.
 - **Royalties:** a parte do jogador sobe 10 pontos a cada prestígio: 50% no começo, 60% nos orcs, até 150% nas pessoas animais.
-- **Estrelas:** 3 no primeiro prestígio e 2 a mais em cada um dos seguintes, até 21 no décimo. Passar da meta dá mais: com 4 vezes a meta, são o dobro.
+- **Estrelas:** 3, 4, 6, 8, 9, 11, 12, 14, 16 e 17, do primeiro ao décimo prestígio. A soma é sempre o preço da árvore inteira, hoje 100, então o jogador só completa a árvore no último prestígio, em qualquer ordem de compra. Passar da meta não dá mais estrelas. Se uma vantagem entrar ou mudar de preço, o jogo divide tudo de novo sozinho.
 - **Tela de prestígio:** uma janela grande no meio da tela, com um céu estrelado, que abre no lugar do menu principal. Começa sempre no tamanho 2, e dá para mudar nos botões dela. À esquerda fica a viagem: o planeta de agora, a meta e o próximo planeta, com o botão de prestígio embaixo dele. Os planetas giram. O caminho entre eles acende conforme a meta, e o próximo fica apagado até ela ser batida. Cada universo tem o seu planeta. À direita ficam as estrelas e a árvore.
-- **Vantagens permanentes:** ocupam a tela como uma árvore de 21 bolhas, compradas com estrelas. No começo só estão abertas as ligadas à estrela do meio. Comprar uma bolha acende as linhas e abre as ligadas a ela. O mouse em cima mostra o que ela faz. As 21 custam 55 estrelas, e os 10 prestígios dão pelo menos 120.
+- **Vantagens permanentes:** são uma árvore de 24 bolhas, compradas com estrelas. Ela é maior que a tela e se arrasta com o mouse, até pegando em cima de uma bolha, que só é comprada com um clique parado. Botões de seta nas beiradas aparecem para os lados em que há mais e movem a árvore. Segurar continua movendo. A roda do mouse, ou a lupa no canto, afasta um nível e mostra a árvore inteira. Ela abre sempre na estrela do meio. No começo só estão abertas as ligadas à estrela do meio. Comprar uma bolha acende as linhas e abre as ligadas a ela. O mouse em cima mostra o que ela faz. As 24 custam 100 estrelas, o mesmo que os 10 prestígios dão.
 
 | Bolha | O que faz | Estrelas | Abre depois de |
 |---|---|---|---|
 | Sales I | +25% em todas as vendas e gorjetas | 1 | começo |
-| Sales II | +25% em todas as vendas e gorjetas | 2 | Sales I |
-| Sales III | +25% em todas as vendas e gorjetas | 3 | Sales II |
-| Sales IV | +25% em todas as vendas e gorjetas | 4 | Sales II |
+| Sales II | +25% em todas as vendas e gorjetas | 3 | Sales I |
+| Sales III | +25% em todas as vendas e gorjetas | 5 | Sales II |
+| Sales IV | +25% em todas as vendas e gorjetas | 7 | Sales II |
 | Tips | +3 pontos na chance de gorjeta | 2 | Sales I |
-| VIP | +2 pontos na chance de cliente VIP | 3 | Tips |
+| VIP | +2 pontos na chance de cliente VIP | 4 | Tips |
 | Events I | Eventos 25% mais frequentes | 1 | começo |
 | Events II | Eventos 25% mais frequentes | 2 | Events I |
 | Discount | Eventos 25% mais baratos na loja de eventos | 2 | Events I |
 | Branch I | Começa cada universo com mais uma loja, e dá uma na hora | 2 | começo |
-| Branch II | Começa cada universo com mais uma loja, e dá uma na hora | 3 | Branch I |
+| Branch II | Começa cada universo com mais uma loja, e dá uma na hora | 4 | Branch I |
 | Staff | Toda loja já vem com o Atendente. As abertas também recebem | 2 | começo |
-| Quick hands | Atendentes 25% mais rápidos | 2 | Staff |
-| Two hands | Todo Atendente tem 2 mãos, cada uma com a sua entrega | 5 | Quick hands |
+| Quick hands | Atendentes 25% mais rápidos | 3 | Staff |
+| Two hands | Todo Atendente tem 2 mãos, cada uma com a sua entrega | 10 | Quick hands |
 | Manager I | Um mini gerente, que dá 10% a mais em cada venda da loja em que está | 3 | Branch I |
-| Manager II | Mais um mini gerente | 4 | Manager I |
-| Manager III | Mais um mini gerente | 5 | Manager II |
-| Short wait | A espera para comprar de novo um evento é 25% menor | 2 | Discount |
+| Manager II | Mais um mini gerente | 5 | Manager I |
+| Manager III | Mais um mini gerente | 9 | Manager II |
+| Leadership I | Cada mini gerente passa a dar 20% | 4 | Manager I |
+| Leadership II | Cada mini gerente passa a dar 30% | 7 | Leadership I |
+| Leadership III | Cada mini gerente passa a dar 40% | 10 | Leadership II |
+| Short wait | A espera para comprar de novo um evento é 25% menor | 3 | Discount |
 | Fame | Clientes chegam 25% mais rápido | 2 | começo |
-| Double order | Cada comida do pedido tem 30% de chance de vir 2 vezes | 2 | Fame |
-| Triple order | A comida repetida pode vir até 3 vezes | 3 | Double order |
+| Double order | Cada comida do pedido tem 30% de chance de vir 2 vezes | 3 | Fame |
+| Triple order | A comida repetida pode vir até 3 vezes | 6 | Double order |
 
-- **Mini gerentes:** andam em cima do balcão, na frente das comidas, sem atrapalhar o mouse. De 25 a 50 segundos depois, pulam num arco para outra loja, e um "+10%" aparece na chegada. No ar, nenhuma loja ganha com eles. No Earthquake, eles caem no fim da tela, ficam deitados até acabar e pulam de volta para a mesma loja, que só então volta a ganhar. Cada um procura uma loja sem gerente e, se todas já têm, troca de lugar com o de lá. Com uma loja só, ficam nela, e os bônus se somam.
-- **PENDENTE:** valores finais, o que acontece depois do último universo e o que fazer com as estrelas que sobram: a partir do sétimo prestígio já dá para ter a árvore inteira.
+- **Mini gerentes:** andam em cima do balcão, na frente das comidas, sem atrapalhar o mouse. De 25 a 50 segundos depois, pulam num arco para outra loja, e um "+10%", ou mais com as vantagens Leadership, aparece na chegada. No ar, nenhuma loja ganha com eles. No Earthquake, eles caem no fim da tela, ficam deitados até acabar e pulam de volta para a mesma loja, que só então volta a ganhar. Cada um procura uma loja sem gerente e, se todas já têm, troca de lugar com o de lá. Com uma loja só, ficam nela, e os bônus se somam.
+- **PENDENTE:** valores finais e o que acontece depois do último universo.
 
 ## Conquistas
 Ficam em Achievements, no menu principal: uma estante de troféus grande, no meio da tela, com um nicho para cada conquista. As 50 aparecem de uma vez, 10 por prateleira, separadas por assunto. Em cima ficam quantas já foram desbloqueadas e uma barra. Trancada, o nicho fica escuro e só dá para ver o formato. Desbloqueada, ele acende e brilha. Com o mouse em cima, a imagem cresce e um balão mostra o que é preciso fazer, quanto falta e o prêmio, se houver. Ao desbloquear, um aviso aparece no alto da tela. Se forem várias de uma vez, o aviso diz quantas são, com os nomes embaixo, um pouco menores.
@@ -333,7 +338,7 @@ Só mudam o que se vê e se ouve, nunca as regras.
 
 ## Progressão
 - Infinita: ganhar mais dinheiro e melhorar as lojas.
-- As compras são rápidas no começo e ficam cada vez mais espaçadas. Numa simulação, sem os eventos, há uma compra a cada 15 a 25 segundos nos primeiros 5 minutos, e a cada 1 a 1,5 minuto depois de 2 horas.
+- As compras são rápidas no começo e ficam cada vez mais espaçadas. Numa simulação, sem os eventos, cada loja compra algo a cada 15 a 20 segundos nos primeiros 5 minutos do jogo, e a cada 3 minutos no fim do décimo prestígio. Nenhum upgrade chega ao nível 100 antes disso, se o jogador divide o dinheiro bem.
 - O acompanhamento e a bebida rendem perto do prato principal da mesma fase, para compensar vender os três quando o atendimento é rápido.
 - O progresso é salvo sozinho a cada pagamento, ao mover ou mudar o tamanho de uma janela e ao fechar: Royalties, barracas, grupos, e de cada loja o dinheiro, as estatísticas, as comidas, os upgrades e as skins, e lugar e tamanho das janelas.
 - A parte idle é o Atendente, que entrega os pedidos sozinho.

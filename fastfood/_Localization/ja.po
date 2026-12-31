@@ -454,8 +454,8 @@ msgstr "みせと おかねは\nゼロに もどる."
 msgid "Yes, go"
 msgstr "はい, いく"
 
-msgid "Your stores move to another universe, with new customers, and start from zero. Earn more Royalties than the goal to receive more stars."
-msgstr "みせが べつの うちゅうへ いき, ゼロから はじまる. おきゃくも かわる. もくひょうより おおく かせぐと ほしが ふえる."
+msgid "Your stores move to another universe, with new customers, and start from zero. Every prestige gives stars, and all of them together unlock the whole tree."
+msgstr "みせが べつの うちゅうへ いき, ゼロから はじまる. おきゃくも かわる. プレステージごとに ほしが もらえ, ぜんぶで すべての とくてんが ひらく."
 
 msgid "Kept in every universe"
 msgstr "どの うちゅうでも つづく"
@@ -1106,3 +1106,21 @@ msgstr "てんちょう 3"
 
 msgid "Now there are 3 mini managers, each in a store."
 msgstr "ミニ てんちょうが 3にんに なる."
+
+msgid "Leadership I"
+msgstr "リーダー 1"
+
+msgid "Mini managers pay more: 20% on every sale of the store they are in."
+msgstr "ミニ てんちょうの いる みせの うりあげは 20% ふえる."
+
+msgid "Leadership II"
+msgstr "リーダー 2"
+
+msgid "Mini managers pay more: 30% on every sale of the store they are in."
+msgstr "ミニ てんちょうの いる みせの うりあげは 30% ふえる."
+
+msgid "Leadership III"
+msgstr "リーダー 3"
+
+msgid "Mini managers pay more: 40% on every sale of the store they are in."
+msgstr "ミニ てんちょうの いる みせの うりあげは 40% ふえる."

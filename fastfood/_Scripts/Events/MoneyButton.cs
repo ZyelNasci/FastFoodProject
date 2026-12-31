@@ -90,7 +90,7 @@ public partial class MoneyButton : PixelButton
     // Procura o lugar mais perto do meio da tela sem nenhuma janela embaixo. Se não houver, fica no meio, na frente delas
     private Vector2 FindPlace()
     {
-        Vector2 screen = GetViewportRect().Size;
+        Vector2 screen = Screens.Main.Size;
         Vector2 size = Size * ScreenScale;
         Vector2 center = ((screen - size) / 2f).Round();
         List<Rect2> windows = GetParent().GetChildren().OfType<FloatingWindow>().Where(window => window.IsVisibleInTree()).Select(window => window.VisibleRect).ToList();

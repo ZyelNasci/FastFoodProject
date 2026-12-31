@@ -120,7 +120,7 @@ public partial class StoreManager : Node
         var store = StoreScene.Instantiate<FoodStore>();
         store.SaveId = $"store_{index + 1}";
         store.Name = $"Store{index + 1}";
-        store.Position = GetViewport().GetVisibleRect().GetCenter();
+        store.Position = Screens.Main.GetCenter();
         store.IsNewGame = isNewGame;
         GetParent().AddChild(store);
         AddMenus(store);
@@ -143,32 +143,32 @@ public partial class StoreManager : Node
         store.SetMenus(shop, stats);
     }
 
-    // Posição que deixa a parte visível da barraca bem no meio da tela
+    // Posição que deixa a parte visível da barraca bem no meio do monitor principal
     private static Vector2 FindCenter(FoodStore store)
     {
-        return store.GlobalPosition + store.GetViewportRect().GetCenter() - store.VisibleRect.GetCenter();
+        return store.GlobalPosition + Screens.Main.GetCenter() - store.VisibleRect.GetCenter();
     }
 
     // Procura um espaço livre encostado em uma barraca solta ou por fora de um grupo: à direita, à esquerda, embaixo e em cima.
-    // Se não houver, ela fica no meio da tela
+    // Se não houver, ela fica no meio do monitor principal
     private Vector2 FindFreePosition(FoodStore newStore)
     {
         Rect2 window = newStore.SnapRect;
-        var screen = new Rect2(Vector2.Zero, newStore.GetViewportRect().Size);
         List<Rect2> others = StoreGroupManager.Find(GetTree()).GetSnapTargets(newStore);
 
         // O menu principal solto não serve de vizinho, mas a barraca desvia dele se der
         var menu = MainMenuWindow.Find(GetTree());
         List<Rect2> anchors = others.Where(rect => rect != menu.SnapRect).ToList();
-        Vector2? place = FindFreeCorner(window, anchors, others, screen) ?? FindFreeCorner(window, anchors, anchors, screen);
+        Vector2? place = FindFreeCorner(window, anchors, others) ?? FindFreeCorner(window, anchors, anchors);
         return newStore.GlobalPosition + (place - window.Position ?? Vector2.Zero);
     }
 
-    // Procura o canto livre encostado em uma das áreas, sem cobrir nenhum obstáculo. Nulo se não houver
-    private static Vector2? FindFreeCorner(Rect2 window, List<Rect2> anchors, List<Rect2> obstacles, Rect2 screen)
+    // Procura o canto livre encostado em uma das áreas, no mesmo monitor dela, sem cobrir nenhum obstáculo. Nulo se não houver
+    private static Vector2? FindFreeCorner(Rect2 window, List<Rect2> anchors, List<Rect2> obstacles)
     {
         foreach (Rect2 other in anchors)
         {
+            Rect2 screen = Screens.At(other);
             Vector2[] corners =
             {
                 new(other.End.X, other.Position.Y),
