@@ -15,7 +15,7 @@
 
 [resource]
 script = ExtResource("script")
-Body = ExtResource("Witch_Body")
+Bodies = Array[Texture2D]([ExtResource("Witch_Body")])
 Faces = Array[Texture2D]([ExtResource("Witch_Faces_Purple"), ExtResource("Witch_Faces_Green")])
 SkinTones = PackedColorArray(0.6588, 0.8471, 0.5647, 1, 0.9098, 0.8157, 0.9098, 1, 0.9569, 0.8627, 0.7843, 1, 0.7843, 0.8471, 0.6275, 1, 0.7216, 0.6275, 0.8471, 1, 0.7843, 0.5961, 0.4706, 1)
 HairColors = PackedColorArray(0.8784, 0.4784, 0.1804, 1, 0.7216, 0.6902, 0.7843, 1, 0.4784, 0.2275, 0.6588, 1, 0.2275, 0.1647, 0.2275, 1, 0.7843, 0.2275, 0.3529, 1, 0.3529, 0.6588, 0.5647, 1)

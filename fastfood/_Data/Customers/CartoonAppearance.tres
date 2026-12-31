@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CustomerAppearanceData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/CustomerAppearanceData.cs" id="script"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Cartoon/Body.png" id="Cartoon_Body"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Cartoon/Faces/Overbite.png" id="Cartoon_Faces_Overbite"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Cartoon/Faces/Grin.png" id="Cartoon_Faces_Grin"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Clothes/Shirt.png" id="Clothes_Shirt"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/ClothesDetails/Tie.png" id="ClothesDetails_Tie"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/ClothesDetails/Stripes.png" id="ClothesDetails_Stripes"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/ClothesDetails/Overalls.png" id="ClothesDetails_Overalls"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/ClothesDetails/Circle.png" id="ClothesDetails_Circle"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Cartoon/Hair/Swirl.png" id="Cartoon_Hair_Swirl"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Cartoon/Hair/Curls.png" id="Cartoon_Hair_Curls"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Cartoon/Hair/Flat.png" id="Cartoon_Hair_Flat"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Cartoon/Hair/Bow.png" id="Cartoon_Hair_Bow"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Beards/Mustache.png" id="Beards_Mustache"]
+
+[resource]
+script = ExtResource("script")
+Bodies = Array[Texture2D]([ExtResource("Cartoon_Body")])
+Faces = Array[Texture2D]([ExtResource("Cartoon_Faces_Overbite"), ExtResource("Cartoon_Faces_Grin")])
+SkinTones = PackedColorArray(1, 0.8471, 0.2275, 1, 1, 0.8157, 0.1255, 1, 0.9725, 0.8, 0.1882, 1, 1, 0.8784, 0.3765, 1)
+HairColors = PackedColorArray(0.5412, 0.3529, 0.1882, 1, 0.2275, 0.2275, 0.2667, 1, 0.8471, 0.4157, 0.1882, 1, 0.7216, 0.7216, 0.7529, 1, 0.6275, 0.1882, 0.1569, 1, 0.9412, 0.8784, 0.6275, 1)
+ClothesColors = PackedColorArray(0.9098, 0.9098, 0.9098, 1, 0.8784, 0.4392, 0.1882, 1, 0.3137, 0.6588, 0.3765, 1, 0.7529, 0.3765, 0.7529, 1, 0.8471, 0.251, 0.251, 1, 0.251, 0.502, 0.8157, 1, 0.251, 0.6902, 0.6902, 1)
+Clothes = Array[Texture2D]([ExtResource("Clothes_Shirt")])
+ClothesDetails = Array[Texture2D]([ExtResource("ClothesDetails_Tie"), ExtResource("ClothesDetails_Stripes"), ExtResource("ClothesDetails_Overalls"), ExtResource("ClothesDetails_Circle")])
+Hairs = Array[Texture2D]([ExtResource("Cartoon_Hair_Swirl"), ExtResource("Cartoon_Hair_Curls"), ExtResource("Cartoon_Hair_Flat"), ExtResource("Cartoon_Hair_Bow")])
+Beards = Array[Texture2D]([ExtResource("Beards_Mustache")])
+ClothesDetailChance = 0.6
+BeardChance = 0.15

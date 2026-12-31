@@ -1,28 +1,16 @@
 using Godot;
 
-// Tela de prestígio: uma janela própria e grande, no meio da tela, com o universo de agora, a meta, o botão de ir para o próximo
-// e a árvore de vantagens permanentes. Abre no lugar do menu principal, e o botão de voltar traz ele de volta
-public partial class PrestigeWindow : PopupWindow
+// Tela de prestígio: o quadro da viagem, com o planeta de agora, o próximo e o botão de ir para ele, e a árvore de vantagens permanentes
+public partial class PrestigeWindow : CenteredWindow
 {
     private const string GroupName = "PrestigeWindow";
-
-    // Abre sempre no meio e no maior tamanho que couber
-    protected override bool RemembersPlace => false;
-
-    // A janela é grande demais para o balão ficar ao lado dela
-    public override bool HasInfoBesideItem => true;
 
     private PrestigeManager _prestige;
     private MoneyManager _money;
     private PerkTree _tree;
-    private Control _summary;
-    private Control _wallet;
-    private Control _confirm;
-    private Label _universe;
-    private Label _goal;
-    private ProgressBar _progress;
+    private PrestigeJourney _journey;
     private Label _stars;
-    private Button _travelButton;
+    private Control _confirm;
     private bool _isDirty;
 
     // Procura a tela de prestígio na cena
@@ -39,20 +27,14 @@ public partial class PrestigeWindow : PopupWindow
         _prestige = GetNode<PrestigeManager>("/root/PrestigeManager");
         _money = GetNode<MoneyManager>("/root/MoneyManager");
         _tree = GetNode<PerkTree>("Tree");
-        _summary = GetNode<Control>("Summary");
-        _wallet = GetNode<Control>("Wallet");
+        _journey = GetNode<PrestigeJourney>("Journey");
+        _stars = GetNode<Label>("Stars");
         _confirm = GetNode<Control>("Confirm");
-        _universe = GetNode<Label>("Summary/Universe");
-        _goal = GetNode<Label>("Summary/Goal");
-        _progress = GetNode<ProgressBar>("Summary/Progress");
-        _stars = GetNode<Label>("Wallet/Stars");
-        _travelButton = GetNode<Button>("Wallet/TravelButton");
 
-        GetNode<PixelButton>("TopBar/BackButton").Pressed += GoBack;
-        _travelButton.Pressed += () => AskTravel(true);
+        _journey.TravelButton.Pressed += () => AskTravel(true);
         GetNode<Button>("Confirm/GoButton").Pressed += () => PrestigePortal.Find(GetTree()).Begin();
         GetNode<Button>("Confirm/CancelButton").Pressed += () => AskTravel(false);
-        InfoBalloon.Attach(_travelButton, GetTravelInfo);
+        InfoBalloon.Attach(_journey.TravelButton, GetTravelInfo);
         _prestige.Changed += OnPrestigeChanged;
     }
 
@@ -82,40 +64,13 @@ public partial class PrestigeWindow : PopupWindow
             UpdateTexts();
     }
 
-    // Fecha o menu principal e abre no meio da tela
-    public void OpenFor(MainMenuWindow menu)
+    // Abre sempre na árvore, sem a pergunta
+    public override void OpenFor(MainMenuWindow menu)
     {
-        menu.Close();
         UpdateTexts();
         AskTravel(false);
-        FillScreen();
-        Open();
+        base.OpenFor(menu);
         _tree.PlayOpening();
-    }
-
-    // Fecha e volta para o menu principal
-    public void GoBack()
-    {
-        Close();
-        MainMenuWindow.Find(GetTree()).Open();
-    }
-
-    // Vai para o meio da tela, no maior tamanho que couber nela
-    private void FillScreen()
-    {
-        Vector2 screen = GetViewportRect().Size;
-        int index = WindowSettings.Scales.Length - 1;
-        while (index > 0 && !Fits(index, screen))
-            index--;
-
-        PlaceAt(index, (screen - GetSnapSize(index)) / 2f);
-    }
-
-    // Diz se a janela cabe na tela em um dos tamanhos da lista
-    private bool Fits(int sizeIndex, Vector2 screen)
-    {
-        Vector2 size = GetSnapSize(sizeIndex) - Vector2.One * WindowSettings.SnapGap;
-        return size.X <= screen.X && size.Y <= screen.Y;
     }
 
     // Espera o próximo quadro para refazer os textos
@@ -124,31 +79,21 @@ public partial class PrestigeWindow : PopupWindow
         _isDirty = true;
     }
 
-    // Mostra a pergunta antes de zerar tudo, ou volta para a árvore
+    // Mostra a pergunta antes de zerar tudo, ou volta para a árvore. Os planetas continuam à mostra
     private void AskTravel(bool ask)
     {
-        _summary.Visible = !ask;
-        _wallet.Visible = !ask;
+        _journey.ShowButton(!ask);
+        _stars.Visible = !ask;
         _tree.Visible = !ask;
         _confirm.Visible = ask;
     }
 
-    // Escreve o universo, a meta e o que o prestígio dá
+    // Escreve a viagem, as estrelas e o que o prestígio dá
     private void UpdateTexts()
     {
-        UniverseData next = _prestige.Next;
-        _universe.Text = LanguageManager.Translate("Universe: {0}", LanguageManager.Translate(_prestige.Current.DisplayName));
+        _journey.Refresh();
         _stars.Text = LanguageManager.Translate("Your stars: {0}", PrestigeManager.FormatStars(_prestige.Stars));
-        _goal.Text = next == null
-            ? LanguageManager.Translate("Last one, for now")
-            : $"{MoneyManager.FormatShortRoyalties(_prestige.Earned)} / {MoneyManager.FormatShortRoyalties(_prestige.Goal)}";
-        _progress.Visible = next != null;
-        _progress.Value = _prestige.Earned / _prestige.Goal;
-
-        _travelButton.Visible = next != null;
-        _travelButton.Disabled = !_prestige.CanPrestige;
-        _travelButton.Text = LanguageManager.Translate("Prestige {0}", "+" + PrestigeManager.FormatStars(_prestige.StarReward));
-        if (next != null)
+        if (_prestige.Next != null)
             GetNode<Label>("Confirm/Reward").Text = GetReward();
     }
 

@@ -11,6 +11,9 @@ public class StoreUpgrades
     // Avisa que um upgrade subiu de nível
     public event Action Changed;
 
+    // Nível do upgrade mais alto desta barraca
+    public int HighestLevel => _levels.Values.DefaultIfEmpty().Max();
+
     private readonly Dictionary<UpgradeData, int> _levels = new();
     private readonly Wallet _money;
 

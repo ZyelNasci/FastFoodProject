@@ -17,7 +17,7 @@ public partial class PerkData : Resource
     /// <summary>O que ela faz.</summary>
     [Export] public PerkType Type { get; private set; }
 
-    /// <summary>Quanto ela soma: 0,25 é 25%. Nas que contam lojas, 1 é uma loja.</summary>
+    /// <summary>Quanto ela soma: 0,25 é 25%. Nas que contam lojas, 1 é uma loja, nas de pedido repetido, uma vez a mais do mesmo produto, e nas de gerente, um gerente.</summary>
     [Export(PropertyHint.Range, "0,1,0.01,or_greater")] public float Bonus { get; private set; } = 1f;
 
     /// <summary>Preço, em estrelas.</summary>

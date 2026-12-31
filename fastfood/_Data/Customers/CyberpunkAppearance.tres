@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="CustomerAppearanceData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/CustomerAppearanceData.cs" id="script"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Cyberpunk/Body.png" id="Cyberpunk_Body"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Cyberpunk/Faces/Implant.png" id="Cyberpunk_Faces_Implant"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Cyberpunk/Faces/Neon.png" id="Cyberpunk_Faces_Neon"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Clothes/Shirt.png" id="Clothes_Shirt"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Cyberpunk/Details/Circuit.png" id="Cyberpunk_Details_Circuit"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Cyberpunk/Details/Jacket.png" id="Cyberpunk_Details_Jacket"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Mohawk.png" id="Hair_Mohawk"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/SidePart.png" id="Hair_SidePart"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Spiky.png" id="Hair_Spiky"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Bob.png" id="Hair_Bob"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Cyberpunk/Glasses/Visor.png" id="Cyberpunk_Glasses_Visor"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Cyberpunk/Glasses/Mask.png" id="Cyberpunk_Glasses_Mask"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Cyberpunk/Hats/Headset.png" id="Cyberpunk_Hats_Headset"]
+
+[resource]
+script = ExtResource("script")
+Bodies = Array[Texture2D]([ExtResource("Cyberpunk_Body")])
+Faces = Array[Texture2D]([ExtResource("Cyberpunk_Faces_Implant"), ExtResource("Cyberpunk_Faces_Neon")])
+SkinTones = PackedColorArray(0.9412, 0.7843, 0.6275, 1, 0.8471, 0.6275, 0.502, 1, 0.5412, 0.3529, 0.251, 1, 0.6902, 0.4706, 0.3451, 1, 0.8784, 0.8157, 0.8471, 1, 0.6588, 0.6902, 0.7843, 1)
+HairColors = PackedColorArray(1, 0.2471, 0.6588, 1, 0.1882, 0.8784, 0.8784, 1, 0.5451, 0.8784, 0.3059, 1, 0.6902, 0.3765, 1, 1, 0.9412, 0.8784, 0.251, 1, 0.9412, 0.9412, 0.9725, 1)
+ClothesColors = PackedColorArray(0.1647, 0.1647, 0.2667, 1, 0.2275, 0.1647, 0.3529, 1, 0.1882, 0.2039, 0.2431, 1, 0.1882, 0.8784, 0.8784, 1, 1, 0.2471, 0.6588, 1, 0.9412, 0.8157, 0.1255, 1)
+Clothes = Array[Texture2D]([ExtResource("Clothes_Shirt")])
+ClothesDetails = Array[Texture2D]([ExtResource("Cyberpunk_Details_Circuit"), ExtResource("Cyberpunk_Details_Jacket")])
+Hairs = Array[Texture2D]([ExtResource("Hair_Mohawk"), ExtResource("Hair_SidePart"), ExtResource("Hair_Spiky"), ExtResource("Hair_Bob")])
+Glasses = Array[Texture2D]([ExtResource("Cyberpunk_Glasses_Visor"), ExtResource("Cyberpunk_Glasses_Mask")])
+Hats = Array[Texture2D]([ExtResource("Cyberpunk_Hats_Headset")])
+HatColors = PackedColorArray(1, 0.2471, 0.6588, 1, 0.1882, 0.8784, 0.8784, 1, 0.9412, 0.8157, 0.1255, 1, 0.9098, 0.9098, 0.9412, 1)
+ClothesDetailChance = 0.85
+GlassesChance = 0.5
+HatChance = 0.25

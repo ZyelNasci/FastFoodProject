@@ -7,6 +7,13 @@ public static class PixelShapes
     private static readonly string[] Heart = { ".o.o.", "olooo", "ooood", ".ood.", "..d.." };
     private static readonly string[] Star = { "..l..", ".ooo.", "loood", ".ood.", "..d.." };
 
+    private static readonly string[] Leaf = { "...oo", ".oold", "oolod", "oldo.", "d...." };
+    private static readonly string[] Snowflake = { "..o..", "o.l.o", ".lll.", "o.l.o", "..o.." };
+    private static readonly string[] Streak = { "o", "o", "o", "o", "l", "l" };
+    private static readonly string[] Eye = { "..ddddd..", ".dllolld.", "dlloddold", "dlloddold", ".dllolld.", "..ddddd.." };
+    private static readonly string[] Cloud = { "....ooo......", "..ooooooo.oo.", ".oooooooooooo", "ooooooooooooo", ".ddddddddddd." };
+    private static readonly string[] Paw = { "..oo.oo..", "..oo.oo..", "oo.....oo", "oo.ooo.oo", "..ooooo..", ".ooooooo.", ".ooo.ooo." };
+
     // A moeda girando, de frente até de lado
     private static readonly string[][] Coin =
     {
@@ -30,6 +37,12 @@ public static class PixelShapes
         {
             PixelShape.Heart => Heart,
             PixelShape.Star => Star,
+            PixelShape.Leaf => Leaf,
+            PixelShape.Snowflake => Snowflake,
+            PixelShape.Streak => Streak,
+            PixelShape.Eye => Eye,
+            PixelShape.Cloud => Cloud,
+            PixelShape.Paw => Paw,
             _ => Coin[(int)(age * coinFramesPerSecond) % Coin.Length]
         }, center, color);
     }

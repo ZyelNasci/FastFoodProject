@@ -7,6 +7,7 @@ script = ExtResource("1_script")
 MinCustomerDelay = 3.0
 MaxCustomerDelay = 10.0
 MaxOrderSize = 3
+RepeatChance = 0.3
 RestockDelay = 0.3
 MaxCustomers = 3
 CrowdDelayMultiplier = 2.0

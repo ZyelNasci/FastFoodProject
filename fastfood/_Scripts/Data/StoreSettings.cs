@@ -13,6 +13,9 @@ public partial class StoreSettings : Resource
     /// <summary>Quantos produtos diferentes um pedido pode ter, no máximo.</summary>
     [Export(PropertyHint.Range, "1,5,1,or_greater")] public int MaxOrderSize { get; private set; } = 3;
 
+    /// <summary>Chance de cada produto do pedido vir repetido, com a vantagem do prestígio que libera isso: 0,3 é 30%.</summary>
+    [Export(PropertyHint.Range, "0,1,0.01")] public float RepeatChance { get; private set; } = 0.3f;
+
     /// <summary>Tempo, em segundos, para repor o balcão depois que o pedido acaba.</summary>
     [Export(PropertyHint.Range, "0,10,0.1,or_greater")] public float RestockDelay { get; private set; } = 0.3f;
 

@@ -12,6 +12,9 @@ public class StoreSkins
     // Avisa que uma skin foi comprada ou trocada
     public event Action Changed;
 
+    // Skins compradas por esta barraca. Num save antigo, as grátis também podem estar aqui
+    public IReadOnlyCollection<SkinData> Bought => _owned;
+
     // Skins em uso
     public IEnumerable<SkinData> Equipped => _equipped.Values;
 

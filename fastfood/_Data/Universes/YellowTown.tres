@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="UniverseData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/UniverseData.cs" id="1_script"]
+[ext_resource type="Resource" path="res://_Data/Customers/CartoonAppearance.tres" id="2_look"]
+[ext_resource type="Texture2D" path="res://_Sprites/Planets/YellowTown.png" id="3_planet"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Yellow town"
+Planet = ExtResource("3_planet")
+Appearance = ExtResource("2_look")
+WallTint = Color(1, 0.98, 0.8, 1)
+LightColor = Color(0.35, 0.75, 1, 0.4)
+IsLightFromBelow = false
+LightPulse = 0
+MoteCount = 5
+MoteShape = 8
+MoteColors = PackedColorArray(1, 1, 1, 0.9)
+MoteSpeed = Vector2(7, 0)
+MoteSway = 0
+IsMoteBlinking = false

@@ -39,6 +39,9 @@ public partial class PrestigeManager : Node
     // Royalties ganhos neste universo, até os que já foram gastos
     public double Earned { get; private set; }
 
+    // Quantas vantagens permanentes o jogador tem
+    public int PerkCount => _perks.Count;
+
     // Universo de agora e o próximo, que é nulo no último
     public UniverseData Current => _settings.Universes[Mathf.Min(Count, _settings.Universes.Length - 1)];
     public UniverseData Next => Count + 1 < _settings.Universes.Length ? _settings.Universes[Count + 1] : null;

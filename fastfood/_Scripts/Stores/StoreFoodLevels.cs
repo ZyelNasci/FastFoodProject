@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 // Níveis das comidas de uma barraca. Cada nível aumenta o valor da comida, e cada comida tem o seu
 public class StoreFoodLevels
@@ -9,6 +10,9 @@ public class StoreFoodLevels
 
     // Avisa que uma comida subiu de nível
     public event Action Changed;
+
+    // Nível da comida mais alta desta barraca
+    public int HighestLevel => _levels.Values.DefaultIfEmpty().Max();
 
     private readonly Dictionary<FoodData, int> _levels = new();
     private readonly Wallet _money;

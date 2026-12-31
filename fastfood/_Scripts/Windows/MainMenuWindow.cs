@@ -1,6 +1,6 @@
 using Godot;
 
-// Janela do menu principal: Royalties, ganho por segundo, compra de barraca, fechar o jogo e as telas de upgrades, de comidas, de prestígio, de estatísticas, de settings e de eventos,
+// Janela do menu principal: Royalties, ganho por segundo, compra de barraca, fechar o jogo e as telas de upgrades, de comidas, de receitas, de prestígio, de conquistas, de estatísticas, de settings e de eventos,
 // que aparecem no lugar dela
 public partial class MainMenuWindow : PopupWindow
 {
@@ -40,7 +40,9 @@ public partial class MainMenuWindow : PopupWindow
             LanguageManager.Translate("You receive {0}% of everything your stores earn, and they lose nothing. Use it to open new stores.", Mathf.RoundToInt(_money.RoyaltyRate * 100.0))));
         GetNode<Button>("Items/UpgradesButton").Pressed += () => BulkShopWindow.Find(GetTree()).OpenFor(this, ShopSection.Upgrades);
         GetNode<Button>("Items/FoodsButton").Pressed += () => BulkShopWindow.Find(GetTree()).OpenFor(this, ShopSection.Foods);
+        GetNode<Button>("Items/RecipesButton").Pressed += () => RecipesWindow.Find(GetTree()).OpenFor(this);
         GetNode<Button>("Items/PrestigeButton").Pressed += () => PrestigeWindow.Find(GetTree()).OpenFor(this);
+        GetNode<Button>("Items/AchievementsButton").Pressed += () => AchievementsWindow.Find(GetTree()).OpenFor(this);
         GetNode<Button>("Items/StatisticsButton").Pressed += () => GeneralStatsWindow.Find(GetTree()).OpenFor(this);
         GetNode<Button>("Items/SettingsButton").Pressed += () => SettingsWindow.Find(GetTree()).OpenFor(this);
         GetNode<Button>("Items/EventsButton").Pressed += () => EventsWindow.Find(GetTree()).OpenFor(this);
@@ -87,12 +89,11 @@ public partial class MainMenuWindow : PopupWindow
         base.Close();
     }
 
-    // Abre se estiver fechada, e fecha se estiver aberta. Com a tela de prestígio aberta, volta dela
+    // Abre se estiver fechada, e fecha se estiver aberta. Com uma das telas grandes aberta, como a de prestígio, volta dela
     public void Toggle()
     {
-        PrestigeWindow prestige = PrestigeWindow.Find(GetTree());
-        if (prestige.IsOpen)
-            prestige.GoBack();
+        if (CenteredWindow.FindOpen(GetTree()) is { } screen)
+            screen.GoBack();
         else if (IsOpen)
             Close();
         else

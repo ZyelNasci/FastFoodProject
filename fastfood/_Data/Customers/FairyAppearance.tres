@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CustomerAppearanceData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/CustomerAppearanceData.cs" id="script"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Fairy/Body.png" id="Fairy_Body"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Fairy/Faces/Pink.png" id="Fairy_Faces_Pink"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Fairy/Faces/Green.png" id="Fairy_Faces_Green"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Clothes/Shirt.png" id="Clothes_Shirt"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Fairy/Details/ButterflyWings.png" id="Fairy_Details_ButterflyWings"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Fairy/Details/DragonflyWings.png" id="Fairy_Details_DragonflyWings"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Long.png" id="Hair_Long"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Bob.png" id="Hair_Bob"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Hair/Bun.png" id="Hair_Bun"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Fairy/Hats/Flowers.png" id="Fairy_Hats_Flowers"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Fairy/Hats/Tiara.png" id="Fairy_Hats_Tiara"]
+
+[resource]
+script = ExtResource("script")
+Bodies = Array[Texture2D]([ExtResource("Fairy_Body")])
+Faces = Array[Texture2D]([ExtResource("Fairy_Faces_Pink"), ExtResource("Fairy_Faces_Green")])
+SkinTones = PackedColorArray(1, 0.8471, 0.7843, 1, 0.7843, 0.9098, 0.7529, 1, 0.9098, 0.8157, 1, 1, 1, 0.9098, 0.8157, 1, 0.7529, 0.9098, 0.9412, 1, 0.6902, 0.4706, 0.3451, 1)
+HairColors = PackedColorArray(1, 0.6902, 0.8784, 1, 0.6275, 0.9412, 0.8157, 1, 1, 0.9098, 0.5647, 1, 0.7843, 0.6275, 1, 1, 1, 0.6039, 0.502, 1, 0.5647, 0.8157, 1, 1)
+ClothesColors = PackedColorArray(0.4784, 0.7843, 0.5647, 1, 0.7843, 0.5647, 0.9098, 1, 1, 0.6275, 0.8471, 1, 0.6275, 0.9098, 1, 1, 1, 0.8784, 0.502, 1, 0.9412, 0.6275, 0.4392, 1)
+Clothes = Array[Texture2D]([ExtResource("Clothes_Shirt")])
+ClothesDetails = Array[Texture2D]([ExtResource("Fairy_Details_ButterflyWings"), ExtResource("Fairy_Details_DragonflyWings")])
+Hairs = Array[Texture2D]([ExtResource("Hair_Long"), ExtResource("Hair_Bob"), ExtResource("Hair_Bun")])
+Hats = Array[Texture2D]([ExtResource("Fairy_Hats_Flowers"), ExtResource("Fairy_Hats_Tiara")])
+HatColors = PackedColorArray(1, 1, 1, 1, 1, 0.8784, 0.4392, 1, 1, 0.7529, 0.8784, 1, 0.7529, 0.9098, 1, 1)
+ClothesDetailChance = 1.0
+HairChance = 1.0
+HatChance = 0.7

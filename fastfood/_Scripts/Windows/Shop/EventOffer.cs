@@ -23,7 +23,7 @@ public class EventOffer : ShopOffer
 
     // Explica o evento e diz a espera entre as compras
     public override InfoText Details => new(LanguageManager.TranslateInline(Title), LanguageManager.Translate(_event.Details),
-        LanguageManager.Translate("Lasts {0}", FormatTime(_event.Duration)) + "\n" + LanguageManager.Translate("Buy again after {0}", FormatTime(_event.Cooldown)));
+        LanguageManager.Translate("Lasts {0}", FormatTime(_event.Duration)) + "\n" + LanguageManager.Translate("Buy again after {0}", FormatTime(_events.Shop.GetFullCooldown(_event))));
 
     // Guarda o evento
     public EventOffer(GameEventManager events, GameEventData gameEvent)

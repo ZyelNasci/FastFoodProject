@@ -2,7 +2,8 @@ using Godot;
 using System.Collections.Generic;
 using System.Linq;
 
-// Atendente da barraca. Depois de comprado, leva sozinho um produto por vez até os clientes, com a mão.
+// Atendente da barraca. Depois de comprado, leva sozinho um produto por vez até os clientes, com a mão, e às vezes dois, com a Bandeja dupla.
+// Com a vantagem permanente Duas mãos, a barraca tem dois deles.
 // No evento Três braços, toda barraca ganha mais dois iguais, e quem não faz falta na própria barraca ajuda as outras
 public partial class Attendant : Node
 {
@@ -14,6 +15,9 @@ public partial class Attendant : Node
 
     /// <summary>Ligado, este é um dos braços a mais, que só existem durante o evento Três braços.</summary>
     [Export] public bool IsExtra { get; private set; }
+
+    /// <summary>Ligado, esta é a segunda mão, que só existe com a vantagem permanente Duas mãos.</summary>
+    [Export] public bool IsSecondHand { get; private set; }
 
     // Tempo que o braço de outra barraca leva para chegar, mais ou menos, em segundos
     private const double HelpTime = 1.5;
@@ -50,15 +54,18 @@ public partial class Attendant : Node
     {
         ProcessMode = ProcessModeEnum.Disabled;
         _hand.Rest();
-        if (IsExtra)
+        if (IsExtra || IsSecondHand)
             _hand.Hide();
     }
 
     // Diz se é hora do evento Três braços
     private bool IsThreeArms => _events?.IsActive(GameEvent.ThreeArms) == true;
 
-    // Diz se ele está trabalhando: sempre depois de comprado e, no Três braços, em toda barraca
-    private bool IsWorking => IsThreeArms || !IsExtra && _store.Upgrades.GetBonus(UpgradeType.Attendant) > 0f;
+    // Diz se os Atendentes têm a segunda mão
+    private bool HasSecondHand => _prestige.GetBonus(PerkType.SecondHand) > 0f;
+
+    // Diz se ele está trabalhando: sempre depois de comprado e, no Três braços, em toda barraca. A segunda mão também precisa da vantagem dela
+    private bool IsWorking => (!IsSecondHand || HasSecondHand) && (IsThreeArms || !IsExtra && _store.Upgrades.GetBonus(UpgradeType.Attendant) > 0f);
 
     // Diz se ele está fora, ajudando outra barraca
     private bool IsAway => _isHelping && (_food != null || _hand.IsCarrying);
@@ -104,6 +111,7 @@ public partial class Attendant : Node
     {
         // Quem está levando uma comida termina antes de sumir
         bool wasVisible = _hand.Visible;
+        _hand.IsCrowded = IsExtra && HasSecondHand;
         _hand.Visible = IsWorking || _hand.IsCarrying;
         if (wasVisible != _hand.Visible && IsThreeArms)
             PixelBurst.Play(_store, BurstType.Sparkles, _hand.RestPosition);
@@ -163,7 +171,7 @@ public partial class Attendant : Node
     {
         foreach (Customer customer in store.Customers)
         {
-            Food food = store.CounterFoods.FirstOrDefault(food => food.IsFree && !food.IsReserved && !food.IsFlying && !store.IsOutside(food) && customer.Wants(food.Data));
+            Food food = FindFood(store, customer);
             if (food == null) continue;
 
             ReachFor(food, customer);
@@ -216,10 +224,33 @@ public partial class Attendant : Node
             _food.CarryTo(_customer, duration);
         }
 
-        _hand.Carry();
+        _hand.Carry(isFallen || _isHelping ? null : TryCarrySecond(duration));
         _food.IsReserved = false;
         _food = null;
         _customer = null;
+    }
+
+    // Sorteia se ele leva mais uma comida na mesma viagem, com a Bandeja dupla. Prefere outra do mesmo cliente. Devolve a que foi junto, ou nulo
+    private Food TryCarrySecond(float duration)
+    {
+        if (GD.Randf() >= _store.Upgrades.GetBonus(UpgradeType.DoubleTray)) return null;
+
+        foreach (Customer customer in _store.Customers.OrderByDescending(customer => customer == _customer))
+        {
+            Food second = FindFood(_store, customer);
+            if (second == null) continue;
+
+            second.CarryBeside(_food, customer, duration);
+            return second;
+        }
+
+        return null;
+    }
+
+    // Procura no balcão uma comida livre que o cliente ainda espera, ou nulo
+    private static Food FindFood(FoodStore store, Customer customer)
+    {
+        return store.CounterFoods.FirstOrDefault(food => food.IsFree && !food.IsReserved && !food.IsFlying && !store.IsOutside(food) && customer.Wants(food.Data));
     }
 
     // Desiste de buscar a comida

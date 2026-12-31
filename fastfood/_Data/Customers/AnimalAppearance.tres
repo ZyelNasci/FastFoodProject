@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CustomerAppearanceData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/CustomerAppearanceData.cs" id="script"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Animal/Bodies/Cat.png" id="Animal_Bodies_Cat"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Animal/Bodies/Dog.png" id="Animal_Bodies_Dog"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Animal/Bodies/Rabbit.png" id="Animal_Bodies_Rabbit"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Animal/Bodies/Bear.png" id="Animal_Bodies_Bear"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Animal/Bodies/Pig.png" id="Animal_Bodies_Pig"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Animal/Faces/Bright.png" id="Animal_Faces_Bright"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Animal/Faces/Sleepy.png" id="Animal_Faces_Sleepy"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Clothes/Shirt.png" id="Clothes_Shirt"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/ClothesDetails/Overalls.png" id="ClothesDetails_Overalls"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/ClothesDetails/Tie.png" id="ClothesDetails_Tie"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/ClothesDetails/Stripes.png" id="ClothesDetails_Stripes"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/ClothesDetails/Zipper.png" id="ClothesDetails_Zipper"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Glasses/Round.png" id="Glasses_Round"]
+
+[resource]
+script = ExtResource("script")
+Bodies = Array[Texture2D]([ExtResource("Animal_Bodies_Cat"), ExtResource("Animal_Bodies_Dog"), ExtResource("Animal_Bodies_Rabbit"), ExtResource("Animal_Bodies_Bear"), ExtResource("Animal_Bodies_Pig")])
+Faces = Array[Texture2D]([ExtResource("Animal_Faces_Bright"), ExtResource("Animal_Faces_Sleepy")])
+SkinTones = PackedColorArray(1, 0.7216, 0.3765, 1, 0.8471, 0.6275, 0.3765, 1, 1, 0.9569, 0.9725, 1, 0.6902, 0.4784, 0.3137, 1, 1, 0.7216, 0.7686, 1, 0.6588, 0.6588, 0.6902, 1, 0.4157, 0.3922, 0.4392, 1)
+ClothesColors = PackedColorArray(0.3137, 0.502, 0.7529, 1, 0.7529, 0.3137, 0.3137, 1, 0.4392, 0.6902, 0.4392, 1, 0.8471, 0.6275, 0.251, 1, 0.4392, 0.3765, 0.6902, 1, 0.9098, 0.9098, 0.9098, 1)
+Clothes = Array[Texture2D]([ExtResource("Clothes_Shirt")])
+ClothesDetails = Array[Texture2D]([ExtResource("ClothesDetails_Overalls"), ExtResource("ClothesDetails_Tie"), ExtResource("ClothesDetails_Stripes"), ExtResource("ClothesDetails_Zipper")])
+Glasses = Array[Texture2D]([ExtResource("Glasses_Round")])
+GlassesChance = 0.15

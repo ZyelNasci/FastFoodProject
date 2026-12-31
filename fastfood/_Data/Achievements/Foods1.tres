@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AchievementData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/AchievementData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://_Sprites/Achievements/Foods1.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Kitchen I"
+Details = "Sell {0} foods."
+Icon = ExtResource("2_icon")
+Type = 1
+Order = 110
+Goal = 10000.0

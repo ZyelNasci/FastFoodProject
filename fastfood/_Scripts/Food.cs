@@ -28,10 +28,10 @@ public partial class Food : Draggable
     private const float SoftLandingSpeed = 50f;
 
     /// <summary>Quanto da velocidade da mão passa para a comida arremessada com o mouse, de 0 a 1.</summary>
-    [Export(PropertyHint.Range, "0,1,0.05")] public float ThrowStrength { get; private set; } = 0.2f;
+    [Export(PropertyHint.Range, "0,1,0.05")] public float ThrowStrength { get; private set; } = 0.3f;
 
     /// <summary>Maior velocidade de um arremesso com o mouse, em pixels por segundo.</summary>
-    [Export] public float MaxThrowSpeed { get; private set; } = 350f;
+    [Export] public float MaxThrowSpeed { get; private set; } = 500f;
 
     /// <summary>Velocidade da mão, em pixels por segundo, abaixo da qual a comida só cai reto.</summary>
     [Export] public float MinHandSpeed { get; private set; } = 250f;
@@ -42,6 +42,9 @@ public partial class Food : Draggable
     // Quanto a velocidade do arremesso vira inclinação
     private const float LeanPerThrowSpeed = 0.0006f;
 
+    // Distância entre as duas comidas de uma bandeja, em pixels
+    private const float TraySpacing = 36f;
+
     // Volume do que o Atendente faz, mais baixo, porque acontece sem parar
     private const float QuietVolume = -12f;
 
@@ -49,7 +52,10 @@ public partial class Food : Draggable
     public override Input.CursorShape CursorShape => Input.CursorShape.PointingHand;
 
     // Diz se ela não está na mão do jogador nem sendo levada pelo Atendente
-    public bool IsFree => !IsDragging && !_isCarried;
+    public bool IsFree => !IsDragging && !IsCarried;
+
+    // Diz se está na mão de um Atendente
+    public bool IsCarried { get; private set; }
 
     // Diz se ela está parada em algum lugar, sem ninguém segurando
     public bool IsResting => IsFree && !_fall.IsFalling;
@@ -72,7 +78,10 @@ public partial class Food : Draggable
     private CollisionShape2D _collision;
     private FallBehaviour _fall;
     private Vector2 _baseScale;
-    private bool _isCarried;
+    private Tween _carryTween;
+
+    // Caminho de quando está na mão do Atendente: recebe o progresso, de 0 a 1, e devolve a posição na barraca
+    private System.Func<float, Vector2> _carryPath;
     private bool _isDelivered;
     private Sprite2D _shadow;
 
@@ -114,14 +123,14 @@ public partial class Food : Draggable
             Juice.HoldRotation(Mathf.Clamp(_fall.SideSpeed * LeanPerThrowSpeed, -MaxLean, MaxLean));
 
         float stretch = Mathf.Min(Mathf.Abs(_fall.Speed) / 3000f, 0.2f);
-        Juice.HoldScale(new Vector2(1f - stretch, 1f + stretch) * (IsHovered && IsFree && !_isDelivered ? 1.1f : 1f));
+        Juice.HoldScale(new Vector2(1f - stretch, 1f + stretch) * (IsHovered && !_isDelivered ? 1.1f : 1f));
     }
 
-    // Balança quando o mouse passa por cima
+    // Balança quando o mouse passa por cima. Na mão do Atendente não, porque é ela que passa pelo mouse, o tempo todo
     public override void SetHovered(bool hovered)
     {
         base.SetHovered(hovered);
-        if (!hovered || IsDragging || _isDelivered) return;
+        if (!hovered || !IsFree || _isDelivered) return;
 
         SoundManager.Play(Sfx.Hover, volumeDb: -8f);
         Juice.Twist(0.12f);
@@ -134,9 +143,15 @@ public partial class Food : Draggable
         Juice.PopIn(delay);
     }
 
-    // Tira a comida da barraca ao pegar, para ela não andar junto quando a barraca for movida
+    // Tira a comida da barraca ao pegar, para ela não andar junto quando a barraca for movida. Também tira da mão do Atendente
     public override void StartDragging()
     {
+        if (IsCarried)
+        {
+            _carryTween.Kill();
+            SetCarried(false);
+        }
+
         AttachTo(GetTree().CurrentScene);
         base.StartDragging();
         _trail.Clear();
@@ -209,37 +224,60 @@ public partial class Food : Draggable
         ProcessMode = ProcessModeEnum.Disabled;
     }
 
-    // Leva a comida sozinha até a cabeça do cliente e entrega. No caminho, o jogador não consegue pegar
+    // Leva a comida sozinha até a cabeça do cliente e entrega. No caminho, o jogador ainda pode pegar
     public void CarryTo(Customer customer, float duration)
     {
-        MoveCarried(customer.HeadPosition, duration, () => FinishCarrying(customer));
+        MoveCarried(CreateArc(customer.HeadPosition), duration, () => FinishCarrying(customer));
+    }
+
+    // Vai na mesma bandeja de outra comida, que já está a caminho: pula para o lado dela e, no fim, vai até o seu cliente
+    public void CarryBeside(Food leader, Customer customer, float duration)
+    {
+        AttachTo(Store.FoodContainer);
+        System.Func<float, Vector2> leaderPath = leader._carryPath;
+        Vector2 start = Position;
+        Vector2 end = customer.HeadPosition;
+        var side = new Vector2(start.X < leader.Position.X ? -TraySpacing : TraySpacing, 0f);
+        MoveCarried(progress =>
+        {
+            Vector2 beside = leaderPath(progress) + side;
+            return progress < 0.5f
+                ? start.Lerp(beside, Mathf.SmoothStep(0f, 0.5f, progress))
+                : beside.Lerp(end, Mathf.SmoothStep(0.5f, 1f, progress));
+        }, duration, () => FinishCarrying(customer));
     }
 
     // Leva a comida sozinha de volta para o lugar dela no balcão
     public void CarryHome(Vector2 slot, float duration)
     {
-        MoveCarried(slot, duration, () =>
+        MoveCarried(CreateArc(slot), duration, () =>
         {
             SetCarried(false);
             _fall.StartFalling();
         });
     }
 
-    // Move a comida num arco, na mão do Atendente, até uma posição da barraca dela
-    private void MoveCarried(Vector2 end, float duration, System.Action finished)
+    // Cria um caminho em arco de onde ela está até uma posição da barraca dela
+    private System.Func<float, Vector2> CreateArc(Vector2 end)
+    {
+        AttachTo(Store.FoodContainer);
+        Vector2 start = Position;
+        return progress => start.Lerp(end, progress) + Vector2.Up * Mathf.Sin(progress * Mathf.Pi) * CarryHeight;
+    }
+
+    // Move a comida por um caminho, na mão do Atendente
+    private void MoveCarried(System.Func<float, Vector2> path, float duration, System.Action finished)
     {
         SetCarried(true);
-        AttachTo(Store.FoodContainer);
         Scale = _baseScale;
         SoundManager.Play(Sfx.Grab, volumeDb: QuietVolume);
         Juice.Squash(-0.2f);
         Juice.Twist(0.2f);
 
-        Vector2 start = Position;
-        Tween tween = CreateTween().SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
-        tween.TweenMethod(Callable.From<float>(progress =>
-            Position = start.Lerp(end, progress) + Vector2.Up * Mathf.Sin(progress * Mathf.Pi) * CarryHeight), 0f, 1f, duration);
-        tween.TweenCallback(Callable.From(finished));
+        _carryPath = path;
+        _carryTween = CreateTween().SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+        _carryTween.TweenMethod(Callable.From<float>(progress => Position = path(progress)), 0f, 1f, duration);
+        _carryTween.TweenCallback(Callable.From(finished));
     }
 
     // Cai por trás do balcão e some. O layer é onde ela passa a ser desenhada, e o hiddenY é a altura em que o balcão a esconde
@@ -273,14 +311,13 @@ public partial class Food : Draggable
             _fall.StartFalling();
     }
 
-    // Liga ou desliga o clique e a queda enquanto o Atendente leva a comida
+    // Marca se está na mão do Atendente. Nela, a comida não cai
     private void SetCarried(bool carried)
     {
-        _isCarried = carried;
+        IsCarried = carried;
 
         // Trazida de fora da janela, ela passa na frente das outras barracas
         ZIndex = carried && Store.IsOutside(this) ? AttendantHand.FrontZIndex - 1 : 0;
-        CollisionLayer = carried ? 0 : PhysicsLayers.Draggable;
         _fall.ProcessMode = carried ? ProcessModeEnum.Disabled : ProcessModeEnum.Inherit;
     }
 

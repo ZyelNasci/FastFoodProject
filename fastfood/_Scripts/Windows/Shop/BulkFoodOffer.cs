@@ -21,7 +21,7 @@ public class BulkFoodOffer : BulkOffer
     // Explica a compra e mostra em cada loja o nível que ela tem
     public override InfoText Details => new(
         LanguageManager.Translate(Title),
-        $"{FoodOffer.GetCategoryRule(_food.Category)}\n{LanguageManager.Translate("Stores without it buy it and start selling it right away. The others go up one level.")}{(Stores.FirstOrDefault() is { } store ? FoodOffer.GetComboLines(store, _food) : "")}",
+        $"{FoodOffer.GetCategoryRule(_food.Category)}\n{LanguageManager.Translate("Stores without it buy it and start selling it right away. The others go up one level.")}{(Stores.FirstOrDefault() is { } store ? FoodOffer.GetRecipeLines(store, _food) : "")}",
         LanguageManager.Translate("Earns {0} per sale", MoneyManager.Format(_food.Price)),
         GetLevel, GetReceiver);
 
@@ -57,7 +57,7 @@ public class BulkFoodOffer : BulkOffer
     // Preço da comida, ou do próximo nível dela
     protected override double GetPrice(FoodStore store)
     {
-        return store.IsOwned(_food) ? store.FoodLevels.GetNextPrice(_food) : _food.UnlockPrice;
+        return store.IsOwned(_food) ? store.FoodLevels.GetNextPrice(_food) : store.GetUnlockPrice(_food);
     }
 
     // Compra e já começa a vender, ou sobe um nível

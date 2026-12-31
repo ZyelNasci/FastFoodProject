@@ -4,5 +4,11 @@ public enum PixelShape
     Dot,
     Coin,
     Heart,
-    Star
+    Star,
+    Leaf,
+    Snowflake,
+    Streak,
+    Eye,
+    Cloud,
+    Paw
 }

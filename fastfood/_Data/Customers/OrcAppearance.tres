@@ -16,7 +16,7 @@
 
 [resource]
 script = ExtResource("script")
-Body = ExtResource("Orc_Body")
+Bodies = Array[Texture2D]([ExtResource("Orc_Body")])
 Faces = Array[Texture2D]([ExtResource("Orc_Faces_Tusks"), ExtResource("Orc_Faces_BigTusks")])
 SkinTones = PackedColorArray(0.498, 0.6902, 0.3098, 1, 0.3686, 0.5608, 0.2902, 1, 0.5608, 0.6588, 0.3765, 1, 0.4353, 0.6235, 0.4784, 1, 0.6275, 0.6588, 0.3451, 1, 0.3098, 0.498, 0.3725, 1)
 HairColors = PackedColorArray(0.7608, 0.2314, 0.1804, 1, 0.2275, 0.1647, 0.1569, 1, 0.8784, 0.8784, 0.8784, 1, 0.4196, 0.2588, 0.149, 1, 0.8784, 0.4784, 0.1804, 1)

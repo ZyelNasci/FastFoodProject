@@ -1,18 +1,26 @@
 using Godot;
 using System.Linq;
 
-// Bolinha do botão de prestígio no menu principal. Fica acesa enquanto dá para mudar de universo ou comprar uma vantagem
+// Bolinha que avisa do prestígio, no botão dele no menu principal e na casinha das barracas. Fica acesa enquanto dá para mudar de universo
 public partial class PrestigeBadge : TextureRect
 {
+    /// <summary>Ligado, também acende quando dá para comprar uma vantagem permanente.</summary>
+    [Export] public bool ShowsPerks { get; private set; } = true;
+
     private PrestigeManager _prestige;
     private ContentCatalog _catalog;
 
-    // Começa apagada e passa a acompanhar o prestígio
-    public override void _Ready()
+    // Passa a acompanhar o prestígio
+    public override void _EnterTree()
     {
         _prestige = GetNode<PrestigeManager>("/root/PrestigeManager");
         _catalog = GetNode<ContentCatalog>("/root/ContentCatalog");
         _prestige.Changed += Refresh;
+    }
+
+    // Começa apagada, e acende se já for hora
+    public override void _Ready()
+    {
         Hide();
         Refresh();
         Callable.From(FollowText).CallDeferred();
@@ -34,7 +42,7 @@ public partial class PrestigeBadge : TextureRect
     // Acende ou apaga, com um pulinho ao acender
     private void Refresh()
     {
-        bool shown = _prestige.CanPrestige || _catalog.Perks.Any(_prestige.CanBuy);
+        bool shown = _prestige.CanPrestige || ShowsPerks && _catalog.Perks.Any(_prestige.CanBuy);
         if (shown == Visible) return;
 
         Visible = shown;
@@ -42,9 +50,10 @@ public partial class PrestigeBadge : TextureRect
             Juice.Of(this).PopIn();
     }
 
-    // Fica logo depois do texto do botão
+    // Fica logo depois do texto do botão. Num botão só com imagem, não sai do lugar
     private void FollowText()
     {
-        Position = new Vector2(GetParent<Button>().GetMinimumSize().X - 1f, Position.Y);
+        if (GetParent() is Button button)
+            Position = new Vector2(button.GetMinimumSize().X - 1f, Position.Y);
     }
 }

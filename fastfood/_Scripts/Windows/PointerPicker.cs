@@ -22,7 +22,7 @@ public static class PointerPicker
         foreach (var result in results)
         {
             var candidate = result["collider"].As<Area2D>();
-            if (candidate != null && (top == null || candidate.IsGreaterThan(top)))
+            if (candidate != null && (top == null || IsInFront(candidate, top)))
                 top = candidate;
         }
 
@@ -36,7 +36,28 @@ public static class PointerPicker
         Area2D window = FindOwner(control);
         if (top == null || window == null || top == window || window.IsAncestorOf(top)) return false;
 
-        return top.IsGreaterThan(window);
+        return IsInFront(top, window);
+    }
+
+    // Diz se uma área é desenhada na frente de outra: vale primeiro a camada de desenho, e depois a ordem na cena
+    private static bool IsInFront(Area2D area, Area2D other)
+    {
+        int layer = GetLayer(area);
+        int otherLayer = GetLayer(other);
+        return layer == otherLayer ? area.IsGreaterThan(other) : layer > otherLayer;
+    }
+
+    // Camada de desenho de um item, somando a dos pais
+    private static int GetLayer(CanvasItem item)
+    {
+        int layer = item.ZIndex;
+        while (item.ZAsRelative && item.GetParent() is CanvasItem parent)
+        {
+            layer += parent.ZIndex;
+            item = parent;
+        }
+
+        return layer;
     }
 
     // Procura a janela onde o controle está, ou o grupo, que também tem botões na barra dele

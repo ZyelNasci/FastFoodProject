@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" path="res://_Sprites/UI/ButtonFoods.png" id="11_foods"]
 [ext_resource type="Texture2D" path="res://_Sprites/UI/ShopBadge.png" id="12_badge"]
 [ext_resource type="Script" path="res://_Scripts/Windows/Shop/ShopBadge.cs" id="13_badge"]
+[ext_resource type="Script" path="res://_Scripts/Windows/PrestigeBadge.cs" id="14_prestige"]
 
 [node name="TopBar" type="Control"]
 texture_filter = 1
@@ -102,6 +103,17 @@ offset_bottom = 14.0
 focus_mode = 0
 texture_normal = ExtResource("9_home")
 script = ExtResource("2_button")
+
+[node name="Badge" type="TextureRect" parent="MainMenuButton"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -3.0
+offset_right = 15.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = ExtResource("12_badge")
+script = ExtResource("14_prestige")
+ShowsPerks = false
 
 [node name="Menu" type="PanelContainer" parent="." groups=["MouseBlockerUI"]]
 layout_mode = 0

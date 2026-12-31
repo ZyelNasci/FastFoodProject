@@ -377,15 +377,6 @@ msgid "{0} per second"
 msgstr "{0} por segundo"
 
 # Upgrades de pedidos, de entrega na mão e de grupo
-msgid "Big appetite"
-msgstr "Fome grande"
-
-msgid "+1% big orders"
-msgstr "+1% completos"
-
-msgid "Raises the chance of an order with one food of each category on sale."
-msgstr "Aumenta a chance de um pedido com uma comida de cada categoria à venda."
-
 msgid "Bigger tips"
 msgstr "Gorjeta gorda"
 
@@ -428,8 +419,8 @@ msgstr "Praça de\nalimentação"
 msgid "+0.5% per store"
 msgstr "+0,5% por loja"
 
-msgid "This store earns more for each other store in the same group."
-msgstr "Esta loja rende mais para cada outra loja do mesmo grupo."
+msgid "This store earns more for each other store connected to it, directly or through others."
+msgstr "Esta loja rende mais para cada outra loja conectada a ela, direto ou através de outras."
 
 # Prestígio
 
@@ -513,7 +504,7 @@ msgid "Sunday lunch"
 msgstr "Almoço de domingo"
 
 msgid "Barbecue"
-msgstr "Churrasco"
+msgstr "Barbecue"
 
 msgid "Synergy: +{0}% on sales for each other store in the group using it too."
 msgstr "Sinergia: +{0}% nas vendas para cada outra loja do grupo que também usa ela."
@@ -625,3 +616,493 @@ msgstr "Os clientes chegam 25% mais rápido em todas as lojas."
 
 msgid "Buy {0} first"
 msgstr "Compre {0} primeiro"
+
+# Picanha e pedidos repetidos
+
+msgid "Picanha"
+msgstr "Picanha"
+
+msgid "Double order"
+msgstr "Pedido duplo"
+
+msgid "Triple order"
+msgstr "Pedido triplo"
+
+msgid "Each food of an order has a 30% chance of being asked for twice."
+msgstr "Cada comida de um pedido tem 30% de chance de ser pedida 2 vezes."
+
+msgid "A repeated food can be asked for up to 3 times in the same order."
+msgstr "Uma comida repetida pode ser pedida até 3 vezes no mesmo pedido."
+
+# Conquistas
+
+msgid "Achievements"
+msgstr "Conquistas"
+
+msgid "Service I"
+msgstr "Atendimento I"
+
+msgid "Service II"
+msgstr "Atendimento II"
+
+msgid "Service III"
+msgstr "Atendimento III"
+
+msgid "Kitchen I"
+msgstr "Cozinha I"
+
+msgid "Kitchen II"
+msgstr "Cozinha II"
+
+msgid "Kitchen III"
+msgstr "Cozinha III"
+
+msgid "Earnings I"
+msgstr "Faturamento I"
+
+msgid "Earnings II"
+msgstr "Faturamento II"
+
+msgid "Earnings III"
+msgstr "Faturamento III"
+
+msgid "Prestige I"
+msgstr "Prestígio I"
+
+msgid "Prestige II"
+msgstr "Prestígio II"
+
+msgid "Prestige III"
+msgstr "Prestígio III"
+
+msgid "Make the L"
+msgstr "Faz o L"
+
+msgid "Serve {0} customers."
+msgstr "Atenda {0} clientes."
+
+msgid "Sell {0} foods."
+msgstr "Venda {0} comidas."
+
+msgid "Earn {0} with a single store."
+msgstr "Fature {0} com uma loja."
+
+msgid "Reach prestige {0}."
+msgstr "Chegue ao prestígio {0}."
+
+msgid "Unlocked!"
+msgstr "Desbloqueada!"
+
+msgid "Prize: {0} {1}% cheaper"
+msgstr "Prêmio: {0} {1}% mais barata"
+
+msgid "Achievement: {0}"
+msgstr "Conquista: {0}"
+
+msgid "Stack your stores in the shape of an L: 3 tall and 3 wide."
+msgstr "Empilhe as lojas em forma de L: 3 de altura e 3 de largura."
+
+msgid "{0} achievements unlocked!"
+msgstr "{0} conquistas desbloqueadas!"
+
+msgid "Stores I"
+msgstr "Lojas I"
+
+msgid "Stores II"
+msgstr "Lojas II"
+
+msgid "Stores III"
+msgstr "Lojas III"
+
+msgid "Main dishes I"
+msgstr "Pratos I"
+
+msgid "Sides I"
+msgstr "Acompanhamentos I"
+
+msgid "Drinks I"
+msgstr "Bebidas I"
+
+msgid "Frames I"
+msgstr "Molduras I"
+
+msgid "Backgrounds I"
+msgstr "Fundos I"
+
+msgid "Buy 1 store."
+msgstr "Compre 1 loja."
+
+msgid "Buy {0} stores."
+msgstr "Compre {0} lojas."
+
+msgid "Unlock {0} main dishes."
+msgstr "Desbloqueie {0} pratos principais."
+
+msgid "Unlock {0} sides."
+msgstr "Desbloqueie {0} acompanhamentos."
+
+msgid "Unlock {0} drinks."
+msgstr "Desbloqueie {0} bebidas."
+
+msgid "Main dishes II"
+msgstr "Pratos II"
+
+msgid "Sides II"
+msgstr "Acompanhamentos II"
+
+msgid "Drinks II"
+msgstr "Bebidas II"
+
+msgid "Frames II"
+msgstr "Molduras II"
+
+msgid "Backgrounds II"
+msgstr "Fundos II"
+
+msgid "Top upgrade"
+msgstr "Melhoria no topo"
+
+msgid "Reach level {0} in any upgrade."
+msgstr "Chegue ao nível {0} em qualquer melhoria."
+
+msgid "Buy {0} different frames."
+msgstr "Compre {0} molduras diferentes."
+
+msgid "Buy {0} different backgrounds."
+msgstr "Compre {0} fundos diferentes."
+
+msgid "Own as many stores as possible: {0}."
+msgstr "Tenha o máximo de lojas: {0}."
+
+# Universos novos e mais conquistas
+
+msgid "Cyberpunk"
+msgstr "Cyberpunk"
+
+msgid "Inferno"
+msgstr "Inferno"
+
+msgid "Fairies"
+msgstr "Fadas"
+
+msgid "Ice people"
+msgstr "Pessoas de gelo"
+
+msgid "Beholders"
+msgstr "Beholders"
+
+msgid "Yellow town"
+msgstr "Cidade amarela"
+
+msgid "Animal people"
+msgstr "Pessoas animais"
+
+msgid "Service IV"
+msgstr "Atendimento IV"
+
+msgid "Kitchen IV"
+msgstr "Cozinha IV"
+
+msgid "Earnings IV"
+msgstr "Faturamento IV"
+
+msgid "Prestige IV"
+msgstr "Prestígio IV"
+
+msgid "Prestige V"
+msgstr "Prestígio V"
+
+msgid "Prestige VI"
+msgstr "Prestígio VI"
+
+msgid "Prestige VII"
+msgstr "Prestígio VII"
+
+msgid "Prestige VIII"
+msgstr "Prestígio VIII"
+
+msgid "Prestige IX"
+msgstr "Prestígio IX"
+
+msgid "Prestige X"
+msgstr "Prestígio X"
+
+msgid "Top recipe"
+msgstr "Receita no topo"
+
+msgid "Reach level {0} with any food."
+msgstr "Chegue ao nível {0} com qualquer comida."
+
+msgid "Perks I"
+msgstr "Vantagens I"
+
+msgid "Perks II"
+msgstr "Vantagens II"
+
+msgid "Perks III"
+msgstr "Vantagens III"
+
+msgid "Buy {0} permanent perks."
+msgstr "Compre {0} vantagens permanentes."
+
+msgid "Combos I"
+msgstr "Combos I"
+
+msgid "Combos II"
+msgstr "Combos II"
+
+msgid "Make {0} different combos."
+msgstr "Monte {0} combos diferentes."
+
+msgid "Events III"
+msgstr "Eventos III"
+
+msgid "See {0} events happen."
+msgstr "Veja {0} eventos acontecerem."
+
+msgid "VIPs I"
+msgstr "VIPs I"
+
+msgid "VIPs II"
+msgstr "VIPs II"
+
+msgid "VIPs III"
+msgstr "VIPs III"
+
+msgid "Serve {0} VIP customers."
+msgstr "Atenda {0} clientes VIP."
+
+msgid "Food square"
+msgstr "Quadradão"
+
+msgid "Stack 4 stores in a square: 2 tall and 2 wide."
+msgstr "Junte 4 lojas em um quadrado: 2 de altura e 2 de largura."
+
+msgid "You are here"
+msgstr "Você está aqui"
+
+# Comidas e receitas
+
+msgid "Farofa"
+msgstr "Farofa"
+
+msgid "Cheese"
+msgstr "Queijos"
+
+msgid "Gratin vegetables"
+msgstr "Legumes gratinados"
+
+msgid "Margarita"
+msgstr "Margarita"
+
+msgid "The trio that started it all."
+msgstr "O trio que começou tudo."
+
+msgid "Straight from a roadside diner."
+msgstr "Direto da lanchonete de estrada."
+
+msgid "Game day"
+msgstr "Dia de jogo"
+
+msgid "What you eat in the stands."
+msgstr "Comida de arquibancada."
+
+msgid "São Paulo dog"
+msgstr "Dogão paulista"
+
+msgid "With mashed potatoes, as in São Paulo."
+msgstr "Com purê, como manda São Paulo."
+
+msgid "Bakery"
+msgstr "Padaria"
+
+msgid "Fresh from the oven, with coffee."
+msgstr "Saiu do forno, com um cafezinho."
+
+msgid "Arabic table"
+msgstr "Mesa árabe"
+
+msgid "Esfiha, fresh salad and juice."
+msgstr "Esfiha, salada fresca e suco."
+
+msgid "The full Mexican party."
+msgstr "A festa mexicana completa."
+
+msgid "Mexican lunch"
+msgstr "Almoço mexicano"
+
+msgid "Rice inside and outside the burrito."
+msgstr "Arroz dentro e fora do burrito."
+
+msgid "The grape stands in for the wine."
+msgstr "A uva faz o papel do vinho."
+
+msgid "Pizza night"
+msgstr "Noite da pizza"
+
+msgid "There is never too much cheese."
+msgstr "Queijo nunca é demais."
+
+msgid "One bucket for the whole table."
+msgstr "Um balde para a mesa toda."
+
+msgid "Home lunch"
+msgstr "Almoço caseiro"
+
+msgid "Baked vegetables, like grandma's."
+msgstr "Legumes no forno, como os da vó."
+
+msgid "Beach day"
+msgstr "Dia de praia"
+
+msgid "Chicken and farofa on the sand."
+msgstr "Frango com farofa na areia."
+
+msgid "You leave the table feeling light."
+msgstr "Para sair leve da mesa."
+
+msgid "All that is missing is the nap."
+msgstr "Depois dele, só um cochilo."
+
+msgid "Full feijoada"
+msgstr "Feijoada completa"
+
+msgid "Crunchy farofa and fresh orange."
+msgstr "Farofa crocante e laranja fresca."
+
+msgid "Churrasco"
+msgstr "Churrasco"
+
+msgid "Picanha, farofa and a lime drink."
+msgstr "Picanha, farofa e drinque de limão."
+
+msgid "Rodízio"
+msgstr "Rodízio"
+
+msgid "Grilled cheese and endless pineapple."
+msgstr "Queijo na brasa e abacaxi à vontade."
+
+msgid "Finger-licking good."
+msgstr "De lamber os dedos."
+
+msgid "Steakhouse"
+msgstr "Casa de carnes"
+
+msgid "Ribs with a golden gratin."
+msgstr "Costela com gratinado dourado."
+
+msgid "Recipes"
+msgstr "Receitas"
+
+msgid "New recipe: {0}"
+msgstr "Nova receita: {0}"
+
+msgid "Sales +{0}%"
+msgstr "Vendas +{0}%"
+
+msgid "Sell the 3 foods of a recipe in the same store to earn more."
+msgstr "Venda as 3 comidas de uma receita na mesma loja para ganhar mais."
+
+msgid "Undiscovered recipe"
+msgstr "Receita não descoberta"
+
+msgid "Try different foods together in a store to discover it."
+msgstr "Experimente comidas diferentes juntas numa loja para descobrir."
+
+msgid "Recipes to discover: {0}"
+msgstr "Receitas para descobrir: {0}"
+
+# Melhorias novas e gerentes
+
+msgid "Hearty mains"
+msgstr "Prato caprichado"
+
+msgid "+3% main dishes"
+msgstr "+3% nos pratos"
+
+msgid "All main dishes sell for more."
+msgstr "Todos os pratos principais são vendidos mais caro."
+
+msgid "Generous sides"
+msgstr "Porção caprichada"
+
+msgid "+3% sides"
+msgstr "+3% nas porções"
+
+msgid "All sides sell for more."
+msgstr "Todos os acompanhamentos são vendidos mais caro."
+
+msgid "Tall drinks"
+msgstr "Copo cheio"
+
+msgid "+3% drinks"
+msgstr "+3% nas bebidas"
+
+msgid "All drinks sell for more."
+msgstr "Todas as bebidas são vendidas mais caro."
+
+msgid "Gala glove"
+msgstr "Luva de gala"
+
+msgid "+1% by Attendant"
+msgstr "+1% do Atendente"
+
+msgid "Everything the Attendant delivers pays more."
+msgstr "Tudo o que o Atendente entrega paga mais."
+
+msgid "Full order"
+msgstr "Pedido completo"
+
+msgid "+1% full orders"
+msgstr "+1% no completo"
+
+msgid "Customers who ask for a main dish, a side and a drink pay more."
+msgstr "Quem pede prato principal, acompanhamento e bebida paga mais."
+
+msgid "Double tray"
+msgstr "Bandeja dupla"
+
+msgid "+0.3% chance"
+msgstr "+0,3% de chance"
+
+msgid "Chance that the Attendant carries 2 foods in the same trip."
+msgstr "Chance de o Atendente levar 2 comidas na mesma viagem."
+
+msgid "Head chef"
+msgstr "Chef de cozinha"
+
+msgid "+0.5% on recipes"
+msgstr "+0,5% na receita"
+
+msgid "The recipe this store is selling pays more. Without a recipe, it does nothing."
+msgstr "A receita à venda nesta loja paga mais. Sem receita, não faz nada."
+
+msgid "Short wait"
+msgstr "Espera curta"
+
+msgid "After buying an event, you can buy it again 25% sooner."
+msgstr "Depois de comprar um evento, dá para comprar de novo 25% mais cedo."
+
+msgid "Two hands"
+msgstr "Duas mãos"
+
+msgid "Every Attendant works with 2 hands, one food in each."
+msgstr "Todo Atendente trabalha com 2 mãos, uma comida em cada."
+
+msgid "Manager I"
+msgstr "Gerente I"
+
+msgid "A mini manager walks on the counter and jumps from store to store. Every sale of the store they are in pays 10% more."
+msgstr "Um mini gerente anda no balcão e pula de loja em loja. Cada venda da loja em que ele está paga 10% a mais."
+
+msgid "Manager II"
+msgstr "Gerente II"
+
+msgid "Now there are 2 mini managers, each in a store."
+msgstr "Agora são 2 mini gerentes, cada um em uma loja."
+
+msgid "Manager III"
+msgstr "Gerente III"
+
+msgid "Now there are 3 mini managers, each in a store."
+msgstr "Agora são 3 mini gerentes, cada um em uma loja."

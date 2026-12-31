@@ -7,6 +7,7 @@ public partial class StoreManager : Node
 {
     private const string Section = "player";
     private const string CountKey = "stores";
+    private const int FreeStores = 1;
 
     // Avisa que a quantidade de barracas mudou
     [Signal] public delegate void CountChangedEventHandler();
@@ -45,7 +46,7 @@ public partial class StoreManager : Node
         _isNewGame = !_save.Data.HasSectionKey(Section, CountKey);
         _prestige = GetNode<PrestigeManager>("/root/PrestigeManager");
         _prestige.PerkBought += OnPerkBought;
-        int firstCount = 1 + Mathf.RoundToInt(_prestige.GetBonus(PerkType.ExtraStore));
+        int firstCount = FreeStores + Mathf.RoundToInt(_prestige.GetBonus(PerkType.ExtraStore));
         Count = Mathf.Clamp(_save.Data.GetValue(Section, CountKey, firstCount).AsInt32(), 1, Settings.MaxStores);
 
         // A cena ainda está sendo montada, então as barracas entram logo depois
@@ -79,8 +80,16 @@ public partial class StoreManager : Node
     // Compra mais uma barraca, com os Royalties, se houver o bastante e espaço
     public void TryBuyStore()
     {
-        if (CanAddStore && _money.Royalties.TrySpend(NextPrice))
-            AddStore();
+        if (!CanAddStore || !_money.Royalties.TrySpend(NextPrice)) return;
+
+        GetNode<AchievementManager>("/root/AchievementManager").Add(AchievementType.StoresBought);
+        AddStore();
+    }
+
+    // Quantas barracas o jogador do save comprou: todas, menos a primeira e as que as vantagens permanentes deram
+    public static long CountBought(ConfigFile data, float extraStores)
+    {
+        return Mathf.Max(data.GetValue(Section, CountKey, FreeStores).AsInt32() - FreeStores - Mathf.RoundToInt(extraStores), 0);
     }
 
     // Põe mais uma barraca na tela, em um espaço livre

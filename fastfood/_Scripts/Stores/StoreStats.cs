@@ -36,6 +36,18 @@ public class StoreStats
         return data.GetSections().Sum(section => data.GetValue(section, EarnedKey, 0.0).AsDouble());
     }
 
+    // Soma os clientes que todas as barracas do save já atenderam
+    public static long SumCustomers(ConfigFile data)
+    {
+        return data.GetSections().Sum(section => data.GetValue(section, CustomersKey, 0).AsInt64());
+    }
+
+    // Soma as comidas que todas as barracas do save já venderam
+    public static long SumFoods(ConfigFile data)
+    {
+        return data.GetSections().Sum(section => data.GetValue(section, FoodsKey, 0).AsInt64());
+    }
+
     // Registra um cliente atendido
     public void AddCustomer()
     {

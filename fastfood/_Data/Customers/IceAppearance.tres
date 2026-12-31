@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CustomerAppearanceData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/CustomerAppearanceData.cs" id="script"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Ice/Body.png" id="Ice_Body"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Ice/Faces/Frost.png" id="Ice_Faces_Frost"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Ice/Faces/Glow.png" id="Ice_Faces_Glow"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Clothes/Shirt.png" id="Clothes_Shirt"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Ice/Details/Scarf.png" id="Ice_Details_Scarf"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Ice/Details/Snowflake.png" id="Ice_Details_Snowflake"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Ice/Beards/Icicles.png" id="Ice_Beards_Icicles"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Ice/Hats/Crystals.png" id="Ice_Hats_Crystals"]
+[ext_resource type="Texture2D" path="res://_Sprites/Customers/Ice/Hats/Beanie.png" id="Ice_Hats_Beanie"]
+
+[resource]
+script = ExtResource("script")
+Bodies = Array[Texture2D]([ExtResource("Ice_Body")])
+Faces = Array[Texture2D]([ExtResource("Ice_Faces_Frost"), ExtResource("Ice_Faces_Glow")])
+SkinTones = PackedColorArray(0.6588, 0.8627, 1, 0.85, 0.7843, 0.9098, 0.9725, 0.85, 0.5647, 0.7843, 0.9412, 0.85, 0.7216, 0.9412, 0.9412, 0.85, 0.7843, 0.8157, 1, 0.85, 0.9098, 0.9725, 1, 0.85)
+HairColors = PackedColorArray(0.8784, 0.9725, 1, 1, 0.7529, 0.9098, 1, 1, 1, 1, 1, 1)
+ClothesColors = PackedColorArray(0.2275, 0.3529, 0.6039, 1, 0.3529, 0.5412, 0.7529, 1, 0.8784, 0.3137, 0.3765, 1, 0.3137, 0.6588, 0.5647, 1, 0.5412, 0.4392, 0.7529, 1, 0.9412, 0.9725, 1, 1)
+Clothes = Array[Texture2D]([ExtResource("Clothes_Shirt")])
+ClothesDetails = Array[Texture2D]([ExtResource("Ice_Details_Scarf"), ExtResource("Ice_Details_Snowflake")])
+Beards = Array[Texture2D]([ExtResource("Ice_Beards_Icicles")])
+Hats = Array[Texture2D]([ExtResource("Ice_Hats_Crystals"), ExtResource("Ice_Hats_Crystals"), ExtResource("Ice_Hats_Beanie")])
+HatColors = PackedColorArray(0.7843, 0.9412, 1, 1, 0.6275, 0.8471, 1, 1, 0.8784, 0.3137, 0.3765, 1, 0.5412, 0.4392, 0.7529, 1, 0.3137, 0.6588, 0.5647, 1)
+BeardChance = 0.35
+HatChance = 1.0

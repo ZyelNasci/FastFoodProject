@@ -19,6 +19,12 @@ public partial class AttendantHand : Node2D
     /// <summary>Onde a ponta dos dedos fica quando a mão está parada.</summary>
     [Export] public Vector2 RestPosition { get; private set; } = new(23f, 47f);
 
+    /// <summary>O mesmo, num braço do Três braços, quando a barraca já tem a segunda mão e o lugar dele está ocupado.</summary>
+    [Export] public Vector2 CrowdedRestPosition { get; private set; } = new(23f, 47f);
+
+    /// <summary>Bandeja, para quando leva duas comidas de uma vez.</summary>
+    [Export] public Texture2D Tray { get; private set; }
+
     /// <summary>Altura em que o braço some atrás do visor de dinheiro.</summary>
     [Export] public float BaseY { get; private set; } = 79f;
 
@@ -53,6 +59,13 @@ public partial class AttendantHand : Node2D
     // Distância entre os pedaços do braço esticado, em pixels
     private const float ArmStep = 2f;
 
+    // Rapidez com que a mão vai para baixo da bandeja, e distância entre as comidas em que ela aparece, em pixels
+    private const float TraySharpness = 16f;
+    private const float TrayDistance = 52f;
+
+    // Diz se o lugar de descanso é o de quando há mais uma mão na barraca
+    public bool IsCrowded { get; set; }
+
     // Velocidade dos movimentos: 2 é o dobro
     public float Speed { get; set; } = 1f;
 
@@ -68,6 +81,10 @@ public partial class AttendantHand : Node2D
     private FoodStore _store;
     private Control _area;
     private Food _food;
+    private Food _second;
+
+    // Quanto ainda falta para a mão chegar debaixo da bandeja
+    private Vector2 _trayOffset;
     private MoneyButton _button;
     private float _pressTime;
     private Vector2 _tip;
@@ -83,6 +100,12 @@ public partial class AttendantHand : Node2D
     private Color _light;
     private Color _fill;
     private Color _shade;
+
+    // Onde ela descansa agora
+    private Vector2 HomePosition => IsCrowded ? CrowdedRestPosition : RestPosition;
+
+    // Diz se está com as duas comidas, já perto uma da outra
+    private bool HasTray => _isCarrying && _second != null && _second.Position.DistanceTo(_food.Position) < TrayDistance;
 
     // Começa no descanso, e pega as cores do braço na imagem da manga
     public override void _Ready()
@@ -104,8 +127,11 @@ public partial class AttendantHand : Node2D
         if (!Visible) return;
 
         _time += (float)delta;
-        if (_food != null && (!IsInstanceValid(_food) || _isCarrying && _food.IsFree))
+        if (_food != null && (!IsInstanceValid(_food) || _isCarrying && !_food.IsCarried))
             Rest();
+
+        if (_second != null && (!IsInstanceValid(_second) || !_second.IsCarried))
+            _second = null;
 
         if (_button != null && (!IsInstanceValid(_button) || !_button.IsOpen))
             _button = null;
@@ -115,8 +141,13 @@ public partial class AttendantHand : Node2D
         else if (_food == null)
         {
             float weight = 1f - Mathf.Exp(-ReturnSharpness * Speed * (float)delta);
-            _tip = _tip.Lerp(RestPosition, weight);
+            _tip = _tip.Lerp(HomePosition, weight);
             _angle = Mathf.Abs(_angle) < 0.03f ? 0f : Mathf.Lerp(_angle, 0f, weight);
+        }
+        else if (_isCarrying && _second != null)
+        {
+            _trayOffset *= Mathf.Exp(-TraySharpness * Speed * (float)delta);
+            _tip = GetTrayGrip() + _trayOffset;
         }
         else if (_isCarrying)
             _tip = GetGrip();
@@ -198,16 +229,20 @@ public partial class AttendantHand : Node2D
         return _store.ToLocal(_button.GetPressPoint(_store.GetIndex() + _area.GetIndex()));
     }
 
-    // Segura a comida e acompanha ela até o destino
-    public void Carry()
+    // Segura a comida e acompanha ela até o destino. A second vai junto, numa bandeja, e pode ser nula
+    public void Carry(Food second)
     {
         _isCarrying = true;
+        _second = second;
+        if (second != null)
+            _trayOffset = _tip - GetTrayGrip();
     }
 
     // Larga o que estiver fazendo e volta para o descanso
     public void Rest()
     {
         _food = null;
+        _second = null;
         _isCarrying = false;
     }
 
@@ -215,6 +250,19 @@ public partial class AttendantHand : Node2D
     public float GetStretchDuration(Vector2 from, Vector2 to, float minimum)
     {
         return Mathf.Clamp(from.DistanceTo(to) / (StretchSpeed * Speed), minimum, Mathf.Max(MaxStretchDuration / Speed, minimum));
+    }
+
+    // Ponto onde ficam as pontas dos dedos debaixo da bandeja, no meio das duas comidas
+    private Vector2 GetTrayGrip()
+    {
+        float bottom = Mathf.Max(GetBottom(_food), GetBottom(_second));
+        return new Vector2((_food.Position.X + _second.Position.X) / 2f - 1f, bottom + Tray.GetHeight() - 2f);
+    }
+
+    // Altura da parte de baixo de uma comida, na posição dentro da barraca
+    private static float GetBottom(Food food)
+    {
+        return food.Position.Y + food.Data.Texture.GetHeight() * food.Scale.Y / 2f;
     }
 
     // Ponto onde ficam as pontas dos dedos: por baixo da comida ou, com a mão virada, por cima
@@ -246,7 +294,7 @@ public partial class AttendantHand : Node2D
 
         float wristY = tip.Y + handSize.Y - 2f;
         float wristX = tip.X + 2f;
-        float baseX = Mathf.Lerp(RestPosition.X, tip.X, BaseFollow);
+        float baseX = Mathf.Lerp(HomePosition.X, tip.X, BaseFollow);
         for (float y = wristY; y < BaseY; y++)
         {
             float x = Mathf.Lerp(wristX, baseX, Mathf.SmoothStep(wristY, BaseY, y));
@@ -254,6 +302,8 @@ public partial class AttendantHand : Node2D
         }
 
         DrawTexture(hand, new Vector2(tip.X - Mathf.Floor(handSize.X / 2f), tip.Y));
+        if (HasTray)
+            DrawTexture(Tray, new Vector2(tip.X - Mathf.Floor(Tray.GetWidth() / 2f), tip.Y + 2f - Tray.GetHeight()));
     }
 
     // Desenha o braço de borracha: sai da base para cima, faz uma curva e chega na mão pelo punho
@@ -262,7 +312,7 @@ public partial class AttendantHand : Node2D
         Vector2 handSize = hand.GetSize();
         Vector2 back = Vector2.Down.Rotated(_angle);
         Vector2 wrist = _tip + new Vector2(1f, handSize.Y - 4f).Rotated(_angle);
-        var start = new Vector2(RestPosition.X + 1f, BaseY - Sleeve.GetWidth() / 2f);
+        var start = new Vector2(HomePosition.X + 1f, BaseY - Sleeve.GetWidth() / 2f);
         float bend = Mathf.Clamp(start.DistanceTo(wrist) * 0.45f, 8f, 110f);
         Vector2 startBend = start + Vector2.Up * bend;
         Vector2 endBend = wrist + back * bend;

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/UpgradeData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/UpgradeMainDish.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Hearty mains"
+Description = "+3% main dishes"
+Details = "All main dishes sell for more."
+Icon = ExtResource("2_icon")
+Type = 13
+BonusPerLevel = 0.03
+MaxLevel = 100
+BasePrice = 500
+PriceMultiplier = 1.25

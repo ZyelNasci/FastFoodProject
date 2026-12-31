@@ -116,6 +116,7 @@ public partial class GameEventManager : Node
     // Começa um evento agora, junto com os que já estão acontecendo. Se ele mesmo já está, dura mais
     public void Start(GameEventData gameEvent)
     {
+        GetNode<AchievementManager>("/root/AchievementManager").Add(AchievementType.EventsSeen);
         bool isNew = !IsActive(gameEvent.Type);
         _active[gameEvent.Type] = GetRemaining(gameEvent.Type) + gameEvent.Duration;
         bool isEarthquake = gameEvent.Type == GameEvent.Earthquake;

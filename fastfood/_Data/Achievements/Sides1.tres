@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AchievementData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/AchievementData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://_Sprites/Achievements/Sides1.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Sides I"
+Details = "Unlock {0} sides."
+Icon = ExtResource("2_icon")
+Type = 6
+Order = 170
+Goal = 5.0

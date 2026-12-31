@@ -19,6 +19,9 @@
 [ext_resource type="Texture2D" path="res://_Sprites/Placeholder/Attendant/Sleeve.png" id="21_sleeve"]
 [ext_resource type="Script" path="res://_Scripts/Events/RushLights.cs" id="22_lights"]
 [ext_resource type="PackedScene" path="res://_Prefabs/StoreTag.tscn" id="23_tag"]
+[ext_resource type="Texture2D" path="res://_Sprites/Placeholder/Attendant/Tray.png" id="24_tray"]
+
+[ext_resource type="Script" path="res://_Scripts/Effects/UniverseMood.cs" id="25_mood"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_68vxo"]
 size = Vector2(144, 21)
@@ -57,6 +60,9 @@ collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Background/MouseBlocker"]
 shape = SubResource("RectangleShape2D_background")
+
+[node name="UniverseMood" type="Node2D" parent="."]
+script = ExtResource("25_mood")
 
 [node name="CustomerSpawner" type="Node2D" parent="."]
 script = ExtResource("9_spawner")
@@ -112,6 +118,11 @@ position = Vector2(44, 18)
 [node name="Attendant" type="Node" parent="."]
 script = ExtResource("15_attendant")
 
+[node name="SecondAttendant" type="Node" parent="."]
+script = ExtResource("15_attendant")
+HandPath = NodePath("../SecondArea/Hand")
+IsSecondHand = true
+
 [node name="ExtraAttendant1" type="Node" parent="."]
 script = ExtResource("15_attendant")
 HandPath = NodePath("../ExtraArea1/Hand")
@@ -126,6 +137,9 @@ IsExtra = true
 position = Vector2(0, 36)
 
 [node name="Foods" type="Node2D" parent="."]
+
+[node name="Managers" type="Node2D" parent="."]
+position = Vector2(0, 54)
 
 [node name="AttendantArea" type="Control" parent="."]
 clip_contents = true
@@ -145,6 +159,28 @@ script = ExtResource("18_hand")
 OpenHand = ExtResource("19_open")
 ClosedHand = ExtResource("20_closed")
 Sleeve = ExtResource("21_sleeve")
+Tray = ExtResource("24_tray")
+
+[node name="SecondArea" type="Control" parent="."]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -70.0
+offset_top = -83.0
+offset_right = 69.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Hand" type="Node2D" parent="SecondArea"]
+visible = false
+texture_filter = 1
+position = Vector2(70, 83)
+script = ExtResource("18_hand")
+OpenHand = ExtResource("19_open")
+ClosedHand = ExtResource("20_closed")
+Sleeve = ExtResource("21_sleeve")
+RestPosition = Vector2(-20, 47)
+Tray = ExtResource("24_tray")
 
 [node name="ExtraArea1" type="Control" parent="."]
 clip_contents = true
@@ -165,6 +201,8 @@ OpenHand = ExtResource("19_open")
 ClosedHand = ExtResource("20_closed")
 Sleeve = ExtResource("21_sleeve")
 RestPosition = Vector2(-20, 47)
+CrowdedRestPosition = Vector2(-57, 47)
+Tray = ExtResource("24_tray")
 
 [node name="ExtraArea2" type="Control" parent="."]
 clip_contents = true
@@ -185,6 +223,8 @@ OpenHand = ExtResource("19_open")
 ClosedHand = ExtResource("20_closed")
 Sleeve = ExtResource("21_sleeve")
 RestPosition = Vector2(57, 47)
+CrowdedRestPosition = Vector2(57, 47)
+Tray = ExtResource("24_tray")
 
 [node name="TopBar" parent="." instance=ExtResource("13_topbar")]
 offset_left = 69.0

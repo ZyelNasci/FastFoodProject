@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AchievementData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/AchievementData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://_Sprites/Achievements/MakeTheL.png" id="2_icon"]
+[ext_resource type="Resource" path="res://_Data/Foods/Picanha.tres" id="3_food"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Make the L"
+Details = "Stack your stores in the shape of an L: 3 tall and 3 wide."
+Icon = ExtResource("2_icon")
+Type = 11
+Order = 290
+Goal = 1.0
+DiscountFood = ExtResource("3_food")
+Discount = 0.5

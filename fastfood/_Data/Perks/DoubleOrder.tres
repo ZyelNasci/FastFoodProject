@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PerkData" format=3]
+
+[ext_resource type="Script" path="res://_Scripts/Data/PerkData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://_Sprites/UI/PerkDouble.png" id="2_icon"]
+[ext_resource type="Resource" path="res://_Data/Perks/Fame.tres" id="3_parent"]
+
+[resource]
+script = ExtResource("1_script")
+DisplayName = "Double order"
+Details = "Each food of an order has a 30% chance of being asked for twice."
+Icon = ExtResource("2_icon")
+Type = 9
+Bonus = 1.0
+Cost = 2
+Position = Vector2(80, 108)
+Parents = Array[ExtResource("1_script")]([ExtResource("3_parent")])

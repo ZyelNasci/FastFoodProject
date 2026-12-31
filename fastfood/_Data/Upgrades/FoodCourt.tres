@@ -7,9 +7,9 @@
 script = ExtResource("1_script")
 DisplayName = "Food court"
 Description = "+0.5% per store"
-Details = "This store earns more for each other store in the same group."
+Details = "This store earns more for each other store connected to it, directly or through others."
 Icon = ExtResource("2_icon")
-Type = 9
+Type = 8
 BonusPerLevel = 0.005
 MaxLevel = 100
 BasePrice = 5000

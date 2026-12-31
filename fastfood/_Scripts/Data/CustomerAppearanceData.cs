@@ -5,8 +5,8 @@ using Godot;
 [GlobalClass]
 public partial class CustomerAppearanceData : Resource
 {
-    /// <summary>Cabeça e pescoço, em tons de cinza. Recebe a cor de pele.</summary>
-    [Export] public Texture2D Body { get; private set; }
+    /// <summary>Cabeça e pescoço, em tons de cinza. Recebe a cor de pele. Com mais de uma, uma é sorteada, como os bichos do universo deles.</summary>
+    [Export] public Texture2D[] Bodies { get; private set; } = System.Array.Empty<Texture2D>();
 
     /// <summary>Rostos: olhos e boca, na cor final.</summary>
     [Export] public Texture2D[] Faces { get; private set; } = System.Array.Empty<Texture2D>();
